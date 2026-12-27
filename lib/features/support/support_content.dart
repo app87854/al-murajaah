@@ -8,41 +8,41 @@ const developerGithub = 'https://github.com/S-Adnan-11';
 const storyApproved = true;
 const originStory = r''' بسم الله الرحمن الرحيم
 
-So, Nas was telling me about how he's keeping up with Ḥifż, Murājaʿah and Karatu in general during his SIWES placement, yani civil engineering internship stuff.
+كان ناس يحدثني عن كيفية مواصلته الحفظ والمراجعة والقراءة عمومًا أثناء تدريبه في برنامج SIWES، أي تدريب الهندسة المدنية.
 
-Between school, site work, structural engineering meetings, travelling back and forth etc. he was still finding time for the karatu. That determination is something I admire about him.
+فبين الدراسة والعمل في الموقع واجتماعات الهندسة الإنشائية والتنقل ذهابًا وإيابًا وغير ذلك، كان لا يزال يجد وقتًا للقراءة. وهذا الإصرار مما يعجبني فيه.
 
-His said workaround was to screen-record his phone while playing a part he wanted to revise or memorize, then convert the videos to audio and listen to those audios on repeat, before then sitting to memorize properly.
+وكانت طريقته التي وجدها أن يسجّل شاشة هاتفه أثناء تشغيل مقطع يريد مراجعته أو حفظه، ثم يحوّل مقاطع الفيديو إلى صوت ويستمع إلى تلك التسجيلات مكررة، قبل أن يجلس للحفظ كما ينبغي.
 
-Then, one day he told me hadn't made (I think) revision or memorization because he didn't screen-record yet. I thought about it: yani he had to screen-record and convert it to audio, before he'd then delete the video.
-I felt that's soo time and memory inefficient..
+ثم قال لي ذات يوم إنه لم يراجع أو يحفظ (فيما أظن) لأنه لم يسجّل الشاشة بعد. ففكرت في الأمر: يعني كان عليه أن يسجّل الشاشة ويحوّل التسجيل إلى صوت، ثم يحذف الفيديو بعد ذلك.
+وشعرت أن ذلك يهدر وقتًا ومساحة كبيرين..
 
-I did have the Idea for an app before like this before, so after that conversation, I then decided to lock in and finally build it, bi iznillah, yani: a way to choose a passage, listen on repeat, save it, and return to it without recording anything again, and ofc here, Goni Bukar Zarami is the preferred reciter. May Allah ﷻ grant him abundant reward.
+وكانت لديّ من قبل فكرة تطبيق كهذا، فبعد تلك المحادثة قررت أن أركّز وأبنيه أخيرًا بإذن الله، أي: وسيلة لاختيار مقطع والاستماع إليه مكررًا وحفظه والعودة إليه دون تسجيل أي شيء من جديد، وبالطبع فإن غوني بوكار زارامي هو القارئ المفضّل هنا. جزاه الله ﷻ خيرًا وفيرًا.
 
-tho I did outsource to Shaykh Umar Idris and Shaykh Yahaya Ibrahim Muhammad for surahs where Shaykh Muhammad Zarami's audio was faulty. May Allah ﷻ reward them all.
+غير أنني استعنت بالشيخ عمر إدريس والشيخ يحيى إبراهيم محمد في السور التي كان فيها صوت الشيخ محمد زارامي معيبًا. جزاهم الله ﷻ جميعًا خيرًا.
 
-also back then, I found Al-Muḥaffiz and El-Moḥaffez but they had limitations and I couldn't configure the preferred Qāri
-also some Muarratal, Mujawwad settings that didn't suit what I was intending.
+وكنت قد وجدت آنذاك تطبيقي Al-Muḥaffiz وEl-Moḥaffez، لكنهما كانا محدودين ولم أستطع ضبط القارئ المفضّل فيهما،
+كما أن بعض إعدادات المرتل والمجوّد لم تناسب ما كنت أقصده.
 
-So we built this...
+فبنينا هذا...
 
 فَسَمَّيْنَاهُ الْمُرَاجَعَة
 
-...and it became Al-Murāja'ah.
+...فصار «المراجعة».
 
-Wa lillahil hamd.
+ولله الحمد.
 
-Nas didn’t even know I’d started working on it after we spoke. The final release is would..
+لم يكن ناس يعلم حتى أنني بدأت العمل عليه بعد حديثنا. أما الإصدار النهائي فسيكون..
 
-His Shaykh Abdulrahman, may Allah ﷻ preserve him, once he gave them an advice on a methodology which we're inclined to. He said*,* :
+وكان شيخه عبد الرحمن، حفظه الله ﷻ، قد نصحهم ذات مرة بمنهجية نميل إليها. قال:
 
-[The means to learning is repetition, the means to memorizing is repetition and the means to retaining what you memorized is repetition.]
+[وسيلة التعلّم التكرار، ووسيلة الحفظ التكرار، ووسيلة تثبيت ما حفظته التكرار.]
 
-That advice captures much of what this app is here to help with. And since you found this little corner, I’ve included a few recitations from Nasir and Abdulrahman for you.
+وتلخّص تلك النصيحة كثيرًا مما صُنع هذا التطبيق للمساعدة فيه. وبما أنك وجدت هذا الركن الصغير، فقد أضفت لك بعض تلاوات ناصر وعبد الرحمن.
 
-I began this to make things a little easier for my little brother. We also hope it's beneficial to the ummah and we hope in the ajr (reward) from Allah ﷻ 🤲.
+بدأت هذا لأيسّر الأمر قليلًا على أخي الصغير. ونرجو أيضًا أن ينفع الأمة، ونرجو الأجر من الله ﷻ 🤲.
 
-And Allah ﷻ is the source of strength.
+والله ﷻ هو المستعان.
 
 ولله الحمد والصلاة والسلام على رسول الله
 
@@ -59,11 +59,11 @@ const storyRecordings = <StoryRecording>[
   StoryRecording(
     SampleAsset(
       'brother-001',
-      'Al-Hajj · Closing recitation',
+      'الحج · التلاوة الختامية',
       'https://res.cloudinary.com/yw5eprsc/video/upload/v1791645967/E1-Nas-Hajj-end.mp3',
       3879749,
       '2c4ac4ebeb052d7feb67e776ffa457fc74ef8ab045331af301b7c8429da07cb3',
-      reciter: 'Nasir',
+      reciter: 'ناصر',
       riwayah: null,
     ),
     96920,
@@ -71,11 +71,11 @@ const storyRecordings = <StoryRecording>[
   StoryRecording(
     SampleAsset(
       'brother-002',
-      'Ibrahim · Excerpt',
+      'إبراهيم · مقطع',
       'https://res.cloudinary.com/yw5eprsc/video/upload/v1791645951/E2-Nas-Ibrahim-part.mp3',
       832826,
       'e038674efe8b729239d3c8ef1e217d34ded0c91c2a60461e8bcaa7ac17b74804',
-      reciter: 'Nasir',
+      reciter: 'ناصر',
       riwayah: null,
     ),
     20754,
@@ -83,11 +83,11 @@ const storyRecordings = <StoryRecording>[
   StoryRecording(
     SampleAsset(
       'brother-003',
-      'An-Nur · Excerpt',
+      'النور · مقطع',
       'https://res.cloudinary.com/yw5eprsc/video/upload/v1791645961/E3-Nas-Nuur-part.mp3',
       1766965,
       '13c887e287718a4a8e9cdefc1b4f4f19f4603d6494c1aa3bd235f58b681ac591',
-      reciter: 'Nasir',
+      reciter: 'ناصر',
       riwayah: null,
     ),
     44114,
@@ -95,11 +95,11 @@ const storyRecordings = <StoryRecording>[
   StoryRecording(
     SampleAsset(
       'origin-004',
-      'Al-Hajj · Closing recitation',
+      'الحج · التلاوة الختامية',
       'https://res.cloudinary.com/yw5eprsc/video/upload/v1791645964/E4-Sh-Abdulrahman-Hajj-end.mp3',
       3277991,
       '3ffe517d6b7555c6301b5c96603547eb8a5366a7daaceefe3a9c6c2cdaf7b9ec',
-      reciter: 'Shaykh Abdulrahman',
+      reciter: 'الشيخ عبد الرحمن',
       riwayah: null,
     ),
     81874,
@@ -123,7 +123,7 @@ class StoryRecording extends RecordingSource {
   @override
   bool get available => valid;
   @override
-  String? get unavailableReason => valid ? null : 'Recitation unavailable';
+  String? get unavailableReason => valid ? null : 'التلاوة غير متاحة';
   bool get valid =>
       RegExp(r'^(brother|origin)-\d{3}$').hasMatch(asset.id) &&
       Uri.tryParse(asset.url)?.scheme == 'https' &&

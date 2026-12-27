@@ -21,13 +21,13 @@ class DownloadEntry {
   final String? taskId, path, message;
   bool get active => {'queued', 'running', 'verifying'}.contains(state);
   String get label => switch (state) {
-    'verified' => 'Downloaded',
-    'queued' => 'Queued',
-    'verifying' => 'Verifying download',
-    'running' => message ?? 'Downloading',
-    'failed' => message ?? 'Download needs retry',
-    'cancelled' => 'Download cancelled',
-    _ => 'Not downloaded',
+    'verified' => 'تم التنزيل',
+    'queued' => 'في قائمة الانتظار',
+    'verifying' => 'جارٍ التحقق من التنزيل',
+    'running' => message ?? 'جارٍ التنزيل',
+    'failed' => message ?? 'يلزم إعادة محاولة التنزيل',
+    'cancelled' => 'أُلغي التنزيل',
+    _ => 'غير منزّل',
   };
 }
 
@@ -83,7 +83,7 @@ class DownloadQueue extends ChangeNotifier {
             item.received,
             path: item.path,
             message:
-                'Recording replaced; original retained files are preserved.',
+                'استُبدل التسجيل؛ وبقيت الملفات الأصلية المحفوظة كما هي.',
           ),
         );
         continue;
@@ -95,7 +95,7 @@ class DownloadQueue extends ChangeNotifier {
           const DownloadEntry(
             'failed',
             0,
-            message: 'Download interrupted. Retry.',
+            message: 'انقطع التنزيل. حاول مرة أخرى.',
           ),
         );
       }
@@ -119,7 +119,7 @@ class DownloadQueue extends ChangeNotifier {
             ? const DownloadEntry(
                 'failed',
                 0,
-                message: 'Retained download could not be verified. Retry.',
+                message: 'تعذّر التحقق من التنزيل المحفوظ. حاول مرة أخرى.',
               )
             : DownloadEntry(
                 'verified',
@@ -152,7 +152,7 @@ class DownloadQueue extends ChangeNotifier {
         const DownloadEntry(
           'failed',
           0,
-          message: 'Download could not be verified. Retry.',
+          message: 'تعذّر التحقق من التنزيل. حاول مرة أخرى.',
         ),
       );
     }
@@ -220,7 +220,7 @@ class DownloadQueue extends ChangeNotifier {
         try {
           if (await backend.freeBytes().timeout(const Duration(seconds: 15)) <
               asset.bytes * 2 + 32 * 1024 * 1024) {
-            throw StateError('Not enough free storage. Free space and retry.');
+            throw StateError('لا توجد مساحة تخزين حرة كافية. حرّر مساحة وحاول مرة أخرى.');
           }
           final settings = await db.select(db.appSettings).getSingle();
           task = await backend
@@ -246,7 +246,7 @@ class DownloadQueue extends ChangeNotifier {
               0,
               message: error is StateError
                   ? error.message.toString()
-                  : 'Download could not start. Retry.',
+                  : 'تعذّر بدء التنزيل. حاول مرة أخرى.',
             ),
             token: token,
           );
@@ -297,7 +297,7 @@ class DownloadQueue extends ChangeNotifier {
               const DownloadEntry(
                 'failed',
                 0,
-                message: 'Download interrupted. Retry.',
+                message: 'انقطع التنزيل. حاول مرة أخرى.',
               ),
               token: token,
             );
@@ -309,7 +309,7 @@ class DownloadQueue extends ChangeNotifier {
                 native.received,
                 taskId: item.taskId,
                 message: native.state == 'paused'
-                    ? 'Waiting for network'
+                    ? 'بانتظار الشبكة'
                     : null,
               ),
               token: token,
@@ -324,7 +324,7 @@ class DownloadQueue extends ChangeNotifier {
             const DownloadEntry(
               'failed',
               0,
-              message: 'Download status unavailable. Retry.',
+              message: 'حالة التنزيل غير متاحة. حاول مرة أخرى.',
             ),
             token: token,
           );
@@ -359,7 +359,7 @@ class DownloadQueue extends ChangeNotifier {
         const DownloadEntry(
           'failed',
           0,
-          message: 'Download could not be verified. Retry.',
+          message: 'تعذّر التحقق من التنزيل. حاول مرة أخرى.',
         ),
         token: token,
       );

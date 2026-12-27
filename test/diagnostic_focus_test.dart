@@ -91,7 +91,7 @@ void main() {
     handler.revision.dispose();
     await root.delete(recursive: true);
   });
-  for (final action in ['Start passage / restart at pass 1', 'Stop']) {
+  for (final action in ['بدء المقطع / إعادة البدء من المرة الأولى', 'إيقاف']) {
     testWidgets('$action clears B input focus through busy completion', (
       tester,
     ) async {
@@ -104,7 +104,7 @@ void main() {
       final endInput = find.byWidgetPredicate(
         (widget) =>
             widget is TextField &&
-            widget.decoration?.labelText == 'B: source seconds',
+            widget.decoration?.labelText == 'ب: ثواني المصدر',
       );
       await tester.showKeyboard(endInput);
       expect(tester.testTextInput.isVisible, true);
@@ -120,8 +120,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
       expect(field.focusNode.hasFocus, false);
       expect(tester.testTextInput.isVisible, false);
-      expect(handler.starts, action == 'Stop' ? 0 : 1);
-      expect(handler.stops, action == 'Stop' ? 1 : 0);
+      expect(handler.starts, action == 'إيقاف' ? 0 : 1);
+      expect(handler.stops, action == 'إيقاف' ? 1 : 0);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
     });

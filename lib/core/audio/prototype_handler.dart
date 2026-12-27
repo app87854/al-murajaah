@@ -10,6 +10,7 @@ import 'package:just_audio/just_audio.dart';
 import '../../features/activity/listening_meter.dart';
 import '../../features/activity/listening_recorder.dart';
 
+import '../arabic_count.dart';
 import 'prototype_store.dart';
 import 'diagnostic_export.dart';
 import 'sample_catalog.dart';
@@ -187,7 +188,7 @@ class PrototypeHandler extends BaseAudioHandler {
   int _nativeGeneration = 0;
   int? _endSeekGeneration;
   Timer? _sleepTimer;
-  String sleepLabel = 'Off';
+  String sleepLabel = 'متوقف';
   bool _sleepEnding = false;
   DateTime? _sleepDeadline;
   bool _sleepFinishPass = true, _previewing = false;
@@ -352,8 +353,8 @@ class PrototypeHandler extends BaseAudioHandler {
   void _fail(Object error, String origin, {bool pausePlayer = true}) {
     _failedPosition ??= _player.position;
     _failedPass ??= pass;
-    lastError = error.toString();
-    _event('$origin error: $lastError');
+    lastError = 'حدث خطأ في التشغيل. حاول مرة أخرى.';
+    _event('$origin error: $error');
     _publish();
     // An awaited preparation owns its error and recovery identity. Calling the
     // public Pause here would cancel that owner before its catch can run.
@@ -616,7 +617,7 @@ class PrototypeHandler extends BaseAudioHandler {
         // Decoder duration may include MP3 encoder padding. Exact retained
         // bytes/identity stay authoritative; Play verifies native duration.
         if (duration != null && (duration - restored.durationMs).abs() > 250) {
-          throw StateError('Recording duration changed.');
+          throw StateError('تغيّرت مدة التسجيل.');
         }
         final index = checkpoint['index'] as int;
         final positionMs = checkpoint['positionMs'] as int;
@@ -632,8 +633,8 @@ class PrototypeHandler extends BaseAudioHandler {
         _publish();
       }
     } catch (error) {
-      lastError = 'Checkpoint could not be restored: $error';
-      _event(lastError!);
+      lastError = 'تعذّرت استعادة نقطة الحفظ.';
+      _event('checkpoint restore error: $error');
     } finally {
       recordDiagnostic(
         'startup-ready elapsedMs=${startupClock.elapsedMilliseconds}',
@@ -669,14 +670,14 @@ class PrototypeHandler extends BaseAudioHandler {
         _sourceUri = file?.uri ?? Uri.parse(asset.url);
         if (file == null && !_streamAllowed(asset)) {
           throw StateError(
-            'This recording was replaced. Original verified offline audio is required; saved timestamps need review.',
+            'استُبدل هذا التسجيل. يلزم الصوت الأصلي الموثّق دون اتصال، وتحتاج الطوابع الزمنية المحفوظة إلى مراجعة.',
           );
         }
         final duration = await _player.setAudioSource(
           AudioSource.uri(_sourceUri!),
         );
         durationMs = duration?.inMilliseconds ?? 0;
-        if (durationMs < 1000) throw StateError('Usable duration unavailable.');
+        if (durationMs < 1000) throw StateError('المدة الصالحة غير متوفرة.');
         if (token != _generation) return;
         durations[asset.id] = durationMs;
         _startupStage('duration-prepared');
@@ -715,7 +716,7 @@ class PrototypeHandler extends BaseAudioHandler {
   }) {
     final asset = _assetResolver(request.assetId);
     if (durations[asset.id] != request.durationMs) {
-      throw StateError('Load and verify the recording duration first.');
+      throw StateError('حمّل مدة التسجيل وتحقق منها أولًا.');
     }
     if (initialIndex < 0) throw RangeError('Negative pass index');
     _listeningDiscontinuity();
@@ -752,7 +753,7 @@ class PrototypeHandler extends BaseAudioHandler {
           if (token != _generation) return;
           if (file == null && !_streamAllowed(asset)) {
             throw StateError(
-              'Replaced recording cannot stream under its old identity.',
+              'لا يمكن بث التسجيل المستبدل بهويته القديمة.',
             );
           }
           preparedLocal = file != null;
@@ -779,7 +780,7 @@ class PrototypeHandler extends BaseAudioHandler {
         if (!preserveSleep) {
           _sleepTimer?.cancel();
           _sleepDeadline = null;
-          sleepLabel = 'Off';
+          sleepLabel = 'متوقف';
           _sleepEnding = false;
         }
         _continuousPass = initialIndex + 1;
@@ -1041,8 +1042,8 @@ class PrototypeHandler extends BaseAudioHandler {
         _failedPosition = Duration.zero;
         _failedPass = 1;
         lastError =
-            'Could not load audio. Check its download or connection, then tap Play. $error';
-        _event(lastError!);
+            'تعذّر تحميل الصوت. تحقق من تنزيله أو من الاتصال، ثم اضغط تشغيل.';
+        _event('load error: $error');
       }
       rethrow;
     } finally {
@@ -1118,10 +1119,10 @@ class PrototypeHandler extends BaseAudioHandler {
     _sleepFinishPass = finishCurrentPass;
     _sleepDeadline = delay == null ? null : DateTime.now().add(delay);
     sleepLabel = afterPass
-        ? 'After this pass'
+        ? 'بعد هذه المرة'
         : delay == null
-        ? 'Off'
-        : '${delay.inMinutes} minutes';
+        ? 'متوقف'
+        : arabicMinutes(delay.inMinutes);
     if (afterPass) {
       await _finishCurrentPass();
     } else if (delay != null) {
@@ -1132,7 +1133,7 @@ class PrototypeHandler extends BaseAudioHandler {
               : pause(),
         );
         if (!finishCurrentPass) {
-          sleepLabel = 'Off';
+          sleepLabel = 'متوقف';
           _sleepDeadline = null;
         }
       });
@@ -1145,7 +1146,7 @@ class PrototypeHandler extends BaseAudioHandler {
     return _queue(() async {
       if (token != _generation || spec == null || _completed) return;
       _sleepEnding = true;
-      sleepLabel = 'Finishing this pass';
+      sleepLabel = 'إنهاء هذه المرة';
       if (inGap) {
         await _player.pause();
         _completed = true;
@@ -1248,8 +1249,8 @@ class PrototypeHandler extends BaseAudioHandler {
               }
             })
             .catchError((Object error) {
-              lastError = 'Completion pause failed: $error';
-              _event(lastError!);
+              lastError = 'تعذّر الإيقاف عند الاكتمال.';
+              _event('completion pause error: $error');
             }),
       );
     }
@@ -1265,13 +1266,13 @@ class PrototypeHandler extends BaseAudioHandler {
         controls: [
           const MediaControl(
             androidIcon: 'drawable/ic_replay_10',
-            label: 'Back 10 seconds',
+            label: 'رجوع 10 ثوانٍ',
             action: MediaAction.rewind,
           ),
           playRequested || playing ? MediaControl.pause : MediaControl.play,
           const MediaControl(
             androidIcon: 'drawable/ic_forward_10',
-            label: 'Forward 10 seconds',
+            label: 'تقديم 10 ثوانٍ',
             action: MediaAction.fastForward,
           ),
           MediaControl.stop,
@@ -1304,7 +1305,7 @@ class PrototypeHandler extends BaseAudioHandler {
         title: current.isPassage
             ? (current.passageTitle?.trim().isNotEmpty == true
                   ? current.passageTitle!
-                  : 'Passage')
+                  : 'مقطع')
             : _assetResolver(current.assetId).name,
         artist: current.isPassage
             ? '${_assetResolver(current.assetId).name} · ${_assetResolver(current.assetId).reciter}'
@@ -1357,8 +1358,8 @@ class PrototypeHandler extends BaseAudioHandler {
         _wantedPlaying = false;
         if (attempted != null) spec = attempted;
         lastError =
-            'Could not start the next surah. Check its download or connection, then tap Play. $error';
-        _event(lastError!);
+            'تعذّر بدء السورة التالية. تحقق من تنزيلها أو من الاتصال، ثم اضغط تشغيل.';
+        _event('auto-next error: $error');
       }
     } finally {
       // Newer explicit requests own their state and must not be overwritten.
@@ -1392,7 +1393,7 @@ class PrototypeHandler extends BaseAudioHandler {
     }
     if (lastError != null) {
       throw StateError(
-        'Load the recording again before resuming after an error.',
+        'حمّل التسجيل من جديد قبل الاستئناف بعد الخطأ.',
       );
     }
     if (completed) {
@@ -1446,7 +1447,7 @@ class PrototypeHandler extends BaseAudioHandler {
     _localBufferTimer = null;
     _sleepTimer?.cancel();
     _sleepDeadline = null;
-    sleepLabel = 'Off';
+    sleepLabel = 'متوقف';
     ++_generation;
     _resumeAfterInterruption = false;
     return _queue(() async {

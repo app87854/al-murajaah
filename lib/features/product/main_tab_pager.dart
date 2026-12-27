@@ -36,54 +36,61 @@ class _MainTabPagerState extends State<MainTabPager> {
   }
 
   @override
-  Widget build(BuildContext context) => RawGestureDetector(
-    gestures: {
-      _InteriorHorizontalDrag:
-          GestureRecognizerFactoryWithHandlers<_InteriorHorizontalDrag>(
-            () => _InteriorHorizontalDrag(),
-            (drag) {
-              drag.width = MediaQuery.sizeOf(context).width;
-              final padding = MediaQuery.systemGestureInsetsOf(context);
-              drag.leftEdge = padding.left > 24 ? padding.left : 24;
-              drag.rightEdge = padding.right > 24 ? padding.right : 24;
-              drag.onStart = (_) => _drag = 0;
-              drag.onUpdate = (details) => _drag += details.primaryDelta ?? 0;
-              drag.onEnd = (details) async {
-                final velocity = details.primaryVelocity ?? 0;
-                if (_drag.abs() < 56 && velocity.abs() < 500) return;
-                final next =
-                    (widget.index +
-                            ((_drag == 0 ? velocity : _drag) < 0 ? 1 : -1))
-                        .clamp(0, widget.pages.length - 1);
-                if (next == widget.index) return;
-                FocusManager.instance.primaryFocus?.unfocus();
-                _swiping = true;
-                widget.onChanged(next);
-                await _pages.animateToPage(
-                  next,
-                  duration: const Duration(milliseconds: 220),
-                  curve: Curves.easeOutCubic,
-                );
-                _swiping = false;
-                // Back or a navigation tap may arrive during the transition.
-                if (mounted &&
-                    _pages.hasClients &&
-                    _pages.page?.round() != widget.index) {
-                  _pages.jumpToPage(widget.index);
-                }
-              };
-            },
-          ),
-    },
-    child: PageView(
-      controller: _pages,
-      physics: const NeverScrollableScrollPhysics(),
-      children: [
-        for (var i = 0; i < widget.pages.length; i++)
-          _RetainedTab(key: ValueKey(i), child: widget.pages[i]),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    // In RTL the next page sits to the left and is revealed by swiping
+    // right; in LTR it is the other way round.
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    return RawGestureDetector(
+      gestures: {
+        _InteriorHorizontalDrag:
+            GestureRecognizerFactoryWithHandlers<_InteriorHorizontalDrag>(
+              () => _InteriorHorizontalDrag(),
+              (drag) {
+                drag.width = MediaQuery.sizeOf(context).width;
+                final padding = MediaQuery.systemGestureInsetsOf(context);
+                drag.leftEdge = padding.left > 24 ? padding.left : 24;
+                drag.rightEdge = padding.right > 24 ? padding.right : 24;
+                drag.onStart = (_) => _drag = 0;
+                drag.onUpdate = (details) => _drag += details.primaryDelta ?? 0;
+                drag.onEnd = (details) async {
+                  final velocity = details.primaryVelocity ?? 0;
+                  if (_drag.abs() < 56 && velocity.abs() < 500) return;
+                  final delta = _drag == 0 ? velocity : _drag;
+                  final next =
+                      (widget.index + ((delta < 0) != rtl ? 1 : -1)).clamp(
+                        0,
+                        widget.pages.length - 1,
+                      );
+                  if (next == widget.index) return;
+                  FocusManager.instance.primaryFocus?.unfocus();
+                  _swiping = true;
+                  widget.onChanged(next);
+                  await _pages.animateToPage(
+                    next,
+                    duration: const Duration(milliseconds: 220),
+                    curve: Curves.easeOutCubic,
+                  );
+                  _swiping = false;
+                  // Back or a navigation tap may arrive during the transition.
+                  if (mounted &&
+                      _pages.hasClients &&
+                      _pages.page?.round() != widget.index) {
+                    _pages.jumpToPage(widget.index);
+                  }
+                };
+              },
+            ),
+      },
+      child: PageView(
+        controller: _pages,
+        physics: const NeverScrollableScrollPhysics(),
+        children: [
+          for (var i = 0; i < widget.pages.length; i++)
+            _RetainedTab(key: ValueKey(i), child: widget.pages[i]),
+        ],
+      ),
+    );
+  }
 }
 
 class _InteriorHorizontalDrag extends HorizontalDragGestureRecognizer {

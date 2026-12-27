@@ -120,19 +120,19 @@ void main() {
             expect(
               find.descendant(
                 of: summary,
-                matching: find.text(populated ? '1 min' : '0 min'),
+                matching: find.text(populated ? '1 دقيقة' : '0 دقيقة'),
               ),
               findsOneWidget,
             );
             if (populated) {
-              expect(find.text('5 min fulfillment'), findsOneWidget);
+              expect(find.text('هدف مقداره 5 دقائق'), findsOneWidget);
             } else {
-              expect(find.text('15 min fulfillment'), findsOneWidget);
+              expect(find.text('هدف مقداره 15 دقيقةً'), findsOneWidget);
             }
             expect(
               find.bySemanticsLabel(
                 RegExp(
-                  'Friday.*October.*9.*today: ${populated ? '1 min' : '0 min'}',
+                  'Friday.*October.*9.*، اليوم: ${populated ? '1 دقيقة' : '0 دقيقة'}',
                 ),
               ),
               findsOneWidget,
@@ -142,17 +142,17 @@ void main() {
               'activity-${populated ? 'populated' : 'empty'}-${brightness.name}-fixture',
             );
             await tester.scrollUntilVisible(
-              find.text('Details'),
+              find.text('التفاصيل'),
               180,
               scrollable: find.byType(Scrollable).first,
             );
-            await tester.ensureVisible(find.text('Details'));
+            await tester.ensureVisible(find.text('التفاصيل'));
             await tester.pumpAndSettle();
-            await tester.tap(find.text('Details'));
+            await tester.tap(find.text('التفاصيل'));
             await tester.pumpAndSettle();
             final context = tester.element(find.byType(ActivityOverview));
             final missing =
-                '${MaterialLocalizations.of(context).formatMediumDate(DateTime(2026, 10, 4))} · 0 min';
+                '${MaterialLocalizations.of(context).formatMediumDate(DateTime(2026, 10, 4))} · 0 دقيقة';
             await tester.scrollUntilVisible(
               find.text(missing),
               160,
@@ -161,20 +161,20 @@ void main() {
             expect(find.text(missing), findsOneWidget);
             if (populated) {
               final zero =
-                  '${MaterialLocalizations.of(context).formatMediumDate(DateTime(2026, 10, 3))} · 0 min';
+                  '${MaterialLocalizations.of(context).formatMediumDate(DateTime(2026, 10, 3))} · 0 دقيقة';
               expect(find.text(zero), findsOneWidget);
             }
             await tester.scrollUntilVisible(
-              find.text('How listening time works'),
+              find.text('كيف يُحتسب وقت الاستماع'),
               160,
               scrollable: find.byType(Scrollable).first,
             );
-            await tester.ensureVisible(find.text('How listening time works'));
+            await tester.ensureVisible(find.text('كيف يُحتسب وقت الاستماع'));
             await tester.pumpAndSettle();
-            await tester.tap(find.text('How listening time works'));
+            await tester.tap(find.text('كيف يُحتسب وقت الاستماع'));
             await tester.pumpAndSettle();
             expect(
-              find.textContaining('speed changes and seek jumps are excluded.'),
+              find.textContaining('تغييرات السرعة والقفز في الموضع.'),
               findsOneWidget,
             );
             expect(tester.takeException(), isNull);

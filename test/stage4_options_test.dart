@@ -83,7 +83,7 @@ void main() {
       expect(h.inGap, true);
       expect(h.pass, 2);
       expect(player.position.inMilliseconds, 450);
-      expect(h.sleepLabel, '15 minutes');
+      expect(h.sleepLabel, '15 دقيقةً');
       expect(h.spec!.playCount, 3);
       final uri = (player.audioSources[1] as UriAudioSource).uri;
       expect((await File.fromUri(uri).length()) - 44, 8000 * 2 * 1800 ~/ 1000);
@@ -173,7 +173,7 @@ void main() {
       expect(h.pass, 2);
       expect(h.position.inMilliseconds, 1000);
       expect(h.playing, false);
-      expect(h.sleepLabel, isNot('Off'));
+      expect(h.sleepLabel, isNot('متوقف'));
       expect(
         DateTime.parse(h.diagnostics['sleepDeadlineUtc'] as String)
             .difference(deadline)
@@ -306,34 +306,34 @@ void main() {
       );
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text('Fine-tune'));
+      await tester.ensureVisible(find.text('ضبط دقيق'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Fine-tune'));
+      await tester.tap(find.text('ضبط دقيق'));
       await tester.pumpAndSettle();
       await tester.enterText(
-        find.widgetWithText(TextField, 'B · time in full surah'),
+        find.widgetWithText(TextField, 'ب · الوقت في سورة كاملة'),
         '5',
       );
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.text('Discard passage edits?'), findsOneWidget);
-      await tester.tap(find.text('Keep editing'));
+      expect(find.text('تجاهل تعديلات المقطع؟'), findsOneWidget);
+      await tester.tap(find.text('متابعة التحرير'));
       await tester.pumpAndSettle();
       expect(
         tester
             .widget<TextField>(
-              find.widgetWithText(TextField, 'B · time in full surah'),
+              find.widgetWithText(TextField, 'ب · الوقت في سورة كاملة'),
             )
             .controller!
             .text,
         '5',
       );
-      await tester.tap(find.text('Cancel'));
+      await tester.tap(find.text('إلغاء'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Discard edits'));
+      await tester.tap(find.text('تجاهل التعديلات'));
       await tester.pumpAndSettle();
       expect(result, isNull);
-      expect(find.text('Set passage'), findsNothing);
+      expect(find.text('تحديد مقطع'), findsNothing);
       expect(tester.takeException(), isNull);
     },
   );
@@ -359,7 +359,7 @@ void main() {
                 isPassage: true,
               ),
               active: true,
-              sleepLabel: 'Off',
+              sleepLabel: 'متوقف',
               finishCurrentPass: true,
               canSleep: true,
               onSleep: (m, finish) async {
@@ -375,13 +375,13 @@ void main() {
       expect(tester.takeException(), isNull);
       await tester.tap(find.text('0.75×'));
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text('Finish current pass at deadline'));
+      await tester.ensureVisible(find.text('إنهاء المرة الحالية عند انتهاء المؤقّت'));
       await tester.pumpAndSettle();
       await tester.tap(find.byType(Switch));
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text('15 minutes'));
+      await tester.ensureVisible(find.text('15 دقيقةً'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('15 minutes'));
+      await tester.tap(find.text('15 دقيقةً'));
       await tester.pumpAndSettle();
       expect(calls, 1);
       expect(tester.takeException(), isNull);

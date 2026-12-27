@@ -10,19 +10,19 @@ class ProductAppearance extends StatelessWidget {
   Widget build(BuildContext context) {
     final mode = AppearanceScope.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Appearance')),
+      appBar: AppBar(title: const Text('المظهر')),
       body: SafeArea(
         top: false,
         child: ListView(
           padding: AppSpace.page,
           children: [
             Text(
-              'Make it comfortable',
+              'اجعله مريحًا لك',
               style: Theme.of(context).textTheme.headlineSmall,
             ),
             const SizedBox(height: 8),
             const Text(
-              'Choose a light or dark appearance, or follow your phone.',
+              'اختر المظهر الفاتح أو الداكن، أو اتبع إعداد هاتفك.',
             ),
             const SizedBox(height: 24),
             LayoutBuilder(
@@ -59,12 +59,12 @@ class ProductAppearance extends StatelessWidget {
             if (mode.saving)
               const Padding(
                 padding: EdgeInsets.only(top: 12),
-                child: Text('Saving appearance…'),
+                child: Text('جارٍ حفظ المظهر…'),
               ),
             if (mode.saveError != null)
               const Padding(
                 padding: EdgeInsets.only(top: 12),
-                child: Text('Your appearance could not be saved. Try again.'),
+                child: Text('تعذّر حفظ المظهر. حاول مرة أخرى.'),
               ),
           ],
         ),
@@ -84,9 +84,9 @@ class ThemePreviewTile extends StatelessWidget {
   final bool selected;
   final VoidCallback? onTap;
   String get label => switch (mode) {
-    ThemeMode.light => 'Light',
-    ThemeMode.dark => 'Dark',
-    ThemeMode.system => 'System',
+    ThemeMode.light => 'فاتح',
+    ThemeMode.dark => 'داكن',
+    ThemeMode.system => 'حسب النظام',
   };
   @override
   Widget build(BuildContext context) {

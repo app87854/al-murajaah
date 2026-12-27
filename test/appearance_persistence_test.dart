@@ -15,25 +15,25 @@ void main() {
       await tester.pumpWidget(
         ThemedApp(home: const AppearanceScreen(), appearance: controller),
       );
-      await tester.tap(find.widgetWithText(ChoiceChip, 'Dark'));
+      await tester.tap(find.widgetWithText(ChoiceChip, 'الداكن'));
       await tester.pump();
       expect(controller.value, ThemeMode.system);
-      expect(find.text('Saving appearance…'), findsOneWidget);
+      expect(find.text('جارٍ حفظ المظهر…'), findsOneWidget);
       pending.completeError(StateError('disk full fixture'));
       await tester.pumpAndSettle();
       expect(controller.value, ThemeMode.system);
       expect(
-        find.textContaining('Appearance could not be saved'),
+        find.textContaining('تعذّر حفظ المظهر'),
         findsOneWidget,
       );
       pending = Completer<void>();
-      await tester.tap(find.widgetWithText(ChoiceChip, 'Light'));
+      await tester.tap(find.widgetWithText(ChoiceChip, 'الفاتح'));
       await tester.pump();
       pending.complete();
       await tester.pumpAndSettle();
       expect(controller.value, ThemeMode.light);
       expect(
-        find.textContaining('Appearance could not be saved'),
+        find.textContaining('تعذّر حفظ المظهر'),
         findsNothing,
       );
       await tester.pumpWidget(const SizedBox());

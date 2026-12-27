@@ -14,27 +14,27 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('display boundaries never change the timestamp formatter', () {
     for (final entry in {
-      0: '0 min',
-      1: '<1 min',
-      999: '<1 min',
-      59999: '<1 min',
-      60000: '1 min',
-      119999: '1 min',
-      503000: '8 min',
-      3600000: '1 hr',
+      0: '0 دقيقة',
+      1: 'أقل من دقيقة',
+      999: 'أقل من دقيقة',
+      59999: 'أقل من دقيقة',
+      60000: '1 دقيقة',
+      119999: '1 دقيقة',
+      503000: '8 دقائق',
+      3600000: '1 ساعة',
     }.entries) {
       expect(listeningDuration(entry.key), entry.value);
     }
     for (final entry in {
-      0: '0 sec',
-      5000: '5 sec',
-      59999: '59 sec',
-      60000: '1 min',
-      89999: '1 min',
-      90000: '2 min',
-      149999: '2 min',
-      150000: '3 min',
-      157000: '3 min',
+      0: '0 ثانية',
+      5000: '5 ثوانٍ',
+      59999: '59 ثانيةً',
+      60000: '1 دقيقة',
+      89999: '1 دقيقة',
+      90000: 'دقيقتان',
+      149999: 'دقيقتان',
+      150000: '3 دقائق',
+      157000: '3 دقائق',
     }.entries) {
       expect(passageLengthLabel(entry.key), entry.value);
     }
@@ -244,8 +244,10 @@ void main() {
       addTearDown(homeScroll.dispose);
       await tester.pumpWidget(
         MaterialApp(
-          home: Scaffold(
-            body: StatefulBuilder(
+          home: Directionality(
+            textDirection: TextDirection.rtl,
+            child: Scaffold(
+              body: StatefulBuilder(
               builder: (context, refresh) => MainTabPager(
                 index: index,
                 onChanged: (next) => refresh(() => index = next),
@@ -288,6 +290,7 @@ void main() {
                 ],
               ),
             ),
+            ),
           ),
         ),
       );
@@ -300,10 +303,10 @@ void main() {
       expect(index, 0);
       final offset = homeScroll.offset;
       expect(offset, greaterThan(0));
-      await tester.dragFrom(const Offset(400, 240), const Offset(-250, 0));
+      await tester.dragFrom(const Offset(200, 240), const Offset(250, 0));
       await tester.pumpAndSettle();
       expect(index, 1);
-      await tester.dragFrom(const Offset(200, 240), const Offset(250, 0));
+      await tester.dragFrom(const Offset(400, 240), const Offset(-250, 0));
       await tester.pumpAndSettle();
       expect(index, 0);
       expect(homeScroll.offset, offset);
@@ -312,7 +315,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(index, 0);
       for (var n = 0; n < 2; n++) {
-        await tester.dragFrom(const Offset(400, 240), const Offset(-250, 0));
+        await tester.dragFrom(const Offset(200, 240), const Offset(250, 0));
         await tester.pumpAndSettle();
       }
       expect(index, 2);
@@ -322,7 +325,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(index, 2);
-      await tester.dragFrom(const Offset(400, 240), const Offset(-250, 0));
+      await tester.dragFrom(const Offset(200, 240), const Offset(250, 0));
       await tester.pumpAndSettle();
       expect(index, 3);
       expect(tester.takeException(), isNull);

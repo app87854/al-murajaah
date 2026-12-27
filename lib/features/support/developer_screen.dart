@@ -70,7 +70,7 @@ class _DeveloperScreenState extends State<DeveloperScreen>
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Discovery could not be remembered on this device.'),
+            content: Text('تعذّر تذكّر هذا الاكتشاف على هذا الجهاز.'),
           ),
         );
       }
@@ -103,7 +103,7 @@ class _DeveloperScreenState extends State<DeveloperScreen>
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Website could not be opened.')),
+          const SnackBar(content: Text('تعذّر فتح الموقع.')),
         );
       }
     }
@@ -129,16 +129,16 @@ class _DeveloperScreenState extends State<DeveloperScreen>
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Developer')),
+    appBar: AppBar(title: const Text('المطوّر')),
     body: ListView(
       padding: AppSpace.page,
       children: [
         Center(
           child: Semantics(
-            label: 'Al-Murāja\'ah mark',
+            label: 'شعار المراجعة',
             button: true,
             customSemanticsActions: {
-              const CustomSemanticsAction(label: 'Discover Where it began'):
+              const CustomSemanticsAction(label: 'اكتشاف «أين بدأت الحكاية»'):
                   _discover,
             },
             child: InkWell(
@@ -153,11 +153,11 @@ class _DeveloperScreenState extends State<DeveloperScreen>
           ),
         ),
         Text(
-          'Al-Murāja\'ah.',
+          'المراجعة.',
           style: Theme.of(context).textTheme.headlineSmall,
           textAlign: TextAlign.center,
         ),
-        const Text('Developed by S. Adnan', textAlign: TextAlign.center),
+        const Text('طوّره S. Adnan', textAlign: TextAlign.center),
         const SizedBox(height: 24),
         Card(
           child: ListTile(
@@ -182,7 +182,7 @@ class _DeveloperScreenState extends State<DeveloperScreen>
             child: TextButton.icon(
               onPressed: _openStory,
               icon: const Icon(Icons.auto_stories_outlined),
-              label: const Text('Where it began'),
+              label: const Text('أين بدأت الحكاية'),
             ),
           ),
       ],
@@ -214,7 +214,7 @@ class _OriginScreenState extends State<OriginScreen> {
           unawaited(
             showConfirmation(
               context,
-              message: 'Masha Allah, you found it!',
+              message: 'ما شاء الله، لقد وجدتها!',
               discovery: true,
             ),
           );
@@ -227,7 +227,7 @@ class _OriginScreenState extends State<OriginScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Where it began')),
+      appBar: AppBar(title: const Text('أين بدأت الحكاية')),
       body: ListView(
         padding: AppSpace.page,
         children: [
@@ -276,7 +276,7 @@ class _OriginScreenState extends State<OriginScreen> {
             const SizedBox(height: 16),
           ],
           const SizedBox(height: AppSpace.gap),
-          const SectionHeading('Recitations'),
+          const SectionHeading('التلاوات'),
           for (final recording in storyRecordings.where((r) => r.valid)) ...[
             CollectionTile(
               title: recording.name,
@@ -286,7 +286,7 @@ class _OriginScreenState extends State<OriginScreen> {
                   : () => widget.openRecording!(recording, false),
               actions: [
                 IconButton(
-                  tooltip: 'Play ${recording.name}',
+                  tooltip: 'تشغيل ${recording.name}',
                   icon: const Icon(Icons.play_arrow_rounded),
                   onPressed: widget.openRecording == null
                       ? null

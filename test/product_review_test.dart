@@ -33,38 +33,38 @@ void main() {
           home: ProductReview(catalog: Catalog.parse(jsonEncode(fixture))),
         ),
       );
-      await tester.ensureVisible(find.text('Continue passage'));
+      await tester.ensureVisible(find.text('متابعة المقطع'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Continue passage'));
+      await tester.tap(find.text('متابعة المقطع'));
       await tester.pumpAndSettle();
-      expect(find.text('Passage · 12:25–15:38'), findsOneWidget);
+      expect(find.text('مقطع · 12:25–15:38'), findsOneWidget);
       expect(find.text('0:49'), findsOneWidget);
       expect(find.text('−2:24'), findsOneWidget);
       expect(
-        find.text('Source position 13:14 · Passage length 3 min'),
+        find.text('الموضع في المصدر 13:14 · طول المقطع 3 دقائق'),
         findsOneWidget,
       );
-      await tester.tap(find.byTooltip('Close player'));
+      await tester.tap(find.byTooltip('إغلاق المشغّل'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Surahs'));
+      await tester.tap(find.text('السور'));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField), '41');
       await tester.pumpAndSettle();
-      expect(find.text('Recording under review'), findsOneWidget);
+      expect(find.text('التسجيل قيد المراجعة'), findsOneWidget);
       tester.testTextInput.hide();
-      await tester.ensureVisible(find.text('Fussilat'));
+      await tester.ensureVisible(find.text('فصلت'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Fussilat'));
+      await tester.tap(find.text('فصلت'));
       await tester.pumpAndSettle();
-      expect(find.text('Now listening'), findsNothing);
+      expect(find.text('الاستماع الآن'), findsNothing);
       await tester.enterText(find.byType(TextField), 'البقرة');
       await tester.pumpAndSettle();
       tester.testTextInput.hide();
-      await tester.ensureVisible(find.text('Al-Baqarah'));
+      await tester.ensureVisible(find.text('البقرة'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Al-Baqarah'));
+      await tester.tap(find.text('البقرة'));
       await tester.pumpAndSettle();
-      expect(find.text('Full surah'), findsOneWidget);
+      expect(find.text('سورة كاملة'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

@@ -26,7 +26,7 @@ void main() {
     );
     await tester.pump();
     expect(find.text('Verifying retained recording…'), findsNothing);
-    expect(find.text('Al-Murāja’ah'), findsOneWidget);
+    expect(find.text('المراجعة'), findsOneWidget);
     await tester.drag(
       find.byType(SingleChildScrollView),
       const Offset(0, -100),
@@ -35,7 +35,7 @@ void main() {
     pending.completeError(StateError('fixture initialization failure'));
     await tester.pumpAndSettle();
     await tester.pump(const Duration(milliseconds: 2500));
-    expect(find.text('Your library could not be opened.'), findsOneWidget);
+    expect(find.text('تعذّر فتح مكتبتك.'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

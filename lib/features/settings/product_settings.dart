@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/arabic_count.dart';
 import '../../core/database/app_database.dart';
 import '../../core/theme/product_components.dart';
 import '../../core/theme/home_text_controller.dart';
@@ -70,7 +71,7 @@ class _ProductSettingsState extends State<ProductSettings> {
       if (mounted) {
         setState(
           () => _error =
-              'Setting could not be saved. Your previous choice is retained.',
+              'تعذّر حفظ الإعداد. بقي اختيارك السابق كما هو.',
         );
       }
     } finally {
@@ -87,7 +88,7 @@ class _ProductSettingsState extends State<ProductSettings> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx),
-          child: const Text('Close'),
+          child: const Text('إغلاق'),
         ),
       ],
     ),
@@ -95,13 +96,13 @@ class _ProductSettingsState extends State<ProductSettings> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Settings')),
+    appBar: AppBar(title: const Text('الإعدادات')),
     body: StreamBuilder(
       stream: _settings,
       builder: (context, snapshot) {
         if (snapshot.hasError) {
           return const Center(
-            child: Text('Settings unavailable. Reopen to retry.'),
+            child: Text('الإعدادات غير متاحة. أعد الفتح للمحاولة مرة أخرى.'),
           );
         }
         if (!snapshot.hasData) {
@@ -128,15 +129,15 @@ class _ProductSettingsState extends State<ProductSettings> {
                   ),
                 ),
               SettingsGroup(
-                'Appearance',
+                'المظهر',
                 children: [
                   ListTile(
                     leading: const Icon(Icons.palette_outlined),
-                    title: const Text('Theme'),
+                    title: const Text('السمة'),
                     subtitle: Text(switch (settings.theme) {
-                      'dark' => 'Dark',
-                      'light' => 'Light',
-                      _ => 'Follow system',
+                      'dark' => 'داكنة',
+                      'light' => 'فاتحة',
+                      _ => 'حسب إعداد النظام',
                     }),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => context.push('/appearance'),
@@ -145,7 +146,7 @@ class _ProductSettingsState extends State<ProductSettings> {
                     secondary: showSwitchIcons
                         ? const Icon(Icons.translate_rounded)
                         : null,
-                    title: const Text('Alternate Home text'),
+                    title: const Text('نص بديل في الشاشة الرئيسية'),
                     value: settings.alternateHomeText == 1,
                     onChanged: _saving
                         ? null
@@ -164,7 +165,7 @@ class _ProductSettingsState extends State<ProductSettings> {
                             } catch (_) {
                               if (mounted) {
                                 setState(
-                                  () => _error = 'Setting could not be saved. Your previous choice is retained.',
+                                  () => _error = 'تعذّر حفظ الإعداد. بقي اختيارك السابق كما هو.',
                                 );
                               }
                             } finally {
@@ -176,8 +177,8 @@ class _ProductSettingsState extends State<ProductSettings> {
                     secondary: showSwitchIcons
                         ? const Icon(Icons.motion_photos_paused_outlined)
                         : null,
-                    title: const Text('Reduce motion'),
-                    subtitle: const Text('Keep decorative motion still'),
+                    title: const Text('تقليل الحركة'),
+                    subtitle: const Text('إبقاء الحركة التزيينية ثابتة'),
                     value: settings.reducedMotion == 1,
                     onChanged: _saving
                         ? null
@@ -187,8 +188,8 @@ class _ProductSettingsState extends State<ProductSettings> {
                     secondary: showSwitchIcons
                         ? const Icon(Icons.blur_on_rounded)
                         : null,
-                    title: const Text('Aurora background'),
-                    subtitle: const Text('Subtle colour in the player'),
+                    title: const Text('خلفية الشفق'),
+                    subtitle: const Text('لون هادئ في المشغّل'),
                     value: settings.auroraEnabled == 1,
                     onChanged: _saving
                         ? null
@@ -197,26 +198,26 @@ class _ProductSettingsState extends State<ProductSettings> {
                 ],
               ),
               SettingsGroup(
-                'Listening',
+                'الاستماع',
                 children: [
                   ListTile(
                     leading: const Icon(Icons.timelapse_rounded),
-                    title: const Text('Min. fulfillment'),
-                    subtitle: Text(minutes == 0 ? 'Off' : '$minutes min'),
+                    title: const Text('الحد الأدنى لإنجاز الهدف'),
+                    subtitle: Text(minutes == 0 ? 'متوقف' : arabicMinutes(minutes)),
                     trailing: const Icon(Icons.expand_more_rounded),
                     onTap: _saving
                         ? null
                         : () async {
                             final value = await showAppChoices<int>(
                               context: context,
-                              title: 'Min. fulfillment',
+                              title: 'الحد الأدنى لإنجاز الهدف',
                               value: minutes,
                               options: {
                                 for (final option in {
                                   ...[0, 1, 5, 10, 15, 30, 60],
                                   minutes,
                                 }.toList()..sort())
-                                  option: option == 0 ? 'Off' : '$option min',
+                                  option: option == 0 ? 'متوقف' : arabicMinutes(option),
                               },
                             );
                             if (value != null && mounted) {
@@ -227,14 +228,14 @@ class _ProductSettingsState extends State<ProductSettings> {
                 ],
               ),
               SettingsGroup(
-                'Downloads & storage',
+                'التنزيلات والتخزين',
                 children: [
                   SwitchListTile(
                     secondary: showSwitchIcons
                         ? const Icon(Icons.wifi_rounded)
                         : null,
-                    title: const Text('Download on Wi-Fi only'),
-                    subtitle: const Text('Applies to new downloads'),
+                    title: const Text('التنزيل عبر Wi-Fi فقط'),
+                    subtitle: const Text('ينطبق على التنزيلات الجديدة'),
                     value: settings.networkPolicy == 'wifi',
                     onChanged: _saving
                         ? null
@@ -245,11 +246,11 @@ class _ProductSettingsState extends State<ProductSettings> {
                     stream: _storage,
                     builder: (context, storage) => ListTile(
                       leading: const Icon(Icons.download_done_rounded),
-                      title: const Text('Downloaded recordings'),
+                      title: const Text('التسجيلات المنزّلة'),
                       subtitle: Text(
                         storage.hasError
-                            ? 'Storage information unavailable'
-                            : '${((storage.data ?? 0) / 1048576).toStringAsFixed(1)} MB on this device',
+                            ? 'معلومات التخزين غير متاحة'
+                            : '${((storage.data ?? 0) / 1048576).toStringAsFixed(1)} ميغابايت على هذا الجهاز',
                       ),
                       trailing: const Icon(Icons.chevron_right_rounded),
                       onTap: widget.downloaded,
@@ -258,13 +259,13 @@ class _ProductSettingsState extends State<ProductSettings> {
                 ],
               ),
               SettingsGroup(
-                'Backup & data',
+                'النسخ الاحتياطي والبيانات',
                 children: [
                   ListTile(
                     leading: const Icon(Icons.cloud_upload_outlined),
-                    title: const Text('Backup & restore'),
+                    title: const Text('النسخ الاحتياطي والاستعادة'),
                     subtitle: const Text(
-                      'Passages, stars & activity · Audio excluded',
+                      'المقاطع والمفضلة والنشاط · دون الصوت',
                     ),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => Navigator.of(context).push(
@@ -280,11 +281,11 @@ class _ProductSettingsState extends State<ProductSettings> {
                 ],
               ),
               SettingsGroup(
-                'About & support',
+                'حول التطبيق والدعم',
                 children: [
                   ListTile(
                     leading: const Icon(Icons.send_outlined),
-                    title: const Text('Send feedback'),
+                    title: const Text('إرسال ملاحظات'),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(
@@ -295,7 +296,7 @@ class _ProductSettingsState extends State<ProductSettings> {
                   ),
                   ListTile(
                     leading: const Icon(Icons.code_rounded),
-                    title: const Text('Developer'),
+                    title: const Text('المطوّر'),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(
@@ -309,8 +310,8 @@ class _ProductSettingsState extends State<ProductSettings> {
                   ),
                   ListTile(
                     leading: const Icon(Icons.record_voice_over_outlined),
-                    title: const Text('Credits'),
-                    subtitle: const Text('Muhammad Bukar Zarami · Hafs'),
+                    title: const Text('حقوق التسجيل'),
+                    subtitle: const Text('محمد بوكار زارامي · رواية حفص'),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(
@@ -320,25 +321,25 @@ class _ProductSettingsState extends State<ProductSettings> {
                   ),
                   ListTile(
                     leading: const Icon(Icons.privacy_tip_outlined),
-                    title: const Text('Privacy & help'),
+                    title: const Text('الخصوصية والمساعدة'),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => _information(
-                      'Privacy & help',
-                      'No account, microphone, contacts or location access is needed. Saves, settings, activity and diagnostics stay on your device until you choose to export them.\n\nFeedback sends only your message, category and any app/device details you review and choose to include. It goes through Cloudflare to public GitHub issues. Please do not include personal information. Providers may process request metadata.\n\nStreaming and downloads contact the audio host, which may retain request logs. There is no external analytics or crash reporting.\n\nAurora is optional and off by default. It becomes still when playback pauses, the player is hidden, the app is backgrounded or battery saver applies. Your phone’s reduced motion setting always takes priority.\n\nFor a recording or playback problem, use Audio diagnostics below. Include the surah and what happened when reporting an issue; export diagnostics only if you intend to share them.',
+                      'الخصوصية والمساعدة',
+                      'لا حاجة إلى حساب أو ميكروفون أو جهات اتصال أو الوصول إلى الموقع. تبقى المحفوظات والإعدادات والنشاط وبيانات التشخيص على جهازك حتى تختار تصديرها.\n\nلا ترسل الملاحظات إلا رسالتك وفئتها وأي تفاصيل عن التطبيق أو الجهاز تراجعها وتختار تضمينها. وتمر عبر Cloudflare إلى قضايا GitHub العامة. يُرجى عدم تضمين معلومات شخصية. وقد يعالج مقدّمو الخدمة البيانات الوصفية للطلب.\n\nيتصل البث والتنزيلات بمضيف الصوت، الذي قد يحتفظ بسجلات الطلبات. ولا توجد تحليلات خارجية ولا تقارير أعطال.\n\nخلفية الشفق اختيارية ومتوقفة افتراضيًا. وتصبح ثابتة عند إيقاف التشغيل مؤقتًا، أو إخفاء المشغّل، أو انتقال التطبيق إلى الخلفية، أو تفعيل توفير البطارية. ويكون لإعداد تقليل الحركة في هاتفك الأولوية دائمًا.\n\nعند وجود مشكلة في تسجيل أو في التشغيل، استخدم «تشخيص الصوت» أدناه. واذكر السورة وما حدث عند الإبلاغ عن مشكلة، ولا تصدّر بيانات التشخيص إلا إذا قصدت مشاركتها.',
                     ),
                   ),
                   ListTile(
                     leading: const Icon(Icons.description_outlined),
-                    title: const Text('Font and software licenses'),
+                    title: const Text('تراخيص الخطوط والبرمجيات'),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => showLicensePage(
                       context: context,
-                      applicationName: 'Al-Murāja\'ah',
+                      applicationName: 'المراجعة',
                     ),
                   ),
                   ListTile(
                     leading: const Icon(Icons.info_outline_rounded),
-                    title: const Text('About App'),
+                    title: const Text('حول التطبيق'),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(
@@ -365,11 +366,11 @@ class _ProductSettingsState extends State<ProductSettings> {
                           ),
                           licenses: () => showLicensePage(
                             context: context,
-                            applicationName: "Al-Murāja'ah",
+                            applicationName: 'المراجعة',
                           ),
                           privacy: () => _information(
-                            'Privacy & help',
-                            'Your saves, settings, listening activity and downloads are stored on this device. Audio streams and downloads come from Cloudinary, which may process request metadata.\n\nFeedback is optional and goes through Cloudflare to public GitHub issues. Your message and the app/device details you choose to include are public. Providers may process request metadata. Do not include personal information.\n\nThere are no accounts, advertising, external analytics or crash reporting. Diagnostics stay on the device until you choose to export and share them.',
+                            'الخصوصية والمساعدة',
+                            'تُحفظ محفوظاتك وإعداداتك ونشاط استماعك وتنزيلاتك على هذا الجهاز. ويأتي بث الصوت وتنزيلاته من Cloudinary، الذي قد يعالج البيانات الوصفية للطلب.\n\nإرسال الملاحظات اختياري، ويمر عبر Cloudflare إلى قضايا GitHub العامة. وتكون رسالتك وتفاصيل التطبيق أو الجهاز التي تختار تضمينها عامة. وقد يعالج مقدّمو الخدمة البيانات الوصفية للطلب. لا تضمّن معلومات شخصية.\n\nلا توجد حسابات ولا إعلانات ولا تحليلات خارجية ولا تقارير أعطال. وتبقى بيانات التشخيص على الجهاز حتى تختار تصديرها ومشاركتها.',
                           ),
                         ),
                       ),
@@ -377,7 +378,7 @@ class _ProductSettingsState extends State<ProductSettings> {
                   ),
                   ListTile(
                     leading: const Icon(Icons.bug_report_outlined),
-                    title: const Text('Audio diagnostics'),
+                    title: const Text('تشخيص الصوت'),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () => context.push('/diagnostics'),
                   ),

@@ -40,24 +40,24 @@ void main() {
         );
         await tester.tap(find.text('Edit'));
         await tester.pumpAndSettle();
-        expect(find.text('Edit passage'), findsOneWidget);
+        expect(find.text('تحرير المقطع'), findsOneWidget);
         expect(find.text('Save & apply'), findsNothing);
-        expect(find.text('Save & play'), findsNothing);
+        expect(find.text('حفظ وتشغيل'), findsNothing);
         final semantics = tester.ensureSemantics();
-        await tester.ensureVisible(find.text('Repeat options'));
-        await tester.tap(find.text('Repeat options'));
+        await tester.ensureVisible(find.text('خيارات التكرار'));
+        await tester.tap(find.text('خيارات التكرار'));
         await tester.pumpAndSettle();
-        await tester.ensureVisible(find.widgetWithText(TextField, 'Repeats'));
+        await tester.ensureVisible(find.widgetWithText(TextField, 'مرات التكرار'));
         await tester.pumpAndSettle();
         expect(find.byIcon(Icons.loop_rounded), findsOneWidget);
         expect(
           find.bySemanticsLabel(
-            RegExp('Total plays, including the first play'),
+            RegExp('مجموع مرات التشغيل، بما فيها المرة الأولى'),
           ),
           findsOneWidget,
         );
         semantics.dispose();
-        await tester.tap(find.text('Save'));
+        await tester.tap(find.text('حفظ'));
         await tester.pumpAndSettle();
         expect(result!.play, false);
         expect(result!.spec.startMs, 2000);
@@ -122,30 +122,30 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(Slider), findsOneWidget);
       expect(find.byType(RangeSlider), findsNothing);
-      expect(find.text('Set start · A'), findsOneWidget);
-      expect(find.text('Set end · B'), findsOneWidget);
-      await tester.ensureVisible(find.text('Fine-tune'));
+      expect(find.text('تعيين البداية · أ'), findsOneWidget);
+      expect(find.text('تعيين النهاية · B'), findsOneWidget);
+      await tester.ensureVisible(find.text('ضبط دقيق'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Fine-tune'));
+      await tester.tap(find.text('ضبط دقيق'));
       await tester.pumpAndSettle();
       await tester.enterText(
-        find.widgetWithText(TextField, 'A · time in full surah'),
+        find.widgetWithText(TextField, 'أ · الوقت في سورة كاملة'),
         '0:02',
       );
       await tester.enterText(
-        find.widgetWithText(TextField, 'B · time in full surah'),
+        find.widgetWithText(TextField, 'ب · الوقت في سورة كاملة'),
         '0:05',
       );
-      await tester.ensureVisible(find.text('A +0.1s'));
+      await tester.ensureVisible(find.text('أ +0.1 ث'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('A +0.1s'));
+      await tester.tap(find.text('أ +0.1 ث'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Name & save'));
+      await tester.tap(find.text('التسمية والحفظ'));
       await tester.pumpAndSettle();
-      final name = find.widgetWithText(TextField, 'Passage name');
+      final name = find.widgetWithText(TextField, 'اسم المقطع');
       await tester.ensureVisible(name);
       await tester.enterText(name, 'Today’s revision');
-      await tester.tap(find.text('Save'));
+      await tester.tap(find.text('حفظ'));
       await tester.pumpAndSettle();
       expect(result!.play, false);
       expect(result!.title, 'Today’s revision');
@@ -230,24 +230,24 @@ void main() {
         expect(finder.hitTestable(), findsOneWidget);
       }
 
-      await reveal(find.text('Set start · A'));
-      await tester.tap(find.text('Set start · A'));
+      await reveal(find.text('تعيين البداية · أ'));
+      await tester.tap(find.text('تعيين البداية · أ'));
       position.value = 5678;
       await tester.pump();
-      await reveal(find.text('Set end · B'));
-      await tester.tap(find.text('Set end · B'));
+      await reveal(find.text('تعيين النهاية · B'));
+      await tester.tap(find.text('تعيين النهاية · B'));
       await tester.pumpAndSettle();
-      expect(find.text('A · 0:01.234'), findsOneWidget);
-      expect(find.text('B · 0:05.678'), findsOneWidget);
+      expect(find.text('أ · 0:01.234'), findsOneWidget);
+      expect(find.text('ب · 0:05.678'), findsOneWidget);
       expect(find.byType(Slider), findsOneWidget);
       expect(find.byType(RangeSlider), findsNothing);
-      await tester.tap(find.text('Name & save'));
+      await tester.tap(find.text('التسمية والحفظ'));
       await tester.pumpAndSettle();
-      final name = find.widgetWithText(TextField, 'Passage name');
+      final name = find.widgetWithText(TextField, 'اسم المقطع');
       expect(tester.widget<TextField>(name).focusNode!.hasFocus, true);
       await reveal(name);
       await tester.enterText(name, 'Small-screen passage');
-      await tester.tap(find.text('Save'));
+      await tester.tap(find.text('حفظ'));
       await tester.pumpAndSettle();
       expect(result!.spec.startMs, 1234);
       expect(result!.spec.endMs, 5678);
@@ -285,13 +285,13 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    await mark('Set start · A');
+    await mark('تعيين البداية · أ');
     position.value = 5678;
     await tester.pump();
-    await mark('Set end · B');
-    await tester.tap(find.text('Name & save'));
+    await mark('تعيين النهاية · B');
+    await tester.tap(find.text('التسمية والحفظ'));
     await tester.pumpAndSettle();
-    for (final label in ['Cancel', 'Save', 'Save & play']) {
+    for (final label in ['إلغاء', 'حفظ', 'حفظ وتشغيل']) {
       expect(find.text(label).hitTestable(), findsOneWidget);
       expect(tester.getRect(find.text(label)).bottom, lessThanOrEqualTo(460));
     }

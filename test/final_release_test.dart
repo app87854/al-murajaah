@@ -294,8 +294,8 @@ void main() {
       expect(find.byType(ConfirmationOverlay), findsNothing);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text('Where it began'));
-      await tester.tap(find.text('Where it began'));
+      await tester.ensureVisible(find.text('أين بدأت الحكاية'));
+      await tester.tap(find.text('أين بدأت الحكاية'));
       await tester.pumpAndSettle();
       expect(find.byType(ConfirmationOverlay), findsNothing);
     },

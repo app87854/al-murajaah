@@ -11,6 +11,7 @@ abstract class RecordingSource {
   bool get available;
   String? get unavailableReason;
   String get arabicName => '';
+  String get displayName => arabicName.isNotEmpty ? arabicName : name;
   int? get number => null;
   bool get isOrigin => number == null;
   String get credit => [

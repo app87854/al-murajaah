@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../core/arabic_count.dart';
 import '../../core/database/app_database.dart';
 import '../../core/theme/product_components.dart';
 import 'activity_screen.dart';
@@ -64,7 +65,7 @@ class ActivityOverview extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Today', style: theme.textTheme.titleMedium),
+                Text('اليوم', style: theme.textTheme.titleMedium),
                 const SizedBox(height: 8),
                 ListeningTotal(
                   played,
@@ -76,7 +77,7 @@ class ActivityOverview extends StatelessWidget {
                 if (goal > 0) ...[
                   Semantics(
                     label:
-                        'Fulfillment ${(played / goal * 100).clamp(0, 100).round()} percent',
+                        'إنجاز الهدف ${(played / goal * 100).clamp(0, 100).round()} بالمئة',
                     child: LinearProgressIndicator(
                       value: (played / goal).clamp(0, 1),
                       minHeight: 6,
@@ -87,10 +88,10 @@ class ActivityOverview extends StatelessWidget {
                 ],
                 Semantics(
                   label: goal == 0
-                      ? 'Target off'
+                      ? 'الهدف متوقف'
                       : played >= goal
-                      ? 'Fulfilled'
-                      : 'Fulfilling',
+                      ? 'أُنجز الهدف'
+                      : 'جارٍ إنجاز الهدف',
                   excludeSemantics: true,
                   child: Row(
                     children: [
@@ -108,10 +109,10 @@ class ActivityOverview extends StatelessWidget {
                       Expanded(
                         child: Text(
                           goal == 0
-                              ? 'Target off'
+                              ? 'الهدف متوقف'
                               : played >= goal
-                              ? 'Fulfilled'
-                              : '${listeningDuration(goal)} fulfillment',
+                              ? 'أُنجز الهدف'
+                              : 'هدف مقداره ${listeningDuration(goal)}',
                         ),
                       ),
                     ],
@@ -134,9 +135,11 @@ class ActivityOverview extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('Streak', style: theme.textTheme.bodyMedium),
+                              Text('سلسلة أيام الاستماع', style: theme.textTheme.bodyMedium),
                               Text(
-                                '${currentListeningStreak(days, date)} ${currentListeningStreak(days, date) == 1 ? 'day' : 'days'}',
+                                arabicDays(
+                                  currentListeningStreak(days, date),
+                                ),
                                 style: theme.textTheme.titleLarge,
                               ),
                               const SizedBox(height: 8),
@@ -150,7 +153,7 @@ class ActivityOverview extends StatelessWidget {
                                     color: theme.colorScheme.secondary,
                                   ),
                                   Text(
-                                    'Best Streak · $bestStreak ${bestStreak == 1 ? 'day' : 'days'}',
+                                    'أطول سلسلة · ${arabicDays(bestStreak)}',
                                     style: theme.textTheme.labelLarge,
                                   ),
                                 ],
@@ -170,12 +173,12 @@ class ActivityOverview extends StatelessWidget {
         if (weeklyMs == 0) ...[
           const SizedBox(height: 16),
           Text(
-            'No listening recorded this week. Play a surah or passage to begin.',
+            'لم يُسجَّل استماع هذا الأسبوع. شغّل سورة أو مقطعًا للبدء.',
             style: theme.textTheme.bodyMedium,
           ),
         ],
         const SizedBox(height: 24),
-        const SectionHeading('Last 7 days'),
+        const SectionHeading('آخر 7 أيام'),
         Card(
           semanticContainer: false,
           child: Padding(
@@ -184,7 +187,7 @@ class ActivityOverview extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 ListeningTotal(weeklyMs, style: theme.textTheme.headlineSmall),
-                Text('Total listening time', style: theme.textTheme.bodySmall),
+                Text('مجموع وقت الاستماع', style: theme.textTheme.bodySmall),
                 const SizedBox(height: 24),
                 LayoutBuilder(
                   builder: (context, constraints) {
@@ -217,13 +220,13 @@ class ActivityOverview extends StatelessWidget {
                 ExpansionTile(
                   key: const PageStorageKey('daily-listening-details'),
                   tilePadding: EdgeInsets.zero,
-                  title: const Text('Details'),
+                  title: const Text('التفاصيل'),
                   children: [
                     for (final day in week)
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 8),
                         child: Align(
-                          alignment: Alignment.centerLeft,
+                          alignment: AlignmentDirectional.centerStart,
                           child: Tooltip(
                             message: listeningEquivalence(
                               byDate[localDate(day)]?.playedWallMs ?? 0,
@@ -250,12 +253,12 @@ class ActivityOverview extends StatelessWidget {
                 color: theme.colorScheme.primary,
               ),
               title: Text(
-                '$streak consecutive target ${streak == 1 ? 'fulfillment' : 'fulfillment'}',
+                '${arabicDays(streak)} من إنجاز الهدف على التوالي',
               ),
               subtitle: Text(
                 streak > 0 && today?.qualified != 1
-                    ? 'Keep the consistency, every day counts.'
-                    : 'Start now, every day counts.',
+                    ? 'حافظ على المواظبة، فكل يوم يُحتسب.'
+                    : 'ابدأ الآن، فكل يوم يُحتسب.',
               ),
             ),
           ),
@@ -263,13 +266,13 @@ class ActivityOverview extends StatelessWidget {
         const SizedBox(height: 24),
         AppChoiceField<int>(
           value: minutes,
-          label: 'Min. fulfillment',
+          label: 'الحد الأدنى لإنجاز الهدف',
           options: {
             for (final value in {
               ...[0, 1, 5, 10, 15, 30, 60],
               minutes,
             }.toList()..sort())
-              value: value == 0 ? 'Off' : '$value min',
+              value: value == 0 ? 'متوقف' : arabicMinutes(value),
           },
           onChanged: (value) {
             if (value != null) onGoalChanged(value);
@@ -301,19 +304,19 @@ class ActivityOverview extends StatelessWidget {
         ExpansionTile(
           key: const PageStorageKey('listening-methodology'),
           tilePadding: EdgeInsets.zero,
-          title: const Text('How listening time works'),
+          title: const Text('كيف يُحتسب وقت الاستماع'),
           childrenPadding: const EdgeInsets.only(bottom: 16),
           expandedCrossAxisAlignment: CrossAxisAlignment.start,
           children: const [
             Text(
-              'Only time spent playing recitation counts. Pauses, buffering, repeat gaps, speed changes and seek jumps are excluded.',
+              'لا يُحتسب إلا الوقت الذي تُشغَّل فيه التلاوة. وتُستبعد فترات الإيقاف المؤقت والتحميل وفواصل التكرار وتغييرات السرعة والقفز في الموضع.',
             ),
             SizedBox(height: 12),
             Text(
-              'Days use your device’s local date when measured. Credited dates stay fixed when you travel. Each day saves its target on its first listening credit.',
+              'تستخدم الأيام التاريخ المحلي لجهازك وقت القياس. وتبقى التواريخ المحتسبة ثابتة عند سفرك. ويحفظ كل يوم هدفه عند أول احتساب لاستماع فيه.',
             ),
             SizedBox(height: 12),
-            Text('A missed day is  “0 min”.'),
+            Text('يظهر اليوم الفائت بصيغة «0 دقيقة».'),
           ],
         ),
       ],
@@ -338,7 +341,7 @@ class _DayBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final label =
-        '${MaterialLocalizations.of(context).formatFullDate(date)}${today ? ', today' : ''}: ${recordedListening(record)}';
+        '${MaterialLocalizations.of(context).formatFullDate(date)}${today ? '، اليوم' : ''}: ${recordedListening(record)}';
     return Tooltip(
       message: '$label\n${listeningEquivalence(record?.playedWallMs ?? 0)}',
       triggerMode: TooltipTriggerMode.tap,
@@ -373,13 +376,13 @@ class _DayBar extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   const [
-                    'Mon',
-                    'Tue',
-                    'Wed',
-                    'Thu',
-                    'Fri',
-                    'Sat',
-                    'Sun',
+                    'الاثنين',
+                    'الثلاثاء',
+                    'الأربعاء',
+                    'الخميس',
+                    'الجمعة',
+                    'السبت',
+                    'الأحد',
                   ][date.weekday - 1],
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     fontWeight: today ? FontWeight.w700 : FontWeight.w400,

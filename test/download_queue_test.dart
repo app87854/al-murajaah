@@ -212,7 +212,7 @@ void main() {
       await queue.enqueue(assets[1]);
       await waitFor(() => queue.entry(assets[1].id).state == 'failed');
       expect(backend.starts.length, 1);
-      expect(queue.entry(assets[1].id).message, contains('free storage'));
+      expect(queue.entry(assets[1].id).message, contains('مساحة تخزين حرة'));
       await files.durable(assets.first).parent.create(recursive: true);
       await files.durable(assets.first).writeAsBytes(payload);
       backend.space = 1024 * 1024 * 1024;

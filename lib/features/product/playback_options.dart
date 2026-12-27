@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/arabic_count.dart';
 import '../../core/audio/session_spec.dart';
 
 class PlaybackOptions extends StatefulWidget {
@@ -37,15 +38,15 @@ class _PlaybackOptionsState extends State<PlaybackOptions> {
       if (mounted) {
         setState(
           () => sleep = minutes == 0
-              ? 'Off'
+              ? 'متوقف'
               : minutes == -1
-              ? 'After this pass'
-              : '$minutes minutes',
+              ? 'بعد هذه المرة'
+              : arabicMinutes(minutes),
         );
       }
     } catch (_) {
       if (mounted) {
-        setState(() => error = 'Could not change the sleep timer. Try again.');
+        setState(() => error = 'تعذّر تغيير مؤقّت النوم. حاول مرة أخرى.');
       }
     } finally {
       if (mounted) setState(() => changingTimer = false);
@@ -62,17 +63,17 @@ class _PlaybackOptionsState extends State<PlaybackOptions> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Playback options',
+              'خيارات التشغيل',
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 12),
             Text(
               widget.active
-                  ? 'Speed keeps your pass and position. Changing a gap starts a new series at pass 1.'
-                  : 'Options change this viewed draft. Explicit Play starts it.',
+                  ? 'تحافظ السرعة على مرة التشغيل الحالية وموضعك. أما تغيير الفاصل فيبدأ سلسلة جديدة من المرة الأولى.'
+                  : 'تغيّر الخيارات هذه المسودة المعروضة. ويبدأ تشغيلها عند الضغط على «تشغيل».',
             ),
             const SizedBox(height: 16),
-            const Text('Playback speed'),
+            const Text('سرعة التشغيل'),
             Wrap(
               spacing: 8,
               runSpacing: 4,
@@ -97,13 +98,13 @@ class _PlaybackOptionsState extends State<PlaybackOptions> {
             ),
             if (widget.spec.isPassage) ...[
               const SizedBox(height: 12),
-              const Text('Gap between passes'),
+              const Text('الفاصل بين مرات التشغيل'),
               Wrap(
                 spacing: 8,
                 children: [
                   for (final ms in [0, 2000, 5000, 10000])
                     ChoiceChip(
-                      label: Text('${ms ~/ 1000}s'),
+                      label: Text('${ms ~/ 1000} ث'),
                       selected: gap == ms,
                       onSelected: (_) => setState(() => gap = ms),
                     ),
@@ -119,11 +120,11 @@ class _PlaybackOptionsState extends State<PlaybackOptions> {
                   widget.spec.withOptions(speed: speed, gapMs: gap),
                 );
               },
-              child: const Text('Apply speed and gap'),
+              child: const Text('تطبيق السرعة والفاصل'),
             ),
             if (widget.active && widget.canSleep) ...[
               const Divider(height: 32),
-              Text('Sleep timer · active audio: $sleep'),
+              Text('مؤقّت النوم · الصوت النشط: $sleep'),
               Wrap(
                 spacing: 8,
                 runSpacing: 4,
@@ -135,19 +136,19 @@ class _PlaybackOptionsState extends State<PlaybackOptions> {
                           : () => _timer(m),
                       child: Text(
                         m == 0
-                            ? 'Off'
+                            ? 'متوقف'
                             : m == -1
-                            ? 'After this pass'
-                            : '$m minutes',
+                            ? 'بعد هذه المرة'
+                            : arabicMinutes(m),
                       ),
                     ),
                 ],
               ),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: const Text('Finish current pass at deadline'),
+                title: const Text('إنهاء المرة الحالية عند انتهاء المؤقّت'),
                 subtitle: const Text(
-                  'When off, pause immediately at the deadline. Applies when you select a timed duration.',
+                  'عند إيقافه، يتوقف التشغيل مؤقتًا فور انتهاء المؤقّت. وينطبق هذا عند اختيار مدة زمنية.',
                 ),
                 value: finish,
                 onChanged: changingTimer

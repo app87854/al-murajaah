@@ -118,7 +118,7 @@ void main() {
         await repo.setFavorite('passage', controller.savedId!, true);
         await controller.refreshSaved();
         expect(controller.selected, storyRecordings.first);
-        expect(controller.saved.single.recordingName, contains('Nasir'));
+        expect(controller.saved.single.recordingName, contains('ناصر'));
         expect(controller.saved.single.spec.assetId, 'brother-001');
         expect(controller.favorites, {'22'});
         expect(controller.recordingFavorites, {'brother-001'});
@@ -188,7 +188,7 @@ void main() {
       expect(player.playing, false);
       c.showActive();
       expect(c.activeRecording, storyRecordings[1]);
-      expect(handler.mediaItem.value!.artist, 'Nasir');
+      expect(handler.mediaItem.value!.artist, 'ناصر');
     } finally {
       c.dispose();
       await handler.dispose();
@@ -232,12 +232,12 @@ void main() {
       await tester.tap(find.text('Visit'));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField), '1111');
-      await tester.tap(find.text('Open'));
+      await tester.tap(find.text('فتح'));
       await tester.pump();
-      expect(find.text('Incorrect PIN'), findsOneWidget);
+      expect(find.text('رمز الدخول غير صحيح'), findsOneWidget);
       expect(find.text('Unlocked diagnostics'), findsNothing);
       await tester.enterText(find.byType(TextField), '4444');
-      await tester.tap(find.text('Open'));
+      await tester.tap(find.text('فتح'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Unlocked diagnostics'));
       await tester.pumpAndSettle();
@@ -245,7 +245,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(TextField), findsOneWidget);
       await tester.enterText(find.byType(TextField), '4444');
-      await tester.tap(find.text('Open'));
+      await tester.tap(find.text('فتح'));
       await tester.pumpAndSettle();
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
@@ -256,7 +256,7 @@ void main() {
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await tester.pump();
       expect(find.byType(TextField), findsOneWidget);
-      await tester.tap(find.text('Cancel'));
+      await tester.tap(find.text('إلغاء'));
       await tester.pumpAndSettle();
       expect(find.text('Visit'), findsOneWidget);
     },
@@ -267,7 +267,7 @@ void main() {
       final store = MemorySupportStore()..data['originDiscovered'] = true;
       await tester.pumpWidget(MaterialApp(home: DeveloperScreen(store: store)));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Where it began'));
+      await tester.tap(find.text('أين بدأت الحكاية'));
       await tester.pumpAndSettle();
       expect(find.byType(ConfirmationOverlay), findsNothing);
       await tester.pumpWidget(const SizedBox());
@@ -292,7 +292,7 @@ void main() {
       );
       await tester.tap(find.text('Celebrate'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Tap to dismiss'));
+      await tester.tap(find.text('اضغط للإغلاق'));
       await tester.pumpAndSettle();
       expect(find.byType(ConfirmationOverlay), findsNothing);
     },
@@ -319,8 +319,8 @@ void main() {
         find.byType(TextField),
         'Keep draft on unknown outcome',
       );
-      await tester.ensureVisible(find.text('Send'));
-      await tester.tap(find.text('Send'));
+      await tester.ensureVisible(find.text('إرسال'));
+      await tester.tap(find.text('إرسال'));
       await tester.pumpAndSettle();
       expect(find.byType(ConfirmationOverlay), findsNothing);
       expect(
@@ -330,10 +330,10 @@ void main() {
       client.result = Future.value(
         const FeedbackResult(FeedbackStatus.confirmed, 8),
       );
-      await tester.tap(find.text('Check submission'));
+      await tester.tap(find.text('التحقق من الإرسال'));
       await tester.pumpAndSettle();
       expect(find.byType(ConfirmationOverlay), findsOneWidget);
-      expect(find.text('Thank you for your feedback.'), findsOneWidget);
+      expect(find.text('شكرًا لملاحظاتك.'), findsOneWidget);
       expect(find.byIcon(Icons.check_circle_outline_rounded), findsOneWidget);
       expect((store.data['feedbackDraft'] as Map)['message'], '');
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);

@@ -27,7 +27,7 @@ class _ProductReviewState extends State<ProductReview> {
 
   void previewAction() => ScaffoldMessenger.of(context).showSnackBar(
     const SnackBar(
-      content: Text('Design preview. Playback and saved data are unchanged.'),
+      content: Text('معاينة للتصميم. لم يتغير التشغيل ولا البيانات المحفوظة.'),
     ),
   );
 
@@ -44,7 +44,7 @@ class _ProductReviewState extends State<ProductReview> {
         toolbarHeight: 64,
         leading: isPlayer
             ? IconButton(
-                tooltip: 'Close player',
+                tooltip: 'إغلاق المشغّل',
                 icon: const Icon(Icons.keyboard_arrow_down_rounded),
                 onPressed: () => setState(
                   () => page = tab == 0 ? ReviewPage.home : ReviewPage.surahs,
@@ -53,14 +53,14 @@ class _ProductReviewState extends State<ProductReview> {
             : null,
         title: Text(
           isPlayer
-              ? 'Now listening'
+              ? 'الاستماع الآن'
               : page == ReviewPage.home
-              ? "Al-Murāja'ah"
-              : 'Surahs',
+              ? 'المراجعة'
+              : 'السور',
         ),
         actions: [
           IconButton(
-            tooltip: isPlayer ? 'Player options' : 'Settings',
+            tooltip: isPlayer ? 'خيارات المشغّل' : 'الإعدادات',
             onPressed: previewAction,
             icon: Icon(isPlayer ? Icons.more_horiz : Icons.tune_rounded),
           ),
@@ -118,21 +118,21 @@ class _ProductReviewState extends State<ProductReview> {
                       NavigationDestination(
                         icon: Icon(Icons.home_outlined),
                         selectedIcon: Icon(Icons.home_rounded),
-                        label: 'Home',
+                        label: 'الرئيسية',
                       ),
                       NavigationDestination(
                         icon: Icon(Icons.menu_book_outlined),
                         selectedIcon: Icon(Icons.menu_book_rounded),
-                        label: 'Surahs',
+                        label: 'السور',
                       ),
                       NavigationDestination(
                         icon: Icon(Icons.bookmark_border_rounded),
-                        label: 'Saved',
+                        label: 'المحفوظة',
                         enabled: false,
                       ),
                       NavigationDestination(
                         icon: Icon(Icons.bar_chart_rounded),
-                        label: 'Activity',
+                        label: 'النشاط',
                         enabled: false,
                       ),
                     ],
@@ -152,7 +152,7 @@ class _PreviewNotice extends StatelessWidget {
     padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 7),
     color: Theme.of(context).colorScheme.secondaryContainer,
     child: Text(
-      'DESIGN PREVIEW · illustrative paused session',
+      'معاينة تصميم · جلسة متوقفة توضيحية',
       style: Theme.of(context).textTheme.labelSmall
           ?.copyWith(color: Theme.of(context).colorScheme.onSecondaryContainer),
     ),
@@ -174,7 +174,7 @@ class _Home extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       children: [
         Text(
-          'A little revision,\nevery day.',
+          'مراجعة قليلة،\nكل يوم.',
           style: text.headlineMedium?.copyWith(
             fontWeight: FontWeight.w600,
             height: 1.15,
@@ -182,7 +182,7 @@ class _Home extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Text(
-          'Return to your passage, at your own pace.',
+          'ارجع إلى مقطعك بالوتيرة التي تناسبك.',
           style: text.bodyMedium?.copyWith(color: colors.onSurfaceVariant),
         ),
         const SizedBox(height: 24),
@@ -192,27 +192,27 @@ class _Home extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const _Eyebrow('CONTINUE LISTENING'),
+                const _Eyebrow('متابعة الاستماع'),
                 const SizedBox(height: 12),
                 const Align(
                   alignment: Alignment.centerRight,
                   child: ArabicName('التوبة'),
                 ),
                 Text(
-                  'At-Tawbah',
+                  'التوبة',
                   style: text.titleLarge?.copyWith(fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Zarami · Hafs',
+                  'زارامي · حفص',
                   style: text.bodyMedium?.copyWith(
                     color: colors.onSurfaceVariant,
                   ),
                 ),
                 const SizedBox(height: 18),
-                const _Pill('Passage · 12:25–15:38'),
+                const _Pill('مقطع · 12:25–15:38'),
                 const SizedBox(height: 12),
-                Text('Today’s revision', style: text.titleMedium),
+                Text('مراجعة اليوم', style: text.titleMedium),
                 const SizedBox(height: 8),
                 const LinearProgressIndicator(
                   value: 49 / 193,
@@ -221,7 +221,7 @@ class _Home extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Paused at 0:49 of 3:13 · Pass 2 of 5',
+                  'توقف عند 0:49 من 3:13 · المرة 2 من 5',
                   style: text.bodySmall?.copyWith(
                     color: colors.onSurfaceVariant,
                   ),
@@ -232,7 +232,7 @@ class _Home extends StatelessWidget {
                   child: FilledButton.icon(
                     onPressed: onContinue,
                     icon: const Icon(Icons.play_arrow_rounded),
-                    label: const Text('Continue passage'),
+                    label: const Text('متابعة المقطع'),
                   ),
                 ),
               ],
@@ -241,7 +241,7 @@ class _Home extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         Text(
-          'Your listening library',
+          'مكتبة الاستماع',
           style: text.titleMedium?.copyWith(fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 12),
@@ -252,8 +252,8 @@ class _Home extends StatelessWidget {
               vertical: 8,
             ),
             leading: Icon(Icons.menu_book_rounded, color: colors.primary),
-            title: const Text('Browse all surahs'),
-            subtitle: const Text('114 surahs · Zarami'),
+            title: const Text('تصفح جميع السور'),
+            subtitle: const Text('114 سورة · زارامي'),
             trailing: const Icon(Icons.arrow_forward_rounded),
             onTap: onBrowse,
           ),
@@ -262,16 +262,16 @@ class _Home extends StatelessWidget {
         OutlinedButton.icon(
           onPressed: onFuture,
           icon: const Icon(Icons.favorite_border_rounded),
-          label: const Text('Starred'),
+          label: const Text('المفضلة'),
         ),
         const SizedBox(height: 24),
         Text(
-          'Daily listening',
+          'الاستماع اليومي',
           style: text.titleMedium?.copyWith(fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 6),
         Text(
-          'Your activity will appear here after listening.',
+          'سيظهر نشاطك هنا بعد الاستماع.',
           style: text.bodyMedium?.copyWith(color: colors.onSurfaceVariant),
         ),
       ],
@@ -305,14 +305,14 @@ class _Surahs extends StatelessWidget {
                 TextField(
                   onChanged: onQuery,
                   decoration: const InputDecoration(
-                    labelText: 'Search surahs',
-                    hintText: 'Name or number',
+                    labelText: 'البحث في السور',
+                    hintText: 'الاسم أو الرقم',
                     prefixIcon: Icon(Icons.search_rounded),
                   ),
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'Zarami · Hafs · ${rows.length} surahs',
+                  'زارامي · حفص · عدد السور: ${rows.length}',
                   style: Theme.of(context).textTheme.bodySmall
                       ?.copyWith(color: colors.onSurfaceVariant),
                 ),
@@ -323,7 +323,7 @@ class _Surahs extends StatelessWidget {
         if (rows.isEmpty)
           const SliverFillRemaining(
             child: Center(
-              child: Text('No matching surahs. Try a name or number.'),
+              child: Text('لا توجد سور مطابقة. جرّب اسمًا أو رقمًا.'),
             ),
           )
         else
@@ -383,7 +383,7 @@ class _SurahRow extends StatelessWidget {
                       child: ArabicName(recording.arabicName),
                     ),
                     Text(
-                      recording.name,
+                      'سورة ${recording.arabicName}',
                       style: text.titleMedium?.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
@@ -391,8 +391,8 @@ class _SurahRow extends StatelessWidget {
                     const SizedBox(height: 5),
                     Text(
                       recording.available
-                          ? '${playbackTime(recording.durationMs!)} · Not downloaded'
-                          : 'Recording under review',
+                          ? '${playbackTime(recording.durationMs!)} · غير منزّلة'
+                          : 'التسجيل قيد المراجعة',
                       style: text.bodySmall?.copyWith(
                         color: colors.onSurfaceVariant,
                       ),
@@ -447,7 +447,7 @@ class _Player extends StatelessWidget {
               ArabicName(recording.arabicName),
               const SizedBox(height: 8),
               Text(
-                recording.name,
+                recording.arabicName,
                 textAlign: TextAlign.center,
                 style: text.headlineSmall?.copyWith(
                   fontWeight: FontWeight.w600,
@@ -455,7 +455,7 @@ class _Player extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                'Zarami · Hafs',
+                'زارامي · حفص',
                 style: text.bodyMedium?.copyWith(
                   color: colors.onSurfaceVariant,
                 ),
@@ -464,17 +464,17 @@ class _Player extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 22),
-        Center(child: _Pill(passage ? 'Passage · 12:25–15:38' : 'Full surah')),
+        Center(child: _Pill(passage ? 'مقطع · 12:25–15:38' : 'سورة كاملة')),
         const SizedBox(height: 12),
         if (passage)
           Text(
-            'Today’s revision',
+            'مراجعة اليوم',
             textAlign: TextAlign.center,
             style: text.titleMedium,
           ),
         const SizedBox(height: 16),
         Text(
-          'Paused',
+          'متوقف مؤقتًا',
           textAlign: TextAlign.center,
           style: text.labelLarge?.copyWith(color: colors.onSurfaceVariant),
         ),
@@ -483,7 +483,7 @@ class _Player extends StatelessWidget {
           max: duration.toDouble(),
           onChanged: (_) => onAction(),
           semanticFormatterCallback: (value) =>
-              '${playbackTime(value.round())} into ${passage ? 'passage' : 'surah'}',
+              '${playbackTime(value.round())} من ${passage ? 'المقطع' : 'السورة'}',
         ),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -498,7 +498,7 @@ class _Player extends StatelessWidget {
         const SizedBox(height: 6),
         if (passage)
           Text(
-            'Source position 13:14 · Passage length 3 min',
+            'الموضع في المصدر 13:14 · طول المقطع 3 دقائق',
             textAlign: TextAlign.center,
             style: text.bodySmall?.copyWith(color: colors.onSurfaceVariant),
           ),
@@ -510,7 +510,7 @@ class _Player extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             IconButton(
-              tooltip: 'Back 10 seconds',
+              tooltip: 'الرجوع 10 ثوانٍ',
               iconSize: 32,
               onPressed: onAction,
               icon: const Icon(Icons.replay_10_rounded),
@@ -527,12 +527,12 @@ class _Player extends StatelessWidget {
                 child: const Icon(
                   Icons.play_arrow_rounded,
                   size: 42,
-                  semanticLabel: 'Resume playback',
+                  semanticLabel: 'استئناف التشغيل',
                 ),
               ),
             ),
             IconButton(
-              tooltip: 'Forward 10 seconds',
+              tooltip: 'التقديم 10 ثوانٍ',
               iconSize: 32,
               onPressed: onAction,
               icon: const Icon(Icons.forward_10_rounded),
@@ -552,10 +552,10 @@ class _Player extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const _Eyebrow('PLAY COUNT'),
+                    const _Eyebrow('عدد مرات التشغيل'),
                     const SizedBox(height: 4),
                     Text(
-                      passage ? 'Pass 2 of 5' : 'Play once',
+                      passage ? 'المرة 2 من 5' : 'تشغيل مرة واحدة',
                       style: text.titleMedium,
                     ),
                   ],
@@ -563,7 +563,7 @@ class _Player extends StatelessWidget {
                 OutlinedButton.icon(
                   onPressed: onAction,
                   icon: const Icon(Icons.repeat_rounded, size: 20),
-                  label: const Text('Change'),
+                  label: const Text('تغيير'),
                 ),
               ],
             ),
@@ -578,17 +578,17 @@ class _Player extends StatelessWidget {
             TextButton.icon(
               onPressed: onAction,
               icon: const Icon(Icons.content_cut_rounded),
-              label: const Text('Create passage'),
+              label: const Text('إنشاء مقطع'),
             ),
             TextButton.icon(
               onPressed: onAction,
               icon: const Icon(Icons.download_rounded),
-              label: const Text('Download'),
+              label: const Text('تنزيل'),
             ),
             TextButton.icon(
               onPressed: onAction,
               icon: const Icon(Icons.favorite_border_rounded),
-              label: const Text('Star'),
+              label: const Text('إضافة إلى المفضلة'),
             ),
           ],
         ),
@@ -619,19 +619,19 @@ class _MiniPlayer extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'At-Tawbah · Today’s revision',
+                    'التوبة · مراجعة اليوم',
                     style: Theme.of(context).textTheme.labelLarge,
                   ),
                   const SizedBox(height: 3),
                   Text(
-                    'Paused · Pass 2 of 5',
+                    'متوقف مؤقتًا · المرة 2 من 5',
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ],
               ),
             ),
             IconButton(
-              tooltip: 'Resume passage',
+              tooltip: 'استئناف المقطع',
               onPressed: onPlay,
               icon: const Icon(Icons.play_arrow_rounded),
             ),
@@ -650,7 +650,7 @@ class _Eyebrow extends StatelessWidget {
     label,
     style: Theme.of(context).textTheme.labelSmall?.copyWith(
       color: Theme.of(context).colorScheme.primary,
-      letterSpacing: 1.2,
+      letterSpacing: 0,
       fontWeight: FontWeight.w700,
     ),
   );

@@ -62,9 +62,9 @@ class ProductController extends ChangeNotifier {
   RecordingSource? get activeRecording =>
       _recording(handler.displaySession?.assetId);
   String get activeName =>
-      activeRecording?.name ??
+      activeRecording?.displayName ??
       dependencies.assets[handler.displaySession?.assetId]?.name ??
-      'Saved recording';
+      'تسجيل محفوظ';
   bool get viewedIsActive =>
       viewedSpec != null &&
       handler.displaySession != null &&
@@ -72,11 +72,11 @@ class ProductController extends ChangeNotifier {
   SessionSpec? get displayedSpec =>
       viewedIsActive ? handler.displaySession : viewedSpec;
   String get activeLabel => handler.displaySession?.isPassage == true
-      ? '${handler.displaySession?.passageTitle ?? 'Passage'} · $activeName'
+      ? '${handler.displaySession?.passageTitle ?? 'مقطع'} · $activeName'
       : handler.displaySession?.assetId.startsWith('brother-') == true ||
             handler.displaySession?.assetId.startsWith('origin-') == true
-      ? 'Recitation · $activeName'
-      : 'Full surah · $activeName';
+      ? 'تلاوة · $activeName'
+      : 'السورة كاملة · $activeName';
   void _changed() {
     if (!_closed) notifyListeners();
   }
@@ -90,7 +90,7 @@ class ProductController extends ChangeNotifier {
       await dependencies.downloads.initialize();
     } catch (error) {
       debugPrint('PRODUCT_RESTORE_ERROR $error');
-      message = 'Some saved library information could not be opened. Try reopening the app.';
+      message = 'تعذّر فتح بعض معلومات المكتبة المحفوظة. جرّب إعادة فتح التطبيق.';
     }
     _changed();
   }
@@ -144,7 +144,7 @@ class ProductController extends ChangeNotifier {
     draftTitle = passage.title;
     draftNote = passage.row.note ?? '';
     message = passage.review
-        ? 'Recording replaced. Review these saved timestamps; the original save is preserved. Original verified offline audio can still be used.'
+        ? 'استُبدل التسجيل. راجع هذه الطوابع الزمنية المحفوظة؛ فالمحفوظ الأصلي باقٍ. وما زال بإمكانك استخدام الصوت الأصلي الموثّق دون اتصال.'
         : null;
     _changed();
   }
@@ -175,7 +175,7 @@ class ProductController extends ChangeNotifier {
       }
     } catch (error) {
       debugPrint('PRODUCT_PLAY_ERROR $error');
-      if (token == _intent) message = 'Could not play this recording. Check your connection or verified download and try again.';
+      if (token == _intent) message = 'تعذّر تشغيل هذا التسجيل. تحقق من اتصالك أو من التنزيل الموثّق وحاول مرة أخرى.';
     } finally {
       if (token == _intent) {
         busy = false;
@@ -244,8 +244,8 @@ class ProductController extends ChangeNotifier {
       await handler.updateCount(count);
       if (count != null && count <= handler.pass && !handler.completed) {
         message = !view.withCount(count).continuesToNext
-            ? 'The new total is already reached. This play will finish, then stop.'
-            : 'This play will finish, then continue to the next surah.';
+            ? 'تم بلوغ المجموع الجديد بالفعل. ستنتهي مرة التشغيل هذه ثم يتوقف.'
+            : 'ستنتهي مرة التشغيل هذه ثم يستمر إلى السورة التالية.';
       }
     }
     _changed();
@@ -277,7 +277,7 @@ class ProductController extends ChangeNotifier {
             revised.playCount! <= handler.pass &&
             handler.spec?.sameItem(revised) == true &&
             !handler.completed) {
-          message = 'The new total is already reached. This play will finish, then stop.';
+          message = 'تم بلوغ المجموع الجديد بالفعل. ستنتهي مرة التشغيل هذه ثم يتوقف.';
         }
       }
     } catch (_) {
@@ -398,20 +398,20 @@ class ProductController extends ChangeNotifier {
   }
 
   String get status {
-    if (busy || handler.loading) return 'Loading audio…';
-    if (handler.lastError != null) return 'Playback paused after an error';
-    if (handler.completed) return 'Completed';
+    if (busy || handler.loading) return 'جارٍ تحميل الصوت…';
+    if (handler.lastError != null) return 'توقف التشغيل مؤقتًا بعد حدوث خطأ';
+    if (handler.completed) return 'اكتمل';
     final state = handler.diagnostics['processingState'];
-    if (state == 'buffering' || state == 'loading') return 'Loading audio…';
-    if (handler.inGap) return 'Between passes';
-    return handler.progressing ? 'Playing' : 'Paused';
+    if (state == 'buffering' || state == 'loading') return 'جارٍ تحميل الصوت…';
+    if (handler.inGap) return 'بين مرات التشغيل';
+    return handler.progressing ? 'جارٍ التشغيل' : 'متوقف مؤقتًا';
   }
 
   String get countLabel {
     final spec = handler.displaySession;
-    if (spec == null) return 'Play once';
+    if (spec == null) return 'التشغيل مرة واحدة';
     final pass = handler.displaySession == handler.spec ? handler.pass : 1;
-    return spec.playCount == null ? '∞' : '$pass of ${spec.playCount}';
+    return spec.playCount == null ? '∞' : '$pass من ${spec.playCount}';
   }
 
   @override

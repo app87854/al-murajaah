@@ -36,7 +36,7 @@ class ListeningRecorder {
         .listen(
           (settings) => _goalMs = settings.dailyGoalMs,
           onError: (Object failure) =>
-              error.value = 'Activity settings unavailable.',
+              error.value = 'إعدادات النشاط غير متاحة.',
         );
   }
   final AppDatabase db;
@@ -149,7 +149,7 @@ class ListeningRecorder {
       } catch (_) {
         // Audio remains usable. Pending measured credits retry with same IDs.
         error.value =
-            'Listening time could not be saved. Retrying automatically.';
+            'تعذّر حفظ وقت الاستماع. ستتم إعادة المحاولة تلقائيًا.';
       }
     });
     _writes = result;

@@ -51,7 +51,7 @@ class ProductDependencies {
       final previous = await repository.load();
       if (previous == null) rethrow;
       catalog = previous;
-      warning = 'Your saved library is available. The catalog update could not be applied.';
+      warning = 'مكتبتك المحفوظة متاحة. تعذّر تطبيق تحديث الفهرس.';
     }
     var originReady = false;
     try {
@@ -60,7 +60,7 @@ class ProductDependencies {
     } catch (_) {
       warning = [
         ?warning,
-        'Some origin recitations are unavailable. Try reopening the app.',
+        'بعض تلاوات الأصل غير متاحة. حاول إعادة فتح التطبيق.',
       ].join(' ');
     }
     final registry = <String, SampleAsset>{

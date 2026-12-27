@@ -43,7 +43,7 @@ class SessionSpec {
 
   bool get isOrigin =>
       assetId.startsWith('brother-') || assetId.startsWith('origin-');
-  String get sourceLabel => isOrigin ? 'recording' : 'full surah';
+  String get sourceLabel => isOrigin ? 'تسجيل' : 'سورة كاملة';
 
   bool get continuesToNext =>
       !isPassage &&

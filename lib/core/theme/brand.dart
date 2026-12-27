@@ -25,7 +25,7 @@ class BrandWordmark extends StatelessWidget {
     width: 150,
     height: 42,
     fit: BoxFit.contain,
-    semanticLabel: 'Al-Murāja\'ah',
+    semanticLabel: 'المراجعة',
   );
 }
 
@@ -54,21 +54,21 @@ class BrandedStartup extends StatelessWidget {
               if (!loading) const BrandMark(size: 184),
               const SizedBox(height: 16),
               Text(
-                loading ? 'Opening your listening library…' : 'Al-Murāja’ah',
+                loading ? 'جارٍ فتح مكتبة الاستماع…' : 'المراجعة',
                 style: Theme.of(context).textTheme.headlineSmall,
                 textAlign: TextAlign.center,
               ),
               if (failed) ...[
                 const SizedBox(height: 24),
                 const Text(
-                  'Your library could not be opened.',
+                  'تعذّر فتح مكتبتك.',
                   textAlign: TextAlign.center,
                 ),
                 if (retry != null)
-                  TextButton(onPressed: retry, child: const Text('Try again'))
+                  TextButton(onPressed: retry, child: const Text('حاول مجددًا'))
                 else
                   const Text(
-                    'Close and reopen the app to retry.',
+                    'أغلق التطبيق وأعد فتحه للمحاولة مجددًا.',
                     textAlign: TextAlign.center,
                   ),
               ],

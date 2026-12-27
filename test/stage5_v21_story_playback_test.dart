@@ -152,7 +152,7 @@ void main() {
           expect(handler.mediaItem.value!.title, recording.asset.name);
           expect(handler.mediaItem.value!.artist, recording.asset.reciter);
           expect(handler.mediaItem.value!.id, recording.asset.id);
-          expect(handler.mediaItem.value!.artist, isNot(contains('Zarami')));
+          expect(handler.mediaItem.value!.artist, isNot(contains('زارامي')));
           player.finish(twice: true);
           await until(() => handler.completed && !player.playing);
           expect(advances, 0);

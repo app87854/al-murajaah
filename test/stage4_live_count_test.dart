@@ -108,7 +108,7 @@ void main() {
             loads + 1,
             reason: 'Immutable clips require one replacement',
           );
-          expect(h.sleepLabel, '15 minutes');
+          expect(h.sleepLabel, '15 دقيقةً');
           final nativeClip =
               player.audioSources[player.currentIndex!] as ClippingAudioSource;
           expect(nativeClip.start!.inMilliseconds, 2500);
@@ -153,7 +153,7 @@ void main() {
           expect(player.plays, plays);
           expect(player.audioSources[player.currentIndex!], same(source));
           expect(player.audioSources.length, gap == 0 ? 33 : 65);
-          expect(h.sleepLabel, '15 minutes');
+          expect(h.sleepLabel, '15 دقيقةً');
           expect((await h.store.readCheckpoint())!['index'], 2);
           await h.updateCount(null);
           expect(h.pass, 3);
@@ -255,7 +255,7 @@ void main() {
     expect(player.mode, LoopMode.off);
     expect(player.audioSources.length, 3);
     expect(h.pass, 3);
-    expect(h.sleepLabel, 'Finishing this pass');
+    expect(h.sleepLabel, 'إنهاء هذه المرة');
     expect(player.loads, loads);
   });
 }

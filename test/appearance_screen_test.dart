@@ -33,18 +33,18 @@ void main() {
       final endInput = find.byWidgetPredicate(
         (widget) =>
             widget is TextField &&
-            widget.decoration?.labelText == 'B: source seconds',
+            widget.decoration?.labelText == 'ب: ثواني المصدر',
       );
       await tester.enterText(endInput, '7.25');
-      await tester.tap(find.byTooltip('Appearance'));
+      await tester.tap(find.byTooltip('المظهر'));
       await tester.pumpAndSettle();
       expect(find.byType(AppearanceScreen), findsOneWidget);
       expect(tester.testTextInput.isVisible, false);
 
-      for (final choice in ['Light', 'Dark']) {
+      for (final choice in ['الفاتح', 'الداكن']) {
         await tester.tap(find.widgetWithText(ChoiceChip, choice));
         await tester.pumpAndSettle();
-        final expected = choice == 'Light' ? Brightness.light : Brightness.dark;
+        final expected = choice == 'الفاتح' ? Brightness.light : Brightness.dark;
         expect(
           Theme.of(tester.element(find.byType(AppearanceScreen))).brightness,
           expected,
@@ -54,7 +54,7 @@ void main() {
         expect(handler.stops, 0);
       }
       tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
-      await tester.tap(find.widgetWithText(ChoiceChip, 'System'));
+      await tester.tap(find.widgetWithText(ChoiceChip, 'النظام'));
       await tester.pumpAndSettle();
       expect(
         Theme.of(tester.element(find.byType(AppearanceScreen))).brightness,
@@ -130,15 +130,15 @@ void main() {
             )
             .first;
         await tester.scrollUntilVisible(
-          find.text('Controls'),
+          find.text('عناصر التحكم'),
           250,
           scrollable: contentScroll,
         );
         await tester.pumpAndSettle();
-        expect(find.text('Controls'), findsOneWidget);
+        expect(find.text('عناصر التحكم'), findsOneWidget);
         expect(tester.takeException(), isNull);
         await tester.scrollUntilVisible(
-          find.textContaining('Example error:'),
+          find.textContaining('مثال على خطأ:'),
           250,
           scrollable: contentScroll,
         );

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import 'duration_display.dart';
 
+import '../../core/arabic_count.dart';
 import '../../core/audio/session_spec.dart';
 import '../../core/audio/transport_seek_bar.dart';
 import '../catalog/catalog.dart';
@@ -58,7 +59,7 @@ class PassageEditor extends StatefulWidget {
     this.recordingName = '',
     this.playing = false,
     this.previewing = false,
-    this.playbackStatus = 'Ready to listen',
+    this.playbackStatus = 'جاهز للاستماع',
     this.onSeek,
     this.onToggle,
   });
@@ -112,20 +113,20 @@ class _PassageEditorState extends State<PassageEditor> {
         await showDialog<bool>(
               context: context,
               builder: (ctx) => AlertDialog(
-                title: const Text('Discard passage edits?'),
+                title: const Text('تجاهل تعديلات المقطع؟'),
                 content: Text(
                   widget.editing
-                      ? 'Your saved passage stays unchanged.'
-                      : 'Your new passage will not be saved.',
+                      ? 'سيبقى مقطعك المحفوظ دون تغيير.'
+                      : 'لن يُحفظ مقطعك الجديد.',
                 ),
                 actions: [
                   TextButton(
                     onPressed: () => Navigator.pop(ctx, false),
-                    child: const Text('Keep editing'),
+                    child: const Text('متابعة التحرير'),
                   ),
                   FilledButton(
                     onPressed: () => Navigator.pop(ctx, true),
-                    child: const Text('Discard edits'),
+                    child: const Text('تجاهل التعديلات'),
                   ),
                 ],
               ),
@@ -187,7 +188,7 @@ class _PassageEditorState extends State<PassageEditor> {
         aMarked = true;
       }
       error = aMarked && bMarked && end - start < 1000
-          ? 'Set end B at least one second after start A.'
+          ? 'اجعل النهاية ب بعد البداية أ بثانية واحدة على الأقل.'
           : null;
     });
   }
@@ -241,7 +242,7 @@ class _PassageEditorState extends State<PassageEditor> {
     } catch (_) {
       setState(
         () => error =
-            'Name the passage, set A/B at least one second apart within the ${widget.spec.isOrigin ? 'recording' : 'surah'}, and use 1–999 total plays.',
+            'سمِّ المقطع، واجعل بين أ وب ثانية واحدة على الأقل داخل ${widget.spec.isOrigin ? 'التسجيل' : 'السورة'}، واستخدم من 1 إلى 999 مرة تشغيل في المجموع.',
       );
     }
   }
@@ -260,12 +261,12 @@ class _PassageEditorState extends State<PassageEditor> {
           endMs: e,
           isPassage: true,
           speed: spec.speed,
-          passageTitle: 'Boundary preview',
+          passageTitle: 'معاينة الحدود',
         ),
       );
     } catch (_) {
       if (mounted) {
-        setState(() => error = 'Enter valid boundaries before previewing.');
+        setState(() => error = 'أدخل حدودًا صالحة قبل المعاينة.');
       }
     }
   }
@@ -292,11 +293,11 @@ class _PassageEditorState extends State<PassageEditor> {
       child: Scaffold(
         appBar: AppBar(
           leading: IconButton(
-            tooltip: 'Cancel passage selection',
+            tooltip: 'إلغاء تحديد المقطع',
             onPressed: _close,
             icon: const Icon(Icons.close),
           ),
-          title: Text(widget.editing ? 'Edit passage' : 'Set passage'),
+          title: Text(widget.editing ? 'تحرير المقطع' : 'تحديد مقطع'),
         ),
         body: SingleChildScrollView(
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -311,12 +312,12 @@ class _PassageEditorState extends State<PassageEditor> {
                 ),
               const SizedBox(height: 12),
               Text(
-                '${widget.spec.isOrigin ? 'Recording' : 'Full surah'} timeline',
+                'الخط الزمني ${widget.spec.isOrigin ? 'للتسجيل' : 'للسورة الكاملة'}',
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
               Text(
                 widget.previewing
-                    ? 'Temporary preview · playback returns when you close'
+                    ? 'معاينة مؤقتة · يعود التشغيل عند الإغلاق'
                     : widget.playbackStatus,
               ),
               TransportSeekBar(
@@ -328,7 +329,7 @@ class _PassageEditorState extends State<PassageEditor> {
                 enabled: widget.onSeek != null,
                 onSeek: widget.onSeek ?? (_) async {},
                 semanticFormatter: (v) =>
-                    '${playbackTime(v.round())} in ${widget.spec.sourceLabel}',
+                    '${playbackTime(v.round())} في ${widget.spec.sourceLabel}',
                 positionLabels: (value) => Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -345,12 +346,12 @@ class _PassageEditorState extends State<PassageEditor> {
                         OutlinedButton.icon(
                           onPressed: () => _mark(false, value),
                           icon: const Icon(Icons.flag_outlined),
-                          label: const Text('Set start · A'),
+                          label: const Text('تعيين البداية · أ'),
                         ),
                         OutlinedButton.icon(
                           onPressed: () => _mark(true, value),
                           icon: const Icon(Icons.flag),
-                          label: const Text('Set end · B'),
+                          label: const Text('تعيين النهاية · ب'),
                         ),
                       ],
                     ),
@@ -365,7 +366,7 @@ class _PassageEditorState extends State<PassageEditor> {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   IconButton(
-                    tooltip: 'Back 10 seconds',
+                    tooltip: 'رجوع 10 ثوانٍ',
                     onPressed: widget.onSeek == null
                         ? null
                         : () => unawaited(
@@ -385,16 +386,16 @@ class _PassageEditorState extends State<PassageEditor> {
                     icon: Icon(widget.playing ? Icons.pause : Icons.play_arrow),
                     label: Text(
                       widget.playing
-                          ? 'Pause playback'
+                          ? 'إيقاف التشغيل مؤقتًا'
                           : widget.previewing
-                          ? 'Play preview'
+                          ? 'تشغيل المعاينة'
                           : widget.active
-                          ? 'Play recording'
-                          : 'Listen here',
+                          ? 'تشغيل التسجيل'
+                          : 'الاستماع هنا',
                     ),
                   ),
                   IconButton(
-                    tooltip: 'Forward 10 seconds',
+                    tooltip: 'تقديم 10 ثوانٍ',
                     onPressed: widget.onSeek == null
                         ? null
                         : () => unawaited(
@@ -412,10 +413,10 @@ class _PassageEditorState extends State<PassageEditor> {
               const SizedBox(height: 16),
               Text(
                 !aMarked
-                    ? 'Listen or seek, then mark your start with A.'
+                    ? 'استمع أو انتقل في التسجيل، ثم حدّد البداية بأ.'
                     : !bMarked
-                    ? 'Keep listening or seek, then mark your end with B.'
-                    : 'A/B are draft boundaries until you save.',
+                    ? 'تابع الاستماع أو الانتقال، ثم حدّد النهاية بب.'
+                    : 'حدّا أ وب في صورة مسودة حتى تحفظ.',
               ),
               const SizedBox(height: 12),
               Card(
@@ -426,18 +427,18 @@ class _PassageEditorState extends State<PassageEditor> {
                     children: [
                       Text(
                         aMarked && start >= 0
-                            ? 'A · ${_exact(start)}'
-                            : 'A · Start not set',
+                            ? 'أ · ${_exact(start)}'
+                            : 'أ · لم تُعيَّن البداية',
                       ),
                       const SizedBox(height: 8),
                       Text(
                         bMarked && end >= 0
-                            ? 'B · ${_exact(end)}'
-                            : 'B · End not set',
+                            ? 'ب · ${_exact(end)}'
+                            : 'ب · لم تُعيَّن النهاية',
                       ),
                       if (validRange)
                         Text(
-                          'Passage length: ${passageLengthLabel(end - start)}',
+                          'طول المقطع: ${passageLengthLabel(end - start)}',
                         ),
                     ],
                   ),
@@ -457,28 +458,28 @@ class _PassageEditorState extends State<PassageEditor> {
                         ? null
                         : () => _preview(false),
                     icon: const Icon(Icons.hearing),
-                    label: const Text('Preview start'),
+                    label: const Text('معاينة البداية'),
                   ),
                   TextButton.icon(
                     onPressed: !validRange || widget.onPreview == null
                         ? null
                         : () => _preview(true),
                     icon: const Icon(Icons.hearing),
-                    label: const Text('Preview end'),
+                    label: const Text('معاينة النهاية'),
                   ),
                 ],
               ),
               ExpansionTile(
-                title: const Text('Fine-tune'),
-                subtitle: const Text('Exact times and small adjustments'),
+                title: const Text('ضبط دقيق'),
+                subtitle: const Text('أوقات دقيقة وتعديلات صغيرة'),
                 childrenPadding: const EdgeInsets.symmetric(vertical: 8),
                 children: [
                   Text(
-                    'Times are measured from the start of the ${widget.spec.sourceLabel}.',
+                    'تُقاس الأوقات من بداية ${widget.spec.sourceLabel}.',
                   ),
                   for (final field in [
-                    (a, 'A · time in ${widget.spec.sourceLabel}', true),
-                    (b, 'B · time in ${widget.spec.sourceLabel}', false),
+                    (a, 'أ · الوقت في ${widget.spec.sourceLabel}', true),
+                    (b, 'ب · الوقت في ${widget.spec.sourceLabel}', false),
                   ]) ...[
                     const SizedBox(height: 12),
                     TextField(
@@ -494,7 +495,7 @@ class _PassageEditorState extends State<PassageEditor> {
                       }),
                       decoration: InputDecoration(
                         labelText: field.$2,
-                        hintText: 'Seconds or mm:ss.sss',
+                        hintText: 'بالثواني أو بصيغة mm:ss.sss',
                       ),
                     ),
                     Wrap(
@@ -518,7 +519,7 @@ class _PassageEditorState extends State<PassageEditor> {
                               }
                             },
                             child: Text(
-                              '${field.$3 ? 'A' : 'B'} ${delta > 0 ? '+' : ''}${delta / 1000}s',
+                              '${field.$3 ? 'أ' : 'ب'} ${delta > 0 ? '+' : ''}${delta / 1000} ث',
                             ),
                           ),
                       ],
@@ -530,8 +531,8 @@ class _PassageEditorState extends State<PassageEditor> {
                 const SizedBox(height: 16),
                 Text(
                   widget.editing
-                      ? 'Save updates this passage. Playback stays in range, or moves to A.'
-                      : 'Save keeps playback. Save & play starts this new passage at A.',
+                      ? 'الحفظ يحدّث هذا المقطع. ويبقى التشغيل داخل النطاق أو ينتقل إلى أ.'
+                      : '«حفظ» يُبقي التشغيل كما هو. و«حفظ وتشغيل» يبدأ هذا المقطع الجديد من أ.',
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 16),
@@ -540,39 +541,39 @@ class _PassageEditorState extends State<PassageEditor> {
                   focusNode: nameFocus,
                   controller: title,
                   textCapitalization: TextCapitalization.sentences,
-                  decoration: const InputDecoration(labelText: 'Passage name'),
+                  decoration: const InputDecoration(labelText: 'اسم المقطع'),
                 ),
                 const SizedBox(height: 12),
                 TextField(
                   controller: note,
                   decoration: const InputDecoration(
-                    labelText: 'Note (optional)',
+                    labelText: 'ملاحظة (اختيارية)',
                   ),
                 ),
                 const SizedBox(height: 12),
                 ExpansionTile(
-                  title: const Text('Repeat options'),
+                  title: const Text('خيارات التكرار'),
                   subtitle: Text(
                     continuous
-                        ? 'Continuous · ${gap ~/ 1000}s gap'
-                        : '${count.text} total plays · ${gap ~/ 1000}s gap',
+                        ? 'متواصل · فاصل ${gap ~/ 1000} ث'
+                        : '${count.text} مرة تشغيل في المجموع · فاصل ${gap ~/ 1000} ث',
                   ),
                   children: [
                     Semantics(
-                      label: 'Total plays, including the first play',
+                      label: 'مجموع مرات التشغيل، بما فيها المرة الأولى',
                       child: TextField(
                         controller: count,
                         enabled: !continuous,
                         keyboardType: TextInputType.number,
                         onChanged: (_) => setState(() {}),
                         decoration: const InputDecoration(
-                          labelText: 'Repeats',
+                          labelText: 'مرات التكرار',
                           prefixIcon: Icon(Icons.loop_rounded),
                         ),
                       ),
                     ),
                     SwitchListTile(
-                      title: const Text('Continuous'),
+                      title: const Text('متواصل'),
                       value: continuous,
                       onChanged: (v) => setState(() => continuous = v),
                     ),
@@ -580,13 +581,13 @@ class _PassageEditorState extends State<PassageEditor> {
                       isExpanded: true,
                       initialValue: gap,
                       decoration: const InputDecoration(
-                        labelText: 'Gap between passes',
+                        labelText: 'الفاصل بين مرات التشغيل',
                       ),
                       items: [
                         for (final g in [0, 2000, 5000, 10000])
                           DropdownMenuItem(
                             value: g,
-                            child: Text('${g ~/ 1000} seconds'),
+                            child: Text(arabicSeconds(g ~/ 1000)),
                           ),
                       ],
                       onChanged: (v) => setState(() => gap = v!),
@@ -610,26 +611,26 @@ class _PassageEditorState extends State<PassageEditor> {
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  TextButton(onPressed: _close, child: const Text('Cancel')),
+                  TextButton(onPressed: _close, child: const Text('إلغاء')),
                   if (!naming)
                     FilledButton(
                       onPressed: validRange ? _name : null,
-                      child: const Text('Name & save'),
+                      child: const Text('التسمية والحفظ'),
                     ),
                   if (naming && !widget.editing)
                     OutlinedButton(
                       onPressed: () => _apply(false),
-                      child: const Text('Save'),
+                      child: const Text('حفظ'),
                     ),
                   if (naming && widget.editing)
                     FilledButton(
                       onPressed: () => _apply(false),
-                      child: const Text('Save'),
+                      child: const Text('حفظ'),
                     ),
                   if (naming && !widget.editing)
                     FilledButton(
                       onPressed: () => _apply(true),
-                      child: const Text('Save & play'),
+                      child: const Text('حفظ وتشغيل'),
                     ),
                 ],
               ),

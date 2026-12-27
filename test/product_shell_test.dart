@@ -76,7 +76,7 @@ class ProductTestHandler extends FocusTestHandler {
   @override
   bool get inGap => false;
   @override
-  String get sleepLabel => 'Off';
+  String get sleepLabel => 'متوقف';
   @override
   bool get sleepFinishesPass => true;
   @override
@@ -334,7 +334,7 @@ void main() {
         await tester.tap(
           find.descendant(
             of: find.byType(NavigationBar),
-            matching: find.text('Surahs'),
+            matching: find.text('السور'),
           ),
         );
         await tester.pumpAndSettle();
@@ -347,14 +347,14 @@ void main() {
         expect(tester.testTextInput.isVisible, false);
         await reveal(tester, find.byType(RepeatCountIcon));
         expect(find.text('∞'), findsOneWidget);
-        expect(find.textContaining('of infinity'), findsNothing);
+        expect(find.textContaining('من ∞'), findsNothing);
         expect(h.index, 8);
         expect(h.playing, true);
         expect(h.starts, 0);
         h.spec = h.spec!.withCount(33);
         h.revision.value++;
         await tester.pumpAndSettle();
-        expect(find.text('9 of 33'), findsOneWidget);
+        expect(find.text('9 من 33'), findsOneWidget);
         expect(
           find.text('33'),
           findsOneWidget,
@@ -384,18 +384,18 @@ void main() {
       try {
         await tester.pumpWidget(FoundationApp(handler: h, dependencies: deps));
         await tester.pumpAndSettle();
-        await tester.tap(find.byTooltip('Settings'));
+        await tester.tap(find.byTooltip('الإعدادات'));
         await tester.pumpAndSettle();
-        await reveal(tester, find.text('Developer'));
-        await tester.tap(find.text('Developer'));
+        await reveal(tester, find.text('المطوّر'));
+        await tester.tap(find.text('المطوّر'));
         await tester.pumpAndSettle();
-        expect(find.text('Developed by S. Adnan'), findsOneWidget);
+        expect(find.text('طوّره S. Adnan'), findsOneWidget);
         expect(h.spec, same(active));
         expect(h.playing, true);
         await tester.pageBack();
         await tester.pumpAndSettle();
-        await reveal(tester, find.text('Send feedback'));
-        await tester.tap(find.text('Send feedback'));
+        await reveal(tester, find.text('إرسال ملاحظات'));
+        await tester.tap(find.text('إرسال ملاحظات'));
         await tester.pumpAndSettle();
         await tester.enterText(
           find.byType(TextField),
@@ -430,7 +430,7 @@ void main() {
       try {
         await tester.pumpWidget(FoundationApp(handler: h, dependencies: deps));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Continue listening'));
+        await tester.tap(find.text('متابعة الاستماع'));
         await tester.pumpAndSettle();
         h.pendingDisplay = SessionSpec(
           assetId: recordings[8].assetId,
@@ -472,7 +472,7 @@ void main() {
       try {
         await tester.pumpWidget(FoundationApp(handler: h, dependencies: deps));
         await tester.pumpAndSettle();
-        for (final label in ['Surahs', 'Library', 'Activity']) {
+        for (final label in ['السور', 'المكتبة', 'النشاط']) {
           await tester.tap(
             find.descendant(
               of: find.byType(NavigationBar),
@@ -480,7 +480,7 @@ void main() {
             ),
           );
           await tester.pumpAndSettle();
-          await tester.tap(find.byTooltip('Settings'));
+          await tester.tap(find.byTooltip('الإعدادات'));
           await tester.pumpAndSettle();
           await tester.binding.handlePopRoute();
           await tester.pumpAndSettle();
@@ -488,7 +488,7 @@ void main() {
             tester
                 .widget<NavigationBar>(find.byType(NavigationBar))
                 .selectedIndex,
-            ['Home', 'Surahs', 'Library', 'Activity'].indexOf(label),
+            ['الرئيسية', 'السور', 'المكتبة', 'النشاط'].indexOf(label),
           );
           await tester.binding.handlePopRoute();
           await tester.pumpAndSettle();
@@ -502,11 +502,11 @@ void main() {
         await tester.tap(
           find.descendant(
             of: find.byType(NavigationBar),
-            matching: find.text('Surahs'),
+            matching: find.text('السور'),
           ),
         );
         await tester.pumpAndSettle();
-        await tester.tap(find.widgetWithText(TextField, 'Search surahs'));
+        await tester.tap(find.widgetWithText(TextField, 'البحث في السور'));
         tester.view.viewInsets = const FakeViewPadding(bottom: 240);
         await tester.pump();
         await tester.binding.handlePopRoute();
@@ -608,9 +608,9 @@ void main() {
       try {
         await tester.pumpWidget(FoundationApp(handler: h, dependencies: deps));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Activity'));
+        await tester.tap(find.text('النشاط'));
         await tester.pumpAndSettle();
-        expect(find.text('Today'), findsOneWidget);
+        expect(find.text('اليوم'), findsOneWidget);
         await tester.runAsync(() async {
           await deps.database.customStatement(
             'INSERT INTO listening_sessions (id,asset_id,started_utc_ms,speed) VALUES (?,?,?,1)',
@@ -640,7 +640,7 @@ void main() {
               find
                   .descendant(
                     of: find.byKey(const ValueKey('today-listening-summary')),
-                    matching: find.text('<1 min'),
+                    matching: find.text('أقل من دقيقة'),
                   )
                   .evaluate()
                   .isEmpty;
@@ -654,7 +654,7 @@ void main() {
         expect(
           find.descendant(
             of: find.byKey(const ValueKey('today-listening-summary')),
-            matching: find.text('<1 min'),
+            matching: find.text('أقل من دقيقة'),
           ),
           findsOneWidget,
         );
@@ -701,14 +701,14 @@ void main() {
                 as ProductController;
         await tester.runAsync(c.refreshSaved);
         await tester.pumpAndSettle();
-        await reveal(tester, find.text('Recent passages'));
+        await reveal(tester, find.text('المقاطع الأخيرة'));
         final cards = find.byType(CollectionTile);
         expect(c.saved, hasLength(3));
         expect(cards.evaluate().length, greaterThanOrEqualTo(2));
         final first = tester.getRect(cards.at(0)),
             second = tester.getRect(cards.at(1));
         expect(second.top - first.bottom, 12);
-        for (final tabName in ['Home', 'Library']) {
+        for (final tabName in ['الرئيسية', 'المكتبة']) {
           await tester.tap(
             find.descendant(
               of: find.byType(NavigationBar),
@@ -717,7 +717,7 @@ void main() {
           );
           await tester.pumpAndSettle();
           final list = find.byKey(
-            PageStorageKey(tabName == 'Home' ? 'product-home' : 'saved-false'),
+            PageStorageKey(tabName == 'الرئيسية' ? 'product-home' : 'saved-false'),
           );
           final before = tester.widget(list);
           for (final local in [true, false]) {
@@ -798,11 +798,11 @@ void main() {
           await tester.tap(
             find.descendant(
               of: find.byType(NavigationBar),
-              matching: find.text('Library'),
+              matching: find.text('المكتبة'),
             ),
           );
           await tester.pumpAndSettle();
-          expect(find.widgetWithText(AppBar, 'Library'), findsOneWidget);
+          expect(find.widgetWithText(AppBar, 'المكتبة'), findsOneWidget);
           await reveal(tester, find.text(longName));
           final card = find.ancestor(
             of: find.text(longName),
@@ -821,7 +821,7 @@ void main() {
           await tester.pumpAndSettle();
           expect(h.spec, same(original));
           expect(h.starts, 0);
-          await tester.tap(find.byTooltip('Close player'));
+          await tester.tap(find.byTooltip('إغلاق المشغّل'));
           await tester.pumpAndSettle();
           final scrollState = tester.state<ScrollableState>(
             find
@@ -834,8 +834,8 @@ void main() {
           );
           scrollState.position.jumpTo(0);
           await tester.pumpAndSettle();
-          await reveal(tester, find.byTooltip('Play Revision 7'));
-          await tester.tap(find.byTooltip('Play Revision 7'));
+          await reveal(tester, find.byTooltip('تشغيل Revision 7'));
+          await tester.tap(find.byTooltip('تشغيل Revision 7'));
           await tester.pumpAndSettle();
           expect(h.spec!.passageId, lastId);
           expect(h.starts, 1);
@@ -866,35 +866,35 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.byKey(const ValueKey('mini-player-open')));
         await tester.pumpAndSettle();
-        await reveal(tester, find.text('Set passage'));
-        await tester.tap(find.text('Set passage'));
+        await reveal(tester, find.text('تحديد مقطع'));
+        await tester.tap(find.text('تحديد مقطع'));
         await tester.pumpAndSettle();
         expect(h.starts, 0);
         expect(h.seeks, isEmpty);
         expect(h.pass, 3);
         expect(h.playing, true);
-        await tester.tap(find.text('Set start · A'));
+        await tester.tap(find.text('تعيين البداية · أ'));
         await tester.pump();
         h.elapsed = const Duration(milliseconds: 5678);
         h.positions.add(h.elapsed);
         await tester.pump();
         await tester.pump();
-        await tester.tap(find.text('Set end · B'));
+        await tester.tap(find.text('تعيين النهاية · B'));
         await tester.pumpAndSettle();
-        expect(find.text('A · 0:01.234'), findsOneWidget);
-        expect(find.text('B · 0:05.678'), findsOneWidget);
+        expect(find.text('أ · 0:01.234'), findsOneWidget);
+        expect(find.text('ب · 0:05.678'), findsOneWidget);
         expect(
           await tester.runAsync(() => PassageLibrary(deps.database).read()),
           isEmpty,
         );
         expect(h.spec, same(original));
-        await tester.tap(find.text('Name & save'));
+        await tester.tap(find.text('التسمية والحفظ'));
         await tester.pumpAndSettle();
-        final name = find.widgetWithText(TextField, 'Passage name');
+        final name = find.widgetWithText(TextField, 'اسم المقطع');
         expect(tester.widget<TextField>(name).focusNode!.hasFocus, true);
         expect(name.hitTestable(), findsOneWidget);
         await tester.enterText(name, 'Live markings');
-        await tester.tap(find.text('Save'));
+        await tester.tap(find.text('حفظ'));
         await tester.pumpAndSettle();
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 150)),
@@ -949,15 +949,15 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.byKey(const ValueKey('mini-player-open')));
         await tester.pumpAndSettle();
-        await reveal(tester, find.text('Edit passage'));
-        await tester.tap(find.text('Edit passage'));
+        await reveal(tester, find.text('تحرير المقطع'));
+        await tester.tap(find.text('تحرير المقطع'));
         await tester.pumpAndSettle();
-        expect(find.text('Full surah timeline'), findsOneWidget);
+        expect(find.text('الخط الزمني للسورة الكاملة'), findsOneWidget);
         expect(tester.widget<Slider>(find.byType(Slider)).value, 3000);
-        expect(find.text('A · 0:02.000'), findsOneWidget);
-        expect(find.text('B · 0:05.000'), findsOneWidget);
-        expect(find.text('Save'), findsOneWidget);
-        expect(find.text('Save & play'), findsNothing);
+        expect(find.text('أ · 0:02.000'), findsOneWidget);
+        expect(find.text('ب · 0:05.000'), findsOneWidget);
+        expect(find.text('حفظ'), findsOneWidget);
+        expect(find.text('حفظ وتشغيل'), findsNothing);
         expect(h.starts, 0);
         expect(h.playing, false);
         var slider = tester.widget<Slider>(find.byType(Slider));
@@ -981,7 +981,7 @@ void main() {
         slider.onChanged!(10000);
         slider.onChangeEnd!(10000);
         await tester.pumpAndSettle();
-        expect(h.spec!.passageTitle, 'Passage selection preview');
+        expect(h.spec!.passageTitle, 'معاينة تحديد المقطع');
         expect(h.spec!.startMs, 10000);
         expect(
           h.playing,
@@ -989,12 +989,12 @@ void main() {
           reason: 'seeking a paused selection must not start audio',
         );
         expect(tester.widget<Slider>(find.byType(Slider)).value, 10000);
-        await tester.tap(find.text('Set end · B'));
+        await tester.tap(find.text('تعيين النهاية · B'));
         await tester.pumpAndSettle();
         expect((await tester.runAsync(library.read))!.single.spec.endMs, 5000);
-        await tester.tap(find.text('Cancel'));
+        await tester.tap(find.text('إلغاء'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Discard edits'));
+        await tester.tap(find.text('تجاهل التعديلات'));
         await tester.pumpAndSettle();
         expect(h.spec!.passageId, id);
         expect(h.spec!.startMs, 2000);
@@ -1057,10 +1057,10 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.byKey(const ValueKey('mini-player-open')));
         await tester.pumpAndSettle();
-        await reveal(tester, find.text('Edit passage'));
-        await tester.tap(find.text('Edit passage'));
+        await reveal(tester, find.text('تحرير المقطع'));
+        await tester.tap(find.text('تحرير المقطع'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Set start · A'));
+        await tester.tap(find.text('تعيين البداية · أ'));
         await tester.pumpAndSettle();
         expect(
           (await tester.runAsync(library.read))!.single.spec.startMs,
@@ -1068,12 +1068,12 @@ void main() {
         );
         expect(h.spec!.startMs, 2000);
         expect(h.appliedPassages, isEmpty);
-        await reveal(tester, find.widgetWithText(TextField, 'Passage name'));
+        await reveal(tester, find.widgetWithText(TextField, 'اسم المقطع'));
         await tester.enterText(
-          find.widgetWithText(TextField, 'Passage name'),
+          find.widgetWithText(TextField, 'اسم المقطع'),
           'Updated selection',
         );
-        await tester.tap(find.text('Save'));
+        await tester.tap(find.text('حفظ'));
         await tester.pumpAndSettle();
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 150)),
@@ -1123,7 +1123,7 @@ void main() {
     try {
       await tester.pumpWidget(FoundationApp(handler: h, dependencies: deps));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Continue listening'));
+      await tester.tap(find.text('متابعة الاستماع'));
       await tester.pumpAndSettle();
       final slider = find.byType(Slider);
       final box = tester.getRect(slider);
@@ -1181,32 +1181,32 @@ void main() {
       try {
         await tester.pumpWidget(FoundationApp(handler: h, dependencies: deps));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Continue listening'));
+        await tester.tap(find.text('متابعة الاستماع'));
         await tester.pumpAndSettle();
-        await reveal(tester, find.text('Set passage'));
-        await tester.tap(find.text('Set passage'));
+        await reveal(tester, find.text('تحديد مقطع'));
+        await tester.tap(find.text('تحديد مقطع'));
         await tester.pumpAndSettle();
-        await reveal(tester, find.text('Fine-tune'));
-        await tester.tap(find.text('Fine-tune'));
+        await reveal(tester, find.text('ضبط دقيق'));
+        await tester.tap(find.text('ضبط دقيق'));
         await tester.pumpAndSettle();
         await tester.enterText(
-          find.widgetWithText(TextField, 'A · time in full surah'),
+          find.widgetWithText(TextField, 'أ · الوقت في سورة كاملة'),
           '2',
         );
         await tester.enterText(
-          find.widgetWithText(TextField, 'B · time in full surah'),
+          find.widgetWithText(TextField, 'ب · الوقت في سورة كاملة'),
           '5',
         );
-        await reveal(tester, find.text('Preview start'));
-        await tester.tap(find.text('Preview start'));
+        await reveal(tester, find.text('معاينة البداية'));
+        await tester.tap(find.text('معاينة البداية'));
         await tester.pumpAndSettle();
-        expect(h.spec!.passageTitle, 'Boundary preview');
-        await tester.tap(find.text('Name & save'));
+        expect(h.spec!.passageTitle, 'معاينة الحدود');
+        await tester.tap(find.text('التسمية والحفظ'));
         await tester.pumpAndSettle();
-        final name = find.widgetWithText(TextField, 'Passage name');
+        final name = find.widgetWithText(TextField, 'اسم المقطع');
         await tester.ensureVisible(name);
         await tester.enterText(name, 'Preview to saved');
-        await tester.tap(find.text('Save & play'));
+        await tester.tap(find.text('حفظ وتشغيل'));
         await tester.pumpAndSettle();
         for (var i = 0; i < 40 && h.spec?.passageId == null; i++) {
           await tester.runAsync(
@@ -1267,21 +1267,21 @@ void main() {
         await tester.tap(
           find.descendant(
             of: find.byType(NavigationBar),
-            matching: find.text('Library'),
+            matching: find.text('المكتبة'),
           ),
         );
         await tester.pumpAndSettle();
         expect(
           tester
               .widget<FilterChip>(
-                find.widgetWithText(FilterChip, 'All passages'),
+                find.widgetWithText(FilterChip, 'كل المقاطع'),
               )
               .selected,
           true,
         );
         expect(
           tester
-              .widget<FilterChip>(find.widgetWithText(FilterChip, 'Starred'))
+              .widget<FilterChip>(find.widgetWithText(FilterChip, 'المميّزة بنجمة'))
               .selected,
           false,
         );
@@ -1291,43 +1291,43 @@ void main() {
         );
         expect(inSheet('Starred revision'), findsOneWidget);
         expect(inSheet('Unstarred revision'), findsOneWidget);
-        await tester.tap(find.widgetWithText(FilterChip, 'Starred'));
+        await tester.tap(find.widgetWithText(FilterChip, 'المميّزة بنجمة'));
         await tester.pumpAndSettle();
-        expect(find.text('Surah · Full surah'), findsNothing);
-        expect(find.text('At-Tawbah'), findsNothing);
+        expect(find.text('سورة · السورة كاملة'), findsNothing);
+        expect(find.text('سورة التوبة'), findsNothing);
         expect(inSheet('Starred revision'), findsOneWidget);
-        expect(find.textContaining('Al-Fatihah\n0:02 – 0:05'), findsOneWidget);
+        expect(find.textContaining('الفاتحة\n0:02 – 0:05'), findsOneWidget);
         expect(inSheet('Unstarred revision'), findsNothing);
         await tester.tap(
           find.descendant(
             of: find.byType(NavigationBar),
-            matching: find.text('Home'),
+            matching: find.text('الرئيسية'),
           ),
         );
         await tester.pumpAndSettle();
-        await reveal(tester, find.widgetWithText(TextButton, 'Starred'));
-        await tester.tap(find.widgetWithText(TextButton, 'Starred'));
+        await reveal(tester, find.widgetWithText(TextButton, 'المميّزة بنجمة'));
+        await tester.tap(find.widgetWithText(TextButton, 'المميّزة بنجمة'));
         await tester.pumpAndSettle();
-        expect(find.widgetWithText(FilterChip, 'All passages'), findsNothing);
-        expect(find.widgetWithText(FilterChip, 'Starred'), findsNothing);
-        expect(find.text('Surah · Full surah'), findsOneWidget);
-        expect(find.text('At-Tawbah'), findsOneWidget);
+        expect(find.widgetWithText(FilterChip, 'كل المقاطع'), findsNothing);
+        expect(find.widgetWithText(FilterChip, 'المميّزة بنجمة'), findsNothing);
+        expect(find.text('سورة · السورة كاملة'), findsOneWidget);
+        expect(find.text('سورة التوبة'), findsOneWidget);
         expect(inSheet('Starred revision'), findsOneWidget);
         expect(inSheet('Unstarred revision'), findsNothing);
-        await tester.tap(find.byTooltip('Back to Home'));
+        await tester.tap(find.byTooltip('العودة إلى الرئيسية'));
         await tester.pumpAndSettle();
         await tester.tap(
           find.descendant(
             of: find.byType(NavigationBar),
-            matching: find.text('Surahs'),
+            matching: find.text('السور'),
           ),
         );
         await tester.pumpAndSettle();
-        await tester.tap(find.widgetWithText(FilterChip, 'Starred'));
+        await tester.tap(find.widgetWithText(FilterChip, 'المميّزة بنجمة'));
         await tester.pumpAndSettle();
-        expect(find.text('At-Tawbah'), findsOneWidget);
+        expect(find.text('التوبة'), findsOneWidget);
         expect(find.text('Starred revision'), findsNothing);
-        expect(find.text('Zarami · Hafs · 1 surahs'), findsOneWidget);
+        expect(find.text('زارامي · حفص · 1 سورة'), findsOneWidget);
         final selectedStars = Set<String>.of(c.passageFavorites);
         await tester.runAsync(() => c.favorite(catalog.chapter(9)));
         await tester.pumpAndSettle();
@@ -1361,34 +1361,34 @@ void main() {
         await tester.tap(
           find.descendant(
             of: find.byType(NavigationBar),
-            matching: find.text('Surahs'),
+            matching: find.text('السور'),
           ),
         );
         await tester.pumpAndSettle();
         await tester.tap(
           find.descendant(
             of: find.byType(CustomScrollView),
-            matching: find.text('Al-Fatihah'),
+            matching: find.text('الفاتحة'),
           ),
         );
         await tester.pumpAndSettle();
-        expect(find.bySemanticsLabel('Play recording'), findsOneWidget);
-        await reveal(tester, find.text('Options · 1.0×'));
-        expect(find.text('Stop'), findsNothing);
-        expect(find.text('Pause'), findsNothing);
-        expect(find.textContaining('Sleep:'), findsNothing);
-        await tester.tap(find.text('Options · 1.0×'));
+        expect(find.bySemanticsLabel('تشغيل التسجيل'), findsOneWidget);
+        await reveal(tester, find.text('الخيارات · 1.0×'));
+        expect(find.text('إيقاف'), findsNothing);
+        expect(find.text('إيقاف مؤقت'), findsNothing);
+        expect(find.textContaining('مؤقّت النوم:'), findsNothing);
+        await tester.tap(find.text('الخيارات · 1.0×'));
         await tester.pumpAndSettle();
-        expect(find.text('15 minutes'), findsNothing);
-        expect(find.text('Finish current pass at deadline'), findsNothing);
+        expect(find.text('15 دقيقةً'), findsNothing);
+        expect(find.text('إنهاء المرة الحالية عند انتهاء المؤقّت'), findsNothing);
         await tester.tap(find.text('0.75×'));
-        await tester.tap(find.text('Apply speed and gap'));
+        await tester.tap(find.text('تطبيق السرعة والفاصل'));
         await tester.pumpAndSettle();
         expect(h.spec, same(active));
         expect(h.playing, true);
         expect(h.starts, 0);
         expect(h.stops, 0);
-        expect(find.text('Options · 0.75×'), findsOneWidget);
+        expect(find.text('الخيارات · 0.75×'), findsOneWidget);
       } finally {
         await clean(tester, deps, h, root);
       }
@@ -1418,37 +1418,37 @@ void main() {
                 as ProductController;
         await tester.runAsync(c.refreshSaved);
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Continue listening'));
+        await tester.tap(find.text('متابعة الاستماع'));
         await tester.pumpAndSettle();
-        expect(find.text('Star surah'), findsNothing);
-        expect(find.text('Unstar surah'), findsNothing);
-        await reveal(tester, find.text('Star passage'));
-        await tester.tap(find.text('Star passage'));
+        expect(find.text('تمييز السورة بنجمة'), findsNothing);
+        expect(find.text('إزالة التمييز بنجمة عن السورة'), findsNothing);
+        await reveal(tester, find.text('تمييز المقطع بنجمة'));
+        await tester.tap(find.text('تمييز المقطع بنجمة'));
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 50)),
         );
         await tester.pumpAndSettle();
         expect(c.passageFavorites, contains(id));
         expect(c.favorites, isEmpty);
-        await tester.tap(find.byTooltip('Close player'));
+        await tester.tap(find.byTooltip('إغلاق المشغّل'));
         await tester.pumpAndSettle();
         await tester.tap(
           find.descendant(
             of: find.byType(NavigationBar),
-            matching: find.text('Surahs'),
+            matching: find.text('السور'),
           ),
         );
         await tester.pumpAndSettle();
         await tester.tap(
           find.descendant(
             of: find.byType(CustomScrollView),
-            matching: find.text('Al-Fatihah'),
+            matching: find.text('الفاتحة'),
           ),
         );
         await tester.pumpAndSettle();
-        await reveal(tester, find.text('Star surah'));
-        expect(find.text('Star passage'), findsNothing);
-        expect(find.text('Unstar passage'), findsNothing);
+        await reveal(tester, find.text('تمييز السورة بنجمة'));
+        expect(find.text('تمييز المقطع بنجمة'), findsNothing);
+        expect(find.text('إزالة التمييز بنجمة عن المقطع'), findsNothing);
         expect(c.passageFavorites, contains(id));
         expect(h.spec!.passageId, id);
         expect(h.starts, 0);
@@ -1478,24 +1478,24 @@ void main() {
         await tester.tap(
           find.descendant(
             of: find.byType(NavigationBar),
-            matching: find.text('Surahs'),
+            matching: find.text('السور'),
           ),
         );
         await tester.pumpAndSettle();
         await tester.tap(
           find.descendant(
             of: find.byType(CustomScrollView),
-            matching: find.text('Al-Fatihah'),
+            matching: find.text('الفاتحة'),
           ),
         );
         await tester.pumpAndSettle();
-        expect(find.bySemanticsLabel('Pause playback'), findsOneWidget);
+        expect(find.bySemanticsLabel('إيقاف التشغيل مؤقتًا'), findsOneWidget);
         expect(h.spec, same(active));
         expect(h.starts, 0);
         expect(h.pass, 3);
         expect(h.position.inMilliseconds, 8500);
-        await reveal(tester, find.text('3 of 33'));
-        expect(find.text('3 of 33'), findsOneWidget);
+        await reveal(tester, find.text('3 من 33'));
+        expect(find.text('3 من 33'), findsOneWidget);
       } finally {
         await clean(tester, deps, h, root);
       }
@@ -1517,7 +1517,7 @@ void main() {
         await tester.tap(
           find.descendant(
             of: find.byType(NavigationBar),
-            matching: find.text('Surahs'),
+            matching: find.text('السور'),
           ),
         );
         await tester.pumpAndSettle();
@@ -1566,87 +1566,87 @@ void main() {
       try {
         await tester.pumpWidget(FoundationApp(handler: h, dependencies: deps));
         await tester.pumpAndSettle();
-        await reveal(tester, find.widgetWithText(TextButton, 'Starred'));
-        await tester.tap(find.widgetWithText(TextButton, 'Starred'));
+        await reveal(tester, find.widgetWithText(TextButton, 'المميّزة بنجمة'));
+        await tester.tap(find.widgetWithText(TextButton, 'المميّزة بنجمة'));
         await tester.pumpAndSettle();
-        expect(find.widgetWithText(FilterChip, 'All passages'), findsNothing);
-        expect(find.widgetWithText(FilterChip, 'Starred'), findsNothing);
-        expect(find.byTooltip('Back to Home'), findsOneWidget);
+        expect(find.widgetWithText(FilterChip, 'كل المقاطع'), findsNothing);
+        expect(find.widgetWithText(FilterChip, 'المميّزة بنجمة'), findsNothing);
+        expect(find.byTooltip('العودة إلى الرئيسية'), findsOneWidget);
         expect(find.byKey(const ValueKey('mini-player-open')), findsOneWidget);
         await tester.binding.handlePopRoute();
         await tester.pumpAndSettle();
         await tester.tap(
           find.descendant(
             of: find.byType(NavigationBar),
-            matching: find.text('Surahs'),
+            matching: find.text('السور'),
           ),
         );
         await tester.pumpAndSettle();
         expect(
           tester
-              .widget<FilterChip>(find.widgetWithText(FilterChip, 'All'))
+              .widget<FilterChip>(find.widgetWithText(FilterChip, 'الكل'))
               .selected,
           true,
         );
-        expect(find.text('Zarami · Hafs · 114 surahs'), findsOneWidget);
-        await tester.tap(find.widgetWithText(FilterChip, 'Downloaded'));
+        expect(find.text('زارامي · حفص · 114 سورة'), findsOneWidget);
+        await tester.tap(find.widgetWithText(FilterChip, 'المنزّلة'));
         await tester.pumpAndSettle();
         await tester.tap(
           find.descendant(
             of: find.byType(NavigationBar),
-            matching: find.text('Surahs'),
+            matching: find.text('السور'),
           ),
         );
         await tester.pumpAndSettle();
         expect(
           tester
-              .widget<FilterChip>(find.widgetWithText(FilterChip, 'Downloaded'))
+              .widget<FilterChip>(find.widgetWithText(FilterChip, 'المنزّلة'))
               .selected,
           false,
         );
         await tester.enterText(
-          find.widgetWithText(TextField, 'Search surahs'),
+          find.widgetWithText(TextField, 'البحث في السور'),
           '41',
         );
         await tester.pumpAndSettle();
-        expect(find.byTooltip('Play Fussilat'), findsOneWidget);
-        await tester.tap(find.text('Fussilat'));
+        expect(find.byTooltip('تشغيل فصلت'), findsOneWidget);
+        await tester.tap(find.text('فصلت'));
         await tester.pumpAndSettle();
         expect(identical(h.spec, session), true);
         expect(h.playing, true);
         expect(h.starts, 0);
         expect(h.spec!.playCount, 33);
-        expect(find.byTooltip('Ready to play'), findsOneWidget);
+        expect(find.byTooltip('جاهز للتشغيل'), findsOneWidget);
         h.ended = true;
         h.revision.value++;
         await tester.pumpAndSettle();
         expect(
           find.byWidgetPredicate(
-            (w) => w is Icon && w.semanticLabel == 'Play recording',
+            (w) => w is Icon && w.semanticLabel == 'تشغيل التسجيل',
           ),
           findsOneWidget,
         );
-        await tester.tap(find.byTooltip('Close player'));
+        await tester.tap(find.byTooltip('إغلاق المشغّل'));
         await tester.pumpAndSettle();
-        expect(find.text('At-Tawbah passage'), findsOneWidget);
-        expect(find.text('Fussilat'), findsOneWidget);
+        expect(find.text('مقطع التوبة'), findsOneWidget);
+        expect(find.text('فصلت'), findsOneWidget);
         await tester.tap(
           find.descendant(
             of: find.byType(NavigationBar),
-            matching: find.text('Surahs'),
+            matching: find.text('السور'),
           ),
         );
         await tester.pumpAndSettle();
         expect(
           tester
               .widget<TextField>(
-                find.widgetWithText(TextField, 'Search surahs'),
+                find.widgetWithText(TextField, 'البحث في السور'),
               )
               .controller!
               .text,
           '',
         );
-        expect(find.text('Zarami · Hafs · 114 surahs'), findsOneWidget);
+        expect(find.text('زارامي · حفص · 114 سورة'), findsOneWidget);
       } finally {
         await clean(tester, deps, h, root);
       }
@@ -1661,28 +1661,28 @@ void main() {
         await tester.pumpWidget(FoundationApp(handler: h, dependencies: deps));
         await tester.pumpAndSettle();
         expect(find.byType(ProductShell), findsOneWidget);
-        expect(find.textContaining('DESIGN PREVIEW'), findsNothing);
-        await tester.tap(find.text('All surahs'));
+        expect(find.textContaining('معاينة تصميم'), findsNothing);
+        await tester.tap(find.text('كل السور'));
         await tester.pumpAndSettle();
         await tester.enterText(find.byType(TextField), '41');
         await tester.pumpAndSettle();
-        expect(find.text('Fussilat'), findsOneWidget);
-        await tester.tap(find.text('Fussilat'));
+        expect(find.text('فصلت'), findsOneWidget);
+        await tester.tap(find.text('فصلت'));
         await tester.pumpAndSettle();
         expect(h.spec, isNull);
         expect(h.starts, 0);
-        await tester.tap(find.bySemanticsLabel('Play recording'));
+        await tester.tap(find.bySemanticsLabel('تشغيل التسجيل'));
         await tester.pumpAndSettle();
         expect(h.spec!.assetId, 'zarami-hafs-041-v1');
         expect(h.spec!.isPassage, false);
         expect(h.spec!.playCount, 1);
-        expect(find.byTooltip('Playing'), findsOneWidget);
+        expect(find.byTooltip('جارٍ التشغيل'), findsOneWidget);
         final session = h.spec, starts = h.starts;
-        await tester.tap(find.byTooltip('Settings'));
+        await tester.tap(find.byTooltip('الإعدادات'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Theme'));
+        await tester.tap(find.text('السمة'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Dark'));
+        await tester.tap(find.text('داكن'));
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 30)),
         );
@@ -1710,30 +1710,30 @@ void main() {
       try {
         await tester.pumpWidget(FoundationApp(handler: h, dependencies: deps));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Continue listening'));
+        await tester.tap(find.text('متابعة الاستماع'));
         await tester.pumpAndSettle();
-        await reveal(tester, find.text('Set passage'));
-        await tester.tap(find.text('Set passage'));
+        await reveal(tester, find.text('تحديد مقطع'));
+        await tester.tap(find.text('تحديد مقطع'));
         await tester.pumpAndSettle();
-        await reveal(tester, find.text('Fine-tune'));
-        await tester.tap(find.text('Fine-tune'));
+        await reveal(tester, find.text('ضبط دقيق'));
+        await tester.tap(find.text('ضبط دقيق'));
         await tester.pumpAndSettle();
-        final a = find.widgetWithText(TextField, 'A · time in full surah'),
-            b = find.widgetWithText(TextField, 'B · time in full surah');
+        final a = find.widgetWithText(TextField, 'أ · الوقت في سورة كاملة'),
+            b = find.widgetWithText(TextField, 'ب · الوقت في سورة كاملة');
         await tester.enterText(a, '2');
         await tester.enterText(b, '5');
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Name & save'));
+        await tester.tap(find.text('التسمية والحفظ'));
         await tester.pumpAndSettle();
-        await reveal(tester, find.text('Repeat options'));
-        await tester.tap(find.text('Repeat options'));
+        await reveal(tester, find.text('خيارات التكرار'));
+        await tester.tap(find.text('خيارات التكرار'));
         await tester.pumpAndSettle();
-        await tester.enterText(find.widgetWithText(TextField, 'Repeats'), '3');
+        await tester.enterText(find.widgetWithText(TextField, 'مرات التكرار'), '3');
         expect(tester.testTextInput.isVisible, true);
-        final name = find.widgetWithText(TextField, 'Passage name');
+        final name = find.widgetWithText(TextField, 'اسم المقطع');
         await tester.ensureVisible(name);
         await tester.enterText(name, 'Keyboard protection');
-        await tester.tap(find.text('Save & play'));
+        await tester.tap(find.text('حفظ وتشغيل'));
         await tester.pumpAndSettle();
         for (var i = 0; i < 40 && h.spec?.isPassage != true; i++) {
           await tester.runAsync(
@@ -1749,9 +1749,9 @@ void main() {
         h.elapsed = const Duration(milliseconds: 1000);
         h.revision.value++;
         await tester.pump();
-        expect(find.text('2 of 3'), findsOneWidget);
+        expect(find.text('2 من 3'), findsOneWidget);
         await tester.scrollUntilVisible(
-          find.textContaining('In full surah 0:03'),
+          find.textContaining('الموضع في المصدر (سورة كاملة): 0:03'),
           -200,
           scrollable: find
               .byWidgetPredicate(
@@ -1762,9 +1762,9 @@ void main() {
               .first,
         );
         await tester.pumpAndSettle();
-        expect(find.textContaining('In full surah 0:03'), findsOneWidget);
+        expect(find.textContaining('الموضع في المصدر (سورة كاملة): 0:03'), findsOneWidget);
         await tester.scrollUntilVisible(
-          find.text('Stop'),
+          find.text('إيقاف'),
           100,
           scrollable: find
               .byWidgetPredicate(
@@ -1774,7 +1774,7 @@ void main() {
               )
               .first,
         );
-        await tester.tap(find.text('Stop'));
+        await tester.tap(find.text('إيقاف'));
         await tester.pumpAndSettle();
         expect(h.stops, 1);
         expect(tester.testTextInput.isVisible, false);
@@ -1804,9 +1804,9 @@ void main() {
     try {
       await tester.pumpWidget(FoundationApp(handler: h, dependencies: deps));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Continue listening'));
+      await tester.tap(find.text('متابعة الاستماع'));
       await tester.pumpAndSettle();
-      await reveal(tester, find.widgetWithText(FilledButton, 'Download'));
+      await reveal(tester, find.widgetWithText(FilledButton, 'تنزيل'));
       final scroll = tester.state<ScrollableState>(
         find
             .byWidgetPredicate(
@@ -1819,10 +1819,10 @@ void main() {
       scroll.position.jumpTo(scroll.position.maxScrollExtent);
       await tester.pumpAndSettle();
       expect(
-        tester.getBottomRight(find.widgetWithText(FilledButton, 'Download')).dy,
+        tester.getBottomRight(find.widgetWithText(FilledButton, 'تنزيل')).dy,
         lessThanOrEqualTo(752),
       );
-      await tester.tap(find.byTooltip('Close player'));
+      await tester.tap(find.byTooltip('إغلاق المشغّل'));
       await tester.pumpAndSettle();
       expect(
         find.text('Let not! A day fades away...').hitTestable(),
@@ -1879,7 +1879,7 @@ void main() {
         }
         expect(controller.saved.length, 1);
         await reveal(tester, find.text('Recent revision'));
-        expect(find.byTooltip('Play Recent revision'), findsOneWidget);
+        expect(find.byTooltip('تشغيل Recent revision'), findsOneWidget);
         await tester.tap(find.text('Recent revision'));
         await tester.pumpAndSettle();
         expect(h.spec, same(original));
@@ -1920,19 +1920,19 @@ void main() {
           await tester.tap(
             find.descendant(
               of: find.byType(NavigationBar),
-              matching: find.text('Surahs'),
+              matching: find.text('السور'),
             ),
           );
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull);
-          await tester.tap(find.text('Home'));
+          await tester.tap(find.text('الرئيسية'));
           await tester.pumpAndSettle();
-          await reveal(tester, find.text('Continue listening'));
-          await tester.tap(find.text('Continue listening'));
+          await reveal(tester, find.text('متابعة الاستماع'));
+          await tester.tap(find.text('متابعة الاستماع'));
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull);
-          await reveal(tester, find.text('Set passage'));
-          expect(find.text('Set passage').hitTestable(), findsOneWidget);
+          await reveal(tester, find.text('تحديد مقطع'));
+          expect(find.text('تحديد مقطع').hitTestable(), findsOneWidget);
         } finally {
           await clean(tester, deps, h, root);
         }
@@ -1969,7 +1969,7 @@ void main() {
         await tester.tap(
           find.descendant(
             of: find.byType(NavigationBar),
-            matching: find.text('Surahs'),
+            matching: find.text('السور'),
           ),
         );
         await tester.pumpAndSettle();
@@ -1980,7 +1980,7 @@ void main() {
           ),
           findsOneWidget,
         );
-        await tester.tap(find.byTooltip('Download ${recording.name}'));
+        await tester.tap(find.byTooltip('تنزيل ${recording.name}'));
         for (var i = 0; i < 30 && !queue.entry(recording.assetId).active; i++) {
           await tester.runAsync(
             () => Future<void>.delayed(const Duration(milliseconds: 20)),
@@ -1994,13 +1994,13 @@ void main() {
           reason: queue.entry(recording.assetId).label,
         );
         expect(
-          find.byTooltip('Cancel download ${recording.name}'),
+          find.byTooltip('إلغاء تنزيل ${recording.name}'),
           findsOneWidget,
         );
-        expect(find.byTooltip('Close player'), findsNothing);
+        expect(find.byTooltip('إغلاق المشغّل'), findsNothing);
         expect(h.spec, same(original));
         expect(h.starts, 0);
-        await tester.tap(find.byTooltip('Cancel download ${recording.name}'));
+        await tester.tap(find.byTooltip('إلغاء تنزيل ${recording.name}'));
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 100)),
         );
@@ -2019,20 +2019,20 @@ void main() {
           await queue.initialize();
         });
         await tester.pumpAndSettle();
-        await tester.tap(find.byTooltip('Delete download ${recording.name}'));
+        await tester.tap(find.byTooltip('حذف تنزيل ${recording.name}'));
         await tester.pumpAndSettle();
-        expect(find.text('Stop & delete'), findsNothing);
-        await tester.tap(find.text('Cancel'));
+        expect(find.text('إيقاف وحذف'), findsNothing);
+        await tester.tap(find.text('إلغاء'));
         await tester.pumpAndSettle();
         expect(queue.entry(recording.assetId).state, 'verified');
-        await tester.tap(find.byTooltip('Delete download ${recording.name}'));
+        await tester.tap(find.byTooltip('حذف تنزيل ${recording.name}'));
         await tester.pumpAndSettle();
         // A new local session after the ordinary prompt requires new consent.
         h.spec = SessionSpec(
           assetId: recording.assetId,
           durationMs: recording.durationMs!,
         );
-        await tester.tap(find.text('Delete download'));
+        await tester.tap(find.text('حذف التنزيل'));
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 100)),
         );
@@ -2040,9 +2040,9 @@ void main() {
         expect(queue.entry(recording.assetId).state, 'verified');
         expect(h.stops, 0);
         h.spec = original;
-        await tester.tap(find.byTooltip('Delete download ${recording.name}'));
+        await tester.tap(find.byTooltip('حذف تنزيل ${recording.name}'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Delete download'));
+        await tester.tap(find.text('حذف التنزيل'));
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 100)),
         );
@@ -2060,7 +2060,7 @@ void main() {
           ),
           hasLength(1),
         );
-        expect(find.byTooltip('Close player'), findsNothing);
+        expect(find.byTooltip('إغلاق المشغّل'), findsNothing);
         expect(tester.takeException(), isNull);
       } finally {
         await clean(tester, deps, h, root);
@@ -2122,7 +2122,7 @@ void main() {
         await tester.tap(
           find.descendant(
             of: find.byType(NavigationBar),
-            matching: find.text('Library'),
+            matching: find.text('المكتبة'),
           ),
         );
         await tester.pumpAndSettle();
@@ -2151,16 +2151,16 @@ void main() {
           () => Future<void>.delayed(const Duration(milliseconds: 150)),
         );
         await tester.pumpAndSettle();
-        await reveal(tester, find.widgetWithText(TextButton, 'Downloads'));
-        await tester.tap(find.widgetWithText(TextButton, 'Downloads'));
+        await reveal(tester, find.widgetWithText(TextButton, 'التنزيلات'));
+        await tester.tap(find.widgetWithText(TextButton, 'التنزيلات'));
         await tester.pumpAndSettle();
         expect(
           tester
-              .widget<FilterChip>(find.widgetWithText(FilterChip, 'Downloaded'))
+              .widget<FilterChip>(find.widgetWithText(FilterChip, 'المنزّلة'))
               .selected,
           true,
         );
-        await tester.dragFrom(const Offset(500, 250), const Offset(-300, 0));
+        await tester.dragFrom(const Offset(200, 250), const Offset(300, 0));
         await tester.pumpAndSettle();
         expect(
           tester
@@ -2168,7 +2168,7 @@ void main() {
               .selectedIndex,
           2,
         );
-        await tester.dragFrom(const Offset(200, 250), const Offset(300, 0));
+        await tester.dragFrom(const Offset(500, 250), const Offset(-300, 0));
         await tester.pumpAndSettle();
         expect(
           tester
@@ -2178,20 +2178,20 @@ void main() {
         );
         expect(
           tester
-              .widget<FilterChip>(find.widgetWithText(FilterChip, 'Downloaded'))
+              .widget<FilterChip>(find.widgetWithText(FilterChip, 'المنزّلة'))
               .selected,
           true,
         );
         await tester.tap(
           find.descendant(
             of: find.byType(NavigationBar),
-            matching: find.text('Surahs'),
+            matching: find.text('السور'),
           ),
         );
         await tester.pumpAndSettle();
         expect(
           tester
-              .widget<FilterChip>(find.widgetWithText(FilterChip, 'All'))
+              .widget<FilterChip>(find.widgetWithText(FilterChip, 'الكل'))
               .selected,
           true,
         );
@@ -2205,7 +2205,7 @@ void main() {
         );
         expect(h.starts, 0);
         expect(h.stops, 0);
-        await tester.dragFrom(const Offset(500, 250), const Offset(-300, 0));
+        await tester.dragFrom(const Offset(200, 250), const Offset(300, 0));
         await tester.pump(const Duration(milliseconds: 30));
         await tester.binding.handlePopRoute();
         await tester.pumpAndSettle();

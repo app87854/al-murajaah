@@ -45,14 +45,14 @@ void main() {
         await tester.pumpAndSettle();
         final input = find.byWidgetPredicate(
           (w) =>
-              w is TextField && w.decoration?.labelText == 'B: source seconds',
+              w is TextField && w.decoration?.labelText == 'ب: ثواني المصدر',
         );
         await tester.enterText(input, '7.25');
-        await tester.tap(find.byTooltip('Appearance'));
+        await tester.tap(find.byTooltip('المظهر'));
         await tester.pumpAndSettle();
         expect(find.byType(AppearanceScreen), findsOneWidget);
         expect(tester.testTextInput.isVisible, false);
-        await tester.tap(find.widgetWithText(ChoiceChip, 'Dark'));
+        await tester.tap(find.widgetWithText(ChoiceChip, 'الداكن'));
         await tester.pumpAndSettle();
         await tester.pageBack();
         await tester.pumpAndSettle();
@@ -65,8 +65,8 @@ void main() {
             .read(appRouterProvider);
         router.go('/missing');
         await tester.pumpAndSettle();
-        expect(find.text('Page unavailable'), findsOneWidget);
-        await tester.tap(find.text('Back to audio'));
+        expect(find.text('الصفحة غير متاحة'), findsOneWidget);
+        await tester.tap(find.text('العودة إلى الصوت'));
         await tester.pumpAndSettle();
         expect(find.byType(DiagnosticScreen), findsOneWidget);
         expect(handler.starts, 0);

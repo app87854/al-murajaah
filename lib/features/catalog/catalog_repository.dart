@@ -6,7 +6,15 @@ import 'catalog.dart';
 
 extension PlaybackRecording on CatalogRecording {
   SampleAsset get audioAsset =>
-      SampleAsset(assetId, name, url.toString(), byteSize, sha256);
+      SampleAsset(
+        assetId,
+        arabicName,
+        url.toString(),
+        byteSize,
+        sha256,
+        reciter: 'محمد بوكار زارامي',
+        riwayah: 'حفص',
+      );
 }
 
 /// Installs a validated manifest atomically without replacing retained identities.
@@ -39,9 +47,9 @@ class CatalogRepository {
         'INSERT OR IGNORE INTO reciters (id,display_name,attribution,source_info) VALUES (?,?,?,?)',
         [
           'zarami',
-          'Muhammad Bukar Zarami',
-          'Recordings used with permission',
-          'Owner-supplied Cloudinary collection',
+          'محمد بوكار زارامي',
+          'تسجيلات مستخدمة بإذن',
+          'مجموعة مقدّمة من المالك على Cloudinary',
         ],
       );
       batch.customStatement(
@@ -49,8 +57,8 @@ class CatalogRepository {
         [
           'zarami-hafs-v1',
           'zarami',
-          'Hafs',
-          'Verified distribution bytes; original introductions retained',
+          'حفص',
+          'بيانات توزيع موثّقة؛ والمقدمات الأصلية محفوظة',
         ],
       );
       for (final recording in catalog.recordings) {
@@ -123,7 +131,7 @@ class CatalogRepository {
           'availability': r['availability'],
           'unavailableReason': r['availability'] == 'published'
               ? null
-              : 'Recording under review',
+              : 'التسجيل قيد المراجعة',
         },
       );
     }
@@ -146,7 +154,7 @@ class CatalogRepository {
   Future<List<SampleAsset>> retainedPlaybackAssets() async {
     final names = {
       for (final s in await db.select(db.surahs).get())
-        s.number: s.transliteration,
+        s.number: s.arabicName,
     };
     return [
       for (final asset in await db.select(db.audioAssets).get())
@@ -155,7 +163,7 @@ class CatalogRepository {
             asset.editionId == 'zarami-hafs-v1')
           SampleAsset(
             asset.id,
-            '${names[asset.surahNumber] ?? 'Surah ${asset.surahNumber}'}${asset.availability == 'retired' ? ' (previous recording — review)' : ''}',
+            '${names[asset.surahNumber] ?? 'سورة ${asset.surahNumber}'}${asset.availability == 'retired' ? ' (التسجيل السابق — للمراجعة)' : ''}',
             asset.url,
             asset.byteSize!,
             asset.sha256!,

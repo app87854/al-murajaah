@@ -21,7 +21,7 @@ class PlaybackStateIndicator extends StatelessWidget {
               ? Icons.hourglass_top_rounded
               : progressing
               ? Icons.graphic_eq_rounded
-              : label == 'Ready to play'
+              : label == 'جاهز للتشغيل'
               ? Icons.play_circle_outline_rounded
               : Icons.pause_circle_outline_rounded,
           size: 22,
@@ -275,7 +275,7 @@ class _AppSearchFieldState extends State<AppSearchField> {
         builder: (_, value, _) => value.text.isEmpty
             ? const SizedBox.shrink()
             : IconButton(
-                tooltip: 'Clear search',
+                tooltip: 'مسح البحث',
                 icon: const Icon(Icons.close_rounded),
                 onPressed: () {
                   _text.clear();
@@ -359,9 +359,9 @@ class CollectionTile extends StatelessWidget {
             ),
             if (starred)
               Padding(
-                padding: const EdgeInsets.only(left: 6, top: 3),
+                padding: const EdgeInsetsDirectional.only(start: 6, top: 3),
                 child: Semantics(
-                  label: 'Starred',
+                  label: 'المميّزة بنجمة',
                   child: Icon(
                     Icons.star_rounded,
                     size: 16,
@@ -400,7 +400,7 @@ class CollectionTile extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         onTap: onOpen,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 8, 16),
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 8, 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -483,7 +483,7 @@ class SettingsGroup extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsets.only(left: 4),
+          padding: const EdgeInsetsDirectional.only(start: 4),
           child: SectionHeading(title),
         ),
         Card(

@@ -103,7 +103,15 @@ class CatalogRecording extends RecordingSource {
 
   @override
   SampleAsset get audioAsset =>
-      SampleAsset(assetId, name, url.toString(), byteSize, sha256);
+      SampleAsset(
+        assetId,
+        arabicName,
+        url.toString(),
+        byteSize,
+        sha256,
+        reciter: 'محمد بوكار زارامي',
+        riwayah: 'حفص',
+      );
 
   static CatalogRecording _parse(Map<String, dynamic> json) {
     int integer(String key) {

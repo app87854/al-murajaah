@@ -139,7 +139,7 @@ class _ProductShellState extends State<ProductShell> {
     try {
       await widget.dependencies.downloads.enqueue(recording.audioAsset);
     } catch (error) {
-      if (mounted) _notice('Download could not be queued. Try again.');
+      if (mounted) _notice('تعذّر بدء التنزيل. حاول مرة أخرى.');
     }
   }
 
@@ -151,20 +151,20 @@ class _ProductShellState extends State<ProductShell> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Delete downloaded ${recording.name}?'),
+        title: Text('حذف تنزيل ${recording.displayName}؟'),
         content: Text(
           local
-              ? 'Playback will stop. Your saved passages and recording information will remain.'
-              : 'Your saved passages and recording information will remain. You can download it again.',
+              ? 'سيتوقف التشغيل. وستبقى مقاطعك المحفوظة ومعلومات التسجيل.'
+              : 'ستبقى مقاطعك المحفوظة ومعلومات التسجيل. ويمكنك تنزيله مرة أخرى.',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: const Text('إلغاء'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text(local ? 'Stop & delete' : 'Delete download'),
+            child: Text(local ? 'إيقاف وحذف' : 'حذف التنزيل'),
           ),
         ],
       ),
@@ -172,9 +172,9 @@ class _ProductShellState extends State<ProductShell> {
     if (confirm != true) return;
     try {
       final bytes = await controller.deleteAudio(recording, stopLocal: local);
-      if (mounted) _notice('${(bytes / 1000000).toStringAsFixed(1)} MB freed');
+      if (mounted) _notice('حُرّرت ${(bytes / 1000000).toStringAsFixed(1)} ميغابايت');
     } catch (error) {
-      if (mounted) _notice('Download could not be deleted. Try again.');
+      if (mounted) _notice('تعذّر حذف التنزيل. حاول مرة أخرى.');
     }
   }
 
@@ -211,7 +211,7 @@ class _ProductShellState extends State<ProductShell> {
           endMs: spec.durationMs,
           isPassage: true,
           speed: spec.speed,
-          passageTitle: 'Passage selection preview',
+          passageTitle: 'معاينة تحديد المقطع',
         ),
         autoPlay: play,
       );
@@ -257,13 +257,13 @@ class _ProductShellState extends State<ProductShell> {
             builder: (_, _) => PassageEditor(
               spec: spec,
               sourcePositionMs: listeningPosition(),
-              recordingName: controller.selected?.name ?? 'Saved recording',
+              recordingName: controller.selected?.name ?? 'تسجيل محفوظ',
               playing:
                   (ownsOriginal() || ownsPreview()) && widget.handler.playing,
               previewing: ownsPreview(),
               playbackStatus: ownsOriginal()
                   ? controller.status
-                  : 'Listen or seek to choose your passage',
+                  : 'استمع أو انتقل في التسجيل لاختيار مقطعك',
               onSeek: seekInSurah,
               onToggle: toggleSelection,
               title: edit ? (existing?.title ?? controller.draftTitle) : '',
@@ -294,15 +294,15 @@ class _ProductShellState extends State<ProductShell> {
           await controller.playViewed(restart: true);
         }
         if (mounted) {
-          _notice('Passage saved');
+          _notice('حُفظ المقطع');
         }
       } catch (error) {
         await preview?.restore();
         if (mounted) {
           _notice(
             error is SavedPlaybackUpdateException
-                ? 'Passage saved, but the player or library could not be refreshed. Reopen it to check the new range.'
-                : 'Passage could not be saved. Your saved passage is unchanged. Please try again.',
+                ? 'حُفظ المقطع، لكن تعذّر تحديث المشغّل أو المكتبة. أعد فتحه للتحقق من النطاق الجديد.'
+                : 'تعذّر حفظ المقطع. وبقي مقطعك المحفوظ دون تغيير. حاول مرة أخرى.',
           );
         }
       }
@@ -323,15 +323,15 @@ class _ProductShellState extends State<ProductShell> {
           context: context,
           builder: (ctx) => StatefulBuilder(
             builder: (ctx, refresh) => AlertDialog(
-              title: const Text('Custom repeats'),
+              title: const Text('عدد تكرار مخصص'),
               scrollable: true,
               content: Semantics(
-                label: 'Total plays, including the first play',
+                label: 'مجموع مرات التشغيل، بما فيها المرة الأولى',
                 child: TextField(
                   controller: input,
                   keyboardType: TextInputType.number,
                   decoration: InputDecoration(
-                    labelText: 'Repeats (1–999)',
+                    labelText: 'مرات التكرار (1–999)',
                     prefixIcon: const Icon(Icons.loop_rounded),
                     errorText: error,
                   ),
@@ -340,19 +340,19 @@ class _ProductShellState extends State<ProductShell> {
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(ctx),
-                  child: const Text('Cancel'),
+                  child: const Text('إلغاء'),
                 ),
                 FilledButton(
                   onPressed: () {
                     final n = int.tryParse(input.text);
                     if (n == null || n < 1 || n > 999) {
-                      refresh(() => error = 'Enter 1–999');
+                      refresh(() => error = 'أدخل عددًا من 1 إلى 999');
                       return;
                     }
                     FocusScope.of(ctx).unfocus();
                     Navigator.pop(ctx, n);
                   },
-                  child: const Text('Apply'),
+                  child: const Text('تطبيق'),
                 ),
               ],
             ),
@@ -390,7 +390,7 @@ class _ProductShellState extends State<ProductShell> {
       try {
         await controller.applyOptions(speed: result.speed, gapMs: result.gapMs);
       } catch (_) {
-        if (mounted) _notice('Could not apply playback options. Try again.');
+        if (mounted) _notice('تعذّر تطبيق خيارات التشغيل. حاول مرة أخرى.');
       }
     }
   }
@@ -467,7 +467,7 @@ class _ProductShellState extends State<ProductShell> {
               : 64,
           leading: player || starredScreen
               ? IconButton(
-                  tooltip: player ? 'Close player' : 'Back to Home',
+                  tooltip: player ? 'إغلاق المشغّل' : 'العودة إلى الرئيسية',
                   icon: Icon(
                     player
                         ? Icons.keyboard_arrow_down_rounded
@@ -490,18 +490,18 @@ class _ProductShellState extends State<ProductShell> {
               ? const BrandWordmark()
               : Text(
                   player
-                      ? 'Player'
+                      ? 'المشغّل'
                       : starredScreen
-                      ? 'Starred'
+                      ? 'المميّزة بنجمة'
                       : tab == 2
-                      ? 'Library'
+                      ? 'المكتبة'
                       : tab == 0
                       ? (MediaQuery.textScalerOf(context).scale(16) > 22
-                            ? 'Home'
-                            : 'Al-Murāja\'ah')
+                            ? 'الرئيسية'
+                            : 'المراجعة')
                       : tab == 3
-                      ? 'Activity'
-                      : 'Surahs',
+                      ? 'النشاط'
+                      : 'السور',
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -512,7 +512,7 @@ class _ProductShellState extends State<ProductShell> {
                 open: () => setState(() => tab = 3),
               ),
             IconButton(
-              tooltip: 'Settings',
+              tooltip: 'الإعدادات',
               onPressed: _settings,
               icon: const Icon(Icons.tune_rounded),
             ),
@@ -538,7 +538,7 @@ class _ProductShellState extends State<ProductShell> {
                       controller.message = null;
                       _refresh();
                     },
-                    child: const Text('Dismiss'),
+                    child: const Text('إغلاق'),
                   ),
                 ],
               ),
@@ -634,20 +634,20 @@ class _ProductShellState extends State<ProductShell> {
                         NavigationDestination(
                           icon: Icon(Icons.home_outlined),
                           selectedIcon: Icon(Icons.home_rounded),
-                          label: 'Home',
+                          label: 'الرئيسية',
                         ),
                         NavigationDestination(
                           icon: Icon(Icons.menu_book_outlined),
                           selectedIcon: Icon(Icons.menu_book_rounded),
-                          label: 'Surahs',
+                          label: 'السور',
                         ),
                         NavigationDestination(
                           icon: Icon(Icons.bookmark_border_rounded),
-                          label: 'Library',
+                          label: 'المكتبة',
                         ),
                         NavigationDestination(
                           icon: Icon(Icons.bar_chart_rounded),
-                          label: 'Activity',
+                          label: 'النشاط',
                         ),
                       ],
                     ),
@@ -693,27 +693,27 @@ class _ProductShellState extends State<ProductShell> {
             TextButton.icon(
               onPressed: _allSurahs,
               icon: const Icon(Icons.menu_book_outlined),
-              label: const Text('All surahs'),
+              label: const Text('كل السور'),
             ),
             TextButton.icon(
               onPressed: () => _saved(starred: true),
               icon: const Icon(Icons.star_border_rounded),
-              label: const Text('Starred'),
+              label: const Text('المميّزة بنجمة'),
             ),
             TextButton.icon(
               onPressed: () => _filteredSurahs(downloaded: true),
               icon: const Icon(Icons.download_done_rounded),
-              label: const Text('Downloads'),
+              label: const Text('التنزيلات'),
             ),
           ],
         ),
         const SizedBox(height: 24),
         if (controller.saved.isNotEmpty) ...[
           SectionHeading(
-            'Recent passages',
+            'المقاطع الأخيرة',
             action: TextButton(
               onPressed: _saved,
-              child: const Text('View all'),
+              child: const Text('عرض الكل'),
             ),
           ),
           for (final passage in recent.take(3)) ...[
@@ -723,12 +723,12 @@ class _ProductShellState extends State<ProductShell> {
               details:
                   '${passage.recordingName} · ${playbackTime(passage.spec.startMs)} – ${playbackTime(passage.spec.endMs)}',
               warning: passage.review
-                  ? 'Recording/timestamps need review'
+                  ? 'يلزم مراجعة التسجيل والطوابع الزمنية'
                   : null,
               onOpen: () => _openSaved(passage),
               actions: [
                 IconButton(
-                  tooltip: 'Play ${passage.title}',
+                  tooltip: 'تشغيل ${passage.title}',
                   icon: const Icon(Icons.play_arrow_rounded),
                   onPressed: () => _openSaved(passage, playNow: true),
                 ),
@@ -761,8 +761,8 @@ class _ProductShellState extends State<ProductShell> {
         shape: shape,
         child: ListTile(
           leading: const Icon(Icons.headphones_rounded),
-          title: const Text('Begin listening'),
-          subtitle: const Text('Choose a surah to get started'),
+          title: const Text('ابدأ الاستماع'),
+          subtitle: const Text('اختر سورة للبدء'),
           trailing: const Icon(Icons.chevron_right_rounded),
           onTap: _allSurahs,
         ),
@@ -780,7 +780,7 @@ class _ProductShellState extends State<ProductShell> {
               children: [
                 Expanded(
                   child: Text(
-                    'Your listening',
+                    'استماعك',
                     style: text.labelLarge?.copyWith(
                       color: Theme.of(context).colorScheme.primary,
                     ),
@@ -812,8 +812,8 @@ class _ProductShellState extends State<ProductShell> {
               _originActive
                   ? '${widget.handler.displaySession!.isPassage ? '${controller.activeName} · ' : ''}${widget.dependencies.assets[widget.handler.displaySession?.assetId]?.reciter ?? ''}'
                   : widget.handler.displaySession!.isPassage
-                  ? '${controller.activeName} · Zarami'
-                  : 'Zarami · Hafs',
+                  ? '${controller.activeName} · زارامي'
+                  : 'زارامي · حفص',
               style: text.bodySmall,
             ),
             const SizedBox(height: 16),
@@ -830,7 +830,7 @@ class _ProductShellState extends State<ProductShell> {
                     ? Icons.open_in_full_rounded
                     : Icons.play_arrow_rounded,
               ),
-              label: const Text('Continue listening'),
+              label: const Text('متابعة الاستماع'),
             ),
           ],
         ),
@@ -859,7 +859,7 @@ class _ProductShellState extends State<ProductShell> {
               children: [
                 AppSearchField(
                   controller: search,
-                  label: 'Search surahs',
+                  label: 'البحث في السور',
                   onChanged: (value) => setState(() => query = value),
                 ),
                 const SizedBox(height: 12),
@@ -868,18 +868,18 @@ class _ProductShellState extends State<ProductShell> {
                   runSpacing: 4,
                   children: [
                     FilterChip(
-                      label: const Text('All'),
+                      label: const Text('الكل'),
                       selected: !onlyDownloaded && !onlyFavorites,
                       onSelected: (_) => _allSurahs(),
                     ),
                     FilterChip(
-                      label: const Text('Downloaded'),
+                      label: const Text('المنزّلة'),
                       selected: onlyDownloaded,
                       onSelected: (value) =>
                           setState(() => onlyDownloaded = value),
                     ),
                     FilterChip(
-                      label: const Text('Starred'),
+                      label: const Text('المميّزة بنجمة'),
                       selected: onlyFavorites,
                       onSelected: (value) =>
                           setState(() => onlyFavorites = value),
@@ -888,7 +888,7 @@ class _ProductShellState extends State<ProductShell> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Zarami · Hafs · ${rows.length} surahs',
+                  'زارامي · حفص · ${rows.length} سورة',
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
               ],
@@ -899,8 +899,8 @@ class _ProductShellState extends State<ProductShell> {
           const SliverToBoxAdapter(
             child: EmptyCollection(
               icon: Icons.search_rounded,
-              title: 'No matching surahs',
-              message: 'Try another name or filter.',
+              title: 'لا توجد سور مطابقة',
+              message: 'جرّب اسمًا أو مرشّحًا آخر.',
             ),
           )
         else
@@ -915,10 +915,10 @@ class _ProductShellState extends State<ProductShell> {
                 return Column(
                   children: [
                     CollectionTile(
-                      title: recording.name,
+                      title: 'سورة ${recording.arabicName}',
                       details: recording.available
                           ? '${playbackTime(recording.durationMs!)}${{'none', 'verified'}.contains(download.state) ? '' : ' · ${download.label}'}'
-                          : 'Recording under review',
+                          : 'التسجيل قيد المراجعة',
                       heading: Align(
                         alignment: Alignment.centerRight,
                         child: ArabicName(recording.arabicName),
@@ -934,12 +934,12 @@ class _ProductShellState extends State<ProductShell> {
                         if (recording.available)
                           IconButton(
                             tooltip: download.state == 'verified'
-                                ? 'Delete download ${recording.name}'
+                                ? 'حذف تنزيل ${recording.displayName}'
                                 : download.active
-                                ? 'Cancel download ${recording.name}'
+                                ? 'إلغاء تنزيل ${recording.displayName}'
                                 : download.state == 'failed'
-                                ? 'Retry download ${recording.name}'
-                                : 'Download ${recording.name}',
+                                ? 'إعادة محاولة تنزيل ${recording.displayName}'
+                                : 'تنزيل ${recording.displayName}',
                             icon: Icon(
                               download.state == 'verified'
                                   ? Icons.delete_outline_rounded
@@ -956,7 +956,7 @@ class _ProductShellState extends State<ProductShell> {
                                 : () => _download(recording),
                           ),
                         IconButton(
-                          tooltip: 'Play ${recording.name}',
+                          tooltip: 'تشغيل ${recording.displayName}',
                           onPressed: recording.available
                               ? () => _playRow(recording)
                               : null,
@@ -1056,7 +1056,7 @@ class _ProductShellState extends State<ProductShell> {
                             child: Text(
                               spec?.isPassage == true && passageTitle.isNotEmpty
                                   ? passageTitle
-                                  : recording?.name ?? 'Saved recording',
+                                  : recording?.displayName ?? 'تسجيل محفوظ',
                               textAlign: TextAlign.center,
                               style: text.headlineSmall?.copyWith(
                                 fontWeight: FontWeight.w600,
@@ -1066,10 +1066,10 @@ class _ProductShellState extends State<ProductShell> {
                           const SizedBox(width: 8),
                           PlaybackStateIndicator(
                             label: controller.viewedBusy
-                                ? 'Loading audio…'
+                                ? 'جارٍ تحميل الصوت…'
                                 : isActive
                                 ? controller.status
-                                : 'Ready to play',
+                                : 'جاهز للتشغيل',
                             progressing: isActive && widget.handler.progressing,
                             loading:
                                 controller.viewedBusy ||
@@ -1080,12 +1080,12 @@ class _ProductShellState extends State<ProductShell> {
                       const SizedBox(height: 6),
                       if (spec?.isPassage == true && passageTitle.isNotEmpty)
                         Text(
-                          recording?.name ?? 'Saved recording',
+                          recording?.displayName ?? 'تسجيل محفوظ',
                           textAlign: TextAlign.center,
                           style: text.bodyMedium,
                         ),
                       Text(
-                        recording?.credit ?? 'Zarami · Hafs',
+                        recording?.credit ?? 'زارامي · حفص',
                         style: text.bodySmall,
                       ),
                     ],
@@ -1099,10 +1099,10 @@ class _ProductShellState extends State<ProductShell> {
             child: Chip(
               label: Text(
                 spec?.isPassage == true
-                    ? 'Passage · ${playbackTime(spec!.startMs)}–${playbackTime(spec.endMs)}'
+                    ? 'مقطع · ${playbackTime(spec!.startMs)}–${playbackTime(spec.endMs)}'
                     : spec?.isOrigin == true
-                    ? 'Recitation'
-                    : 'Full surah',
+                    ? 'تلاوة'
+                    : 'السورة كاملة',
               ),
             ),
           ),
@@ -1127,11 +1127,11 @@ class _ProductShellState extends State<ProductShell> {
                 !widget.handler.loading,
             onSeek: controller.seek,
             semanticFormatter: (value) =>
-                '${playbackTime(value.round())} into ${spec?.isPassage == true
-                    ? 'passage'
+                '${playbackTime(value.round())} من ${spec?.isPassage == true
+                    ? 'المقطع'
                     : spec?.isOrigin == true
-                    ? 'recording'
-                    : 'surah'}',
+                    ? 'التسجيل'
+                    : 'السورة'}',
             positionLabels: (preview) => Column(
               children: [
                 Row(
@@ -1142,7 +1142,7 @@ class _ProductShellState extends State<ProductShell> {
                     Expanded(
                       child: Text(
                         spec == null ? '–:––' : playbackTime(spec.lengthMs),
-                        textAlign: TextAlign.right,
+                        textAlign: TextAlign.end,
                       ),
                     ),
                   ],
@@ -1151,7 +1151,7 @@ class _ProductShellState extends State<ProductShell> {
                   Padding(
                     padding: const EdgeInsets.only(top: 8),
                     child: Text(
-                      'In ${spec!.sourceLabel} ${playbackTime(spec.relativeToSource(preview))} · Passage length: ${passageLengthLabel(spec.lengthMs)}',
+                      'الموضع في المصدر (${spec!.sourceLabel}): ${playbackTime(spec.relativeToSource(preview))} · طول المقطع: ${passageLengthLabel(spec.lengthMs)}',
                       textAlign: TextAlign.center,
                       style: text.bodySmall,
                     ),
@@ -1167,7 +1167,7 @@ class _ProductShellState extends State<ProductShell> {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               IconButton(
-                tooltip: 'Back 10 seconds',
+                tooltip: 'رجوع 10 ثوانٍ',
                 iconSize: 32,
                 onPressed:
                     ready &&
@@ -1206,10 +1206,10 @@ class _ProductShellState extends State<ProductShell> {
                         semanticLabel:
                             controller.viewedBusy ||
                                 (isActive && widget.handler.playRequested)
-                            ? 'Pause playback'
+                            ? 'إيقاف التشغيل مؤقتًا'
                             : isActive && widget.handler.completed
-                            ? 'Replay'
-                            : 'Play recording',
+                            ? 'إعادة التشغيل'
+                            : 'تشغيل التسجيل',
                       ),
                       if (controller.viewedBusy ||
                           (isActive && widget.handler.loading))
@@ -1226,7 +1226,7 @@ class _ProductShellState extends State<ProductShell> {
                 ),
               ),
               IconButton(
-                tooltip: 'Forward 10 seconds',
+                tooltip: 'تقديم 10 ثوانٍ',
                 iconSize: 32,
                 onPressed: ready && isActive && !controller.busy
                     ? () => unawaited(controller.seek(position + 10000))
@@ -1248,13 +1248,13 @@ class _ProductShellState extends State<ProductShell> {
                 ),
                 onPressed: ready ? _passage : null,
                 icon: const Icon(Icons.content_cut_rounded),
-                label: const Text('Set passage'),
+                label: const Text('تحديد مقطع'),
               ),
               if (savedPassage != null)
                 TextButton.icon(
                   onPressed: ready ? () => _passage(edit: true) : null,
                   icon: const Icon(Icons.edit_outlined),
-                  label: const Text('Edit passage'),
+                  label: const Text('تحرير المقطع'),
                 ),
             ],
           ),
@@ -1266,12 +1266,12 @@ class _ProductShellState extends State<ProductShell> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   AppChoiceField<int>(
-                    label: 'Repeats',
+                    label: 'مرات التكرار',
                     leading: RepeatCountIcon(spec?.playCount),
-                    selectedText: spec?.playCount == null ? 'Continuous' : '',
+                    selectedText: spec?.playCount == null ? 'متواصل' : '',
                     semanticLabel: spec?.playCount == null
-                        ? 'Continuous total plays'
-                        : '${spec!.playCount} total plays${spec.continuesToNext ? '. Next surah follows.' : ''}',
+                        ? 'مرات تشغيل متواصلة'
+                        : '${spec!.playCount} مرة تشغيل في المجموع${spec.continuesToNext ? '. تليها السورة التالية.' : ''}',
                     value: spec?.playCount ?? 0,
                     options: {
                       for (final count in {
@@ -1283,8 +1283,8 @@ class _ProductShellState extends State<ProductShell> {
                         if (spec?.playCount != null) spec!.playCount!,
                       }.toList()..sort())
                         count: '$count',
-                      0: 'Continuous',
-                      -2: 'Custom',
+                      0: 'متواصل',
+                      -2: 'مخصص',
                     },
                     onChanged:
                         ready &&
@@ -1316,7 +1316,7 @@ class _ProductShellState extends State<ProductShell> {
                 TextButton.icon(
                   onPressed: () => unawaited(controller.stop()),
                   icon: const Icon(Icons.stop_rounded),
-                  label: const Text('Stop'),
+                  label: const Text('إيقاف'),
                 ),
               if (isActive)
                 TextButton.icon(
@@ -1324,20 +1324,20 @@ class _ProductShellState extends State<ProductShell> {
                       ? _options
                       : null,
                   icon: const Icon(Icons.bedtime_outlined),
-                  label: Text('Sleep: ${widget.handler.sleepLabel}'),
+                  label: Text('مؤقّت النوم: ${widget.handler.sleepLabel}'),
                 ),
               TextButton.icon(
                 onPressed: ready ? _options : null,
                 icon: const Icon(Icons.tune_rounded),
-                label: Text('Options · ${spec?.speed ?? 1}×'),
+                label: Text('الخيارات · ${spec?.speed ?? 1}×'),
               ),
               if (spec?.isPassage == true)
                 TextButton(
                   onPressed: () => unawaited(controller.playFullViewed()),
                   child: Text(
                     spec?.isOrigin == true
-                        ? 'Play full recording'
-                        : 'Play full surah',
+                        ? 'تشغيل التسجيل كاملًا'
+                        : 'تشغيل السورة كاملة',
                   ),
                 ),
               if (recording != null && spec?.isPassage != true)
@@ -1359,11 +1359,11 @@ class _ProductShellState extends State<ProductShell> {
                         ? controller.recordingFavorites.contains(
                                 recording.assetId,
                               )
-                              ? 'Unstar recitation'
-                              : 'Star recitation'
+                              ? 'إزالة التمييز بنجمة عن التلاوة'
+                              : 'تمييز التلاوة بنجمة'
                         : controller.favorites.contains('${recording.number}')
-                        ? 'Unstar surah'
-                        : 'Star surah',
+                        ? 'إزالة التمييز بنجمة عن السورة'
+                        : 'تمييز السورة بنجمة',
                   ),
                 ),
               if (savedPassage != null)
@@ -1377,8 +1377,8 @@ class _ProductShellState extends State<ProductShell> {
                   ),
                   label: Text(
                     controller.passageFavorites.contains(controller.savedId)
-                        ? 'Unstar passage'
-                        : 'Star passage',
+                        ? 'إزالة التمييز بنجمة عن المقطع'
+                        : 'تمييز المقطع بنجمة',
                   ),
                 ),
             ],
@@ -1393,7 +1393,7 @@ class _ProductShellState extends State<ProductShell> {
                     Text(download.label, style: text.titleMedium),
                     const SizedBox(height: 6),
                     Text(
-                      '${(recording.byteSize / 1000000).toStringAsFixed(1)} MB · Offline playback.',
+                      '${(recording.byteSize / 1000000).toStringAsFixed(1)} ميغابايت · تشغيل دون اتصال.',
                     ),
                     if (download.active)
                       Padding(
@@ -1409,14 +1409,14 @@ class _ProductShellState extends State<ProductShell> {
                       OutlinedButton.icon(
                         onPressed: () => _delete(recording),
                         icon: const Icon(Icons.delete_outline),
-                        label: const Text('Delete download'),
+                        label: const Text('حذف التنزيل'),
                       )
                     else if (download.active)
                       OutlinedButton(
                         onPressed: () => widget.dependencies.downloads.cancel(
                           recording.assetId,
                         ),
-                        child: const Text('Cancel download'),
+                        child: const Text('إلغاء التنزيل'),
                       )
                     else
                       FilledButton.icon(
@@ -1424,8 +1424,8 @@ class _ProductShellState extends State<ProductShell> {
                         icon: const Icon(Icons.download_rounded),
                         label: Text(
                           download.state == 'failed'
-                              ? 'Retry download'
-                              : 'Download',
+                              ? 'إعادة محاولة التنزيل'
+                              : 'تنزيل',
                         ),
                       ),
                   ],
@@ -1441,7 +1441,7 @@ class _ProductShellState extends State<ProductShell> {
     final title = widget.handler.displaySession?.passageTitle?.trim();
     return widget.handler.displaySession?.isPassage == true
         ? (title == null || title.isEmpty
-              ? '${controller.activeName} passage'
+              ? 'مقطع ${controller.activeName}'
               : title)
         : controller.activeName;
   }
@@ -1452,7 +1452,7 @@ class _ProductShellState extends State<ProductShell> {
       key: const ValueKey('mini-player-open'),
       onTap: _openCurrent,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 8, 8),
         child: Row(
           children: [
             PlaybackStateIndicator(
@@ -1475,7 +1475,7 @@ class _ProductShellState extends State<ProductShell> {
                   Text(
                     _originActive
                         ? '${widget.handler.displaySession?.isPassage == true ? '${controller.activeName} · ' : ''}${widget.dependencies.assets[widget.handler.displaySession?.assetId]?.reciter ?? ''} · ${controller.status}'
-                        : '${widget.handler.displaySession?.isPassage == true ? '${controller.activeName} · ' : ''}Zarami · ${controller.status}',
+                        : '${widget.handler.displaySession?.isPassage == true ? '${controller.activeName} · ' : ''}زارامي · ${controller.status}',
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ],
@@ -1483,8 +1483,8 @@ class _ProductShellState extends State<ProductShell> {
             ),
             IconButton(
               tooltip: widget.handler.playRequested
-                  ? 'Pause playback'
-                  : 'Resume playback',
+                  ? 'إيقاف التشغيل مؤقتًا'
+                  : 'استئناف التشغيل',
               onPressed: () => unawaited(controller.toggleActive()),
               icon: Icon(
                 widget.handler.playRequested

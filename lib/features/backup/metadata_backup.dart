@@ -107,7 +107,7 @@ class MetadataBackup {
           local.sha256 != recording['sha256'] ||
           local.durationMs != recording['duration_ms']) {
         throw const FormatException(
-          'A recording is unavailable or has a different identity. Import on a device with the matching catalog.',
+          'أحد التسجيلات غير متاح أو هويته مختلفة. استورد على جهاز فيه الفهرس المطابق.',
         );
       }
     }
@@ -118,7 +118,7 @@ class MetadataBackup {
       if (asset == null ||
           (passage['end_ms'] as int) > (asset.durationMs ?? 0)) {
         throw const FormatException(
-          'Passage is outside its trusted recording.',
+          'المقطع خارج حدود تسجيله الموثوق.',
         );
       }
       final existing = await db
@@ -142,7 +142,7 @@ class MetadataBackup {
       if (existing != null &&
           (existing.assetId != session['asset_id'] ||
               existing.startedUtcMs != session['started_utc_ms'])) {
-        throw const FormatException('Conflicting activity session identity.');
+        throw const FormatException('هوية جلسة نشاط متعارضة.');
       }
     }
     for (final event in rows(data, 'events')) {
@@ -158,7 +158,7 @@ class MetadataBackup {
         duplicate++;
       } else {
         throw const FormatException(
-          'Conflicting listening event. Nothing was imported.',
+          'حدث استماع متعارض. لم يُستورد شيء.',
         );
       }
     }
@@ -168,7 +168,7 @@ class MetadataBackup {
             'origin-nasir-v1',
             'origin-abdulrahman-v1',
           }.contains(assets[star['target_id']]?.editionId)) {
-        throw const FormatException('Unknown starred recitation.');
+        throw const FormatException('تلاوة مفضلة غير معروفة.');
       }
       if (star['type'] == 'surah' &&
           await (db.select(db.surahs)..where(
@@ -177,7 +177,7 @@ class MetadataBackup {
                   ))
                   .getSingleOrNull() ==
               null) {
-        throw const FormatException('Unknown starred surah.');
+        throw const FormatException('سورة مفضلة غير معروفة.');
       }
     }
     return BackupPreview(
@@ -204,7 +204,7 @@ class MetadataBackup {
       if (applySettings &&
           !_equal(current.settingsBefore, preview.settingsBefore)) {
         throw const FormatException(
-          'Settings changed. Review the import again.',
+          'تغيّرت الإعدادات. راجع الاستيراد مرة أخرى.',
         );
       }
       for (final passage in rows(data, 'passages')) {
@@ -315,11 +315,11 @@ Future<String> encodeBackup(Map<String, Object?> data) => Isolate.run(() {
     'events',
   ].fold<int>(0, (total, key) => total + (data[key] as List).length);
   if (records > 200000) {
-    throw const FormatException('Backup exceeds 200,000 records.');
+    throw const FormatException('تتجاوز النسخة الاحتياطية 200,000 سجل.');
   }
   final text = jsonEncode(data);
   if (utf8.encode(text).length > MetadataBackup.maxBytes) {
-    throw const FormatException('Backup exceeds the 32 MB limit.');
+    throw const FormatException('تتجاوز النسخة الاحتياطية حد 32 ميغابايت.');
   }
   return text;
 });
@@ -331,21 +331,21 @@ Future<Map<String, Object?>> normalizeBackup(Map<String, Object?> data) =>
 Map<String, Object?> validateBackup(String text) {
   Never invalid(String reason) => throw FormatException(reason);
   if (utf8.encode(text).length > MetadataBackup.maxBytes) {
-    invalid('Backup exceeds 32 MB.');
+    invalid('تتجاوز النسخة الاحتياطية 32 ميغابايت.');
   }
   final decoded = jsonDecode(text);
   BackupRow object(Object? value, Set<String> keys) {
     if (value is! Map<String, Object?> ||
         value.length != keys.length ||
         !keys.every(value.containsKey)) {
-      invalid('Unexpected or missing backup fields.');
+      invalid('حقول النسخة الاحتياطية غير متوقعة أو ناقصة.');
     }
     return Map<String, Object?>.of(value);
   }
 
   int integer(BackupRow row, String key, int min, int max) {
     final value = row[key];
-    if (value is! int || value < min || value > max) invalid('Invalid $key.');
+    if (value is! int || value < min || value > max) invalid('قيمة غير صالحة في الحقل $key.');
     return value;
   }
 
@@ -354,7 +354,7 @@ Map<String, Object?> validateBackup(String text) {
     if (value is! String ||
         value.length > max ||
         (!empty && value.trim().isEmpty)) {
-      invalid('Invalid $key.');
+      invalid('قيمة غير صالحة في الحقل $key.');
     }
     return value;
   }
@@ -362,13 +362,13 @@ Map<String, Object?> validateBackup(String text) {
   String id(BackupRow row, String key) {
     final value = string(row, key, 128);
     if (!RegExp(r'^[A-Za-z0-9._:-]+$').hasMatch(value)) {
-      invalid('Invalid identity.');
+      invalid('هوية غير صالحة.');
     }
     return value;
   }
 
   void choice(BackupRow row, String key, Set<Object> choices) {
-    if (!choices.contains(row[key])) invalid('Invalid $key.');
+    if (!choices.contains(row[key])) invalid('قيمة غير صالحة في الحقل $key.');
   }
 
   const epochMax = 253402300799999;
@@ -389,7 +389,7 @@ Map<String, Object?> validateBackup(String text) {
   });
   if (data['format'] != 'al-murajaah-metadata' ||
       !{1, 2, 3, 4}.contains(data['version'])) {
-    invalid('Unsupported backup format or version.');
+    invalid('صيغة النسخة الاحتياطية أو إصدارها غير مدعوم.');
   }
   integer(data, 'exported_utc_ms', 0, epochMax);
   if ({3, 4}.contains(data['version'])) {
@@ -458,9 +458,9 @@ Map<String, Object?> validateBackup(String text) {
   var recordCount = 0;
   for (final entry in fields.entries) {
     final list = data[entry.key];
-    if (list is! List) invalid('Invalid record list.');
+    if (list is! List) invalid('قائمة السجلات غير صالحة.');
     recordCount += list.length;
-    if (recordCount > 200000) invalid('Backup exceeds 200,000 records.');
+    if (recordCount > 200000) invalid('تتجاوز النسخة الاحتياطية 200,000 سجل.');
     data[entry.key] = list.map((row) => object(row, entry.value)).toList();
   }
   Map<String, BackupRow> indexed(String key, String field) {
@@ -468,7 +468,7 @@ Map<String, Object?> validateBackup(String text) {
     for (final row in rows(data, key)) {
       final value = string(row, field, 128);
       if (result.containsKey(value)) {
-        invalid('Duplicate identity inside backup.');
+        invalid('هوية مكررة داخل النسخة الاحتياطية.');
       }
       result[value] = row;
     }
@@ -483,14 +483,14 @@ Map<String, Object?> validateBackup(String text) {
   for (final row in recordings.values) {
     id(row, 'id');
     if (!RegExp(r'^[0-9a-f]{64}$').hasMatch(string(row, 'sha256', 64))) {
-      invalid('Invalid recording digest.');
+      invalid('بصمة التسجيل غير صالحة.');
     }
     integer(row, 'duration_ms', 1, wallMax);
   }
   void speed(BackupRow row) {
     final value = row['speed'];
     if (value is! num || !value.isFinite || value < 0.5 || value > 2.2) {
-      invalid('Invalid playback speed.');
+      invalid('سرعة التشغيل غير صالحة.');
     }
   }
 
@@ -498,10 +498,10 @@ Map<String, Object?> validateBackup(String text) {
     if (!RegExp(
       r'^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$',
     ).hasMatch(id(row, 'id'))) {
-      invalid('Invalid passage UUID.');
+      invalid('معرّف UUID للمقطع غير صالح.');
     }
     final recording = recordings[id(row, 'asset_id')];
-    if (recording == null) invalid('Missing recording identity.');
+    if (recording == null) invalid('هوية التسجيل مفقودة.');
     string(row, 'title', 256);
     if (row['note'] != null) string(row, 'note', 4000, empty: true);
     final start = integer(row, 'start_ms', 0, recording['duration_ms'] as int);
@@ -510,7 +510,7 @@ Map<String, Object?> validateBackup(String text) {
     if (row['repeat_mode'] == 'finite') {
       integer(row, 'play_count', 1, 999);
     } else if (row['play_count'] != null) {
-      invalid('Continuous passage has a count.');
+      invalid('للمقطع المستمر عدد مرات.');
     }
     choice(row, 'gap_ms', {0, 2000, 5000, 10000});
     speed(row);
@@ -527,19 +527,19 @@ Map<String, Object?> validateBackup(String text) {
           : {'surah', 'passage', 'recording'},
     );
     final target = id(row, 'target_id');
-    if (!starKeys.add('${row['type']}/$target')) invalid('Duplicate star.');
+    if (!starKeys.add('${row['type']}/$target')) invalid('عنصر مفضلة مكرر.');
     if (row['type'] == 'passage' && !passages.containsKey(target)) {
-      invalid('Missing starred passage.');
+      invalid('المقطع المفضل مفقود.');
     }
     if (row['type'] == 'recording' && !recordings.containsKey(target)) {
-      invalid('Missing starred recording identity.');
+      invalid('هوية التسجيل المفضل مفقودة.');
     }
     if (row['type'] == 'surah' &&
         (int.tryParse(target) == null ||
             int.parse(target) < 1 ||
             int.parse(target) > 114 ||
             int.parse(target).toString() != target)) {
-      invalid('Invalid starred surah.');
+      invalid('السورة المفضلة غير صالحة.');
     }
     integer(row, 'created_utc_ms', 0, epochMax);
   }
@@ -549,25 +549,25 @@ Map<String, Object?> validateBackup(String text) {
     if (!RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(date) ||
         parsed == null ||
         parsed.toIso8601String().substring(0, 10) != date) {
-      invalid('Invalid local date.');
+      invalid('التاريخ المحلي غير صالح.');
     }
     string(row, 'timezone_policy', 128);
     final wall = integer(row, 'played_wall_ms', 0, wallMax);
     final goal = integer(row, 'goal_ms', 0, 14400000);
     final qualified = integer(row, 'qualified', 0, 1);
     if (qualified == 1 && (goal == 0 || wall < goal)) {
-      invalid('Unmeasured goal qualification.');
+      invalid('تأهيل للهدف دون قياس كافٍ.');
     }
   }
   for (final row in sessions.values) {
     id(row, 'id');
     if (!recordings.containsKey(id(row, 'asset_id'))) {
-      invalid('Missing session recording.');
+      invalid('تسجيل الجلسة مفقود.');
     }
     if (row['passage_id'] != null) {
       final passage = passages[id(row, 'passage_id')];
       if (passage == null || passage['asset_id'] != row['asset_id']) {
-        invalid('Session passage mismatch.');
+        invalid('مقطع الجلسة غير مطابق.');
       }
     }
     final started = integer(row, 'started_utc_ms', 0, epochMax);
@@ -586,7 +586,7 @@ Map<String, Object?> validateBackup(String text) {
     final session = sessions[id(row, 'session_id')];
     final date = string(row, 'local_date', 10);
     if (session == null || !days.containsKey(date)) {
-      invalid('Missing activity reference.');
+      invalid('مرجع النشاط مفقود.');
     }
     final wall = integer(row, 'played_wall_ms', 1, wallMax);
     integer(row, 'utc_ms', session['started_utc_ms'] as int, epochMax);
@@ -596,12 +596,12 @@ Map<String, Object?> validateBackup(String text) {
   }
   for (final entry in days.entries) {
     if ((dayTotals[entry.key] ?? 0) != entry.value['played_wall_ms']) {
-      invalid('Daily total does not match measured events.');
+      invalid('مجموع اليوم لا يطابق الأحداث المقاسة.');
     }
   }
   for (final entry in sessions.entries) {
     if ((sessionTotals[entry.key] ?? 0) != entry.value['played_wall_ms']) {
-      invalid('Session total does not match measured events.');
+      invalid('مجموع الجلسة لا يطابق الأحداث المقاسة.');
     }
   }
   // Canonicalize after validating the original version's allowed identities.

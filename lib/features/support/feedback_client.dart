@@ -5,7 +5,7 @@ import 'dart:math';
 
 const feedbackEndpoint = String.fromEnvironment('FEEDBACK_ENDPOINT');
 const feedbackNotice =
-    "Feedback is made public. Please don't include personal information.";
+    'ستُنشر الملاحظات علنًا. يُرجى عدم تضمين معلومات شخصية.';
 
 String submissionId() {
   final random = Random.secure();

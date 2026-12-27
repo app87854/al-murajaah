@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'app_theme.dart';
 import 'arabic_name.dart';
@@ -60,7 +61,14 @@ class _ThemedAppState extends State<ThemedApp> {
       valueListenable: mode,
       builder: (context, value, _) => widget.router != null
           ? MaterialApp.router(
-              title: "Al-Murāja'ah",
+              title: "المراجعة",
+              locale: const Locale('ar'),
+              supportedLocales: const [Locale('ar')],
+              localizationsDelegates: const [
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
               debugShowCheckedModeBanner: false,
               theme: AppTheme.forBrightness(Brightness.light),
               darkTheme: AppTheme.forBrightness(Brightness.dark),
@@ -69,7 +77,14 @@ class _ThemedAppState extends State<ThemedApp> {
               builder: widget.builder,
             )
           : MaterialApp(
-              title: "Al-Murāja'ah",
+              title: "المراجعة",
+              locale: const Locale('ar'),
+              supportedLocales: const [Locale('ar')],
+              localizationsDelegates: const [
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
               debugShowCheckedModeBanner: false,
               theme: AppTheme.forBrightness(Brightness.light),
               darkTheme: AppTheme.forBrightness(Brightness.dark),

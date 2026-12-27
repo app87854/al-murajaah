@@ -16,7 +16,7 @@ class AppearanceScreen extends StatelessWidget {
         : AppPalette.light;
     final mode = AppearanceScope.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Appearance')),
+      appBar: AppBar(title: const Text('المظهر')),
       body: SafeArea(
         child: ListView(
           key: const ValueKey('appearance-content'),
@@ -29,12 +29,12 @@ class AppearanceScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      'A calm space to revise',
+                      'مساحة هادئة للمراجعة',
                       style: theme.textTheme.headlineMedium,
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Turquoise, deep navy and a little warmth. Choose how Al-Murāja\'ah looks on your phone.',
+                      'فيروزي وكحلي عميق وقليل من الدفء. اختر كيف تبدو «المراجعة» على هاتفك.',
                       style: theme.textTheme.bodyLarge?.copyWith(
                         color: colors.onSurfaceVariant,
                       ),
@@ -47,9 +47,9 @@ class AppearanceScreen extends StatelessWidget {
                         for (final choice in ThemeMode.values)
                           ChoiceChip(
                             label: Text(switch (choice) {
-                              ThemeMode.system => 'System',
-                              ThemeMode.light => 'Light',
-                              ThemeMode.dark => 'Dark',
+                              ThemeMode.system => 'النظام',
+                              ThemeMode.light => 'الفاتح',
+                              ThemeMode.dark => 'الداكن',
                             }),
                             selected: mode.value == choice,
                             onSelected: mode.saving
@@ -61,13 +61,13 @@ class AppearanceScreen extends StatelessWidget {
                     if (mode.saving)
                       const Padding(
                         padding: EdgeInsets.only(top: 8),
-                        child: Text('Saving appearance…'),
+                        child: Text('جارٍ حفظ المظهر…'),
                       ),
                     if (mode.saveError != null)
                       Padding(
                         padding: const EdgeInsets.only(top: 8),
                         child: Text(
-                          'Appearance could not be saved. Your previous choice is retained. Try again.',
+                          'تعذّر حفظ المظهر. احتُفظ باختيارك السابق. حاول مجددًا.',
                           style: TextStyle(color: colors.error),
                         ),
                       ),
@@ -95,17 +95,17 @@ class AppearanceScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 12),
                             Text(
-                              "Al-Murāja'ah",
+                              'المراجعة',
                               style: theme.textTheme.headlineSmall,
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              'Listen. Repeat. Return.',
+                              'استمع. كرّر. عُد.',
                               style: theme.textTheme.bodyLarge,
                             ),
                             const SizedBox(height: 16),
                             const _StatusLabel(
-                              label: 'Ready to revise',
+                              label: 'جاهز للمراجعة',
                               icon: Icons.check_circle_outline,
                             ),
                           ],
@@ -114,7 +114,7 @@ class AppearanceScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 24),
                     Text(
-                      'Readable by design',
+                      'مقروء بتصميمه',
                       style: theme.textTheme.titleLarge,
                     ),
                     const SizedBox(height: 12),
@@ -125,24 +125,24 @@ class AppearanceScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Your next revision',
+                              'مراجعتك التالية',
                               style: theme.textTheme.titleLarge,
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              'Clear titles and comfortable reading, in either theme.',
+                              'عناوين واضحة وقراءة مريحة في كلا المظهرين.',
                               style: theme.textTheme.bodyLarge,
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              'Supporting details stay quieter, while remaining readable.',
+                              'تبقى التفاصيل المساندة أهدأ، مع بقائها مقروءة.',
                               style: theme.textTheme.bodyMedium?.copyWith(
                                 color: colors.onSurfaceVariant,
                               ),
                             ),
                             const Divider(height: 32),
                             Text(
-                              'These are appearance examples. Playback controls remain on the audio screen.',
+                              'هذه أمثلة على المظهر. تظل عناصر التحكم في التشغيل في شاشة الصوت.',
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: colors.onSurfaceVariant,
                               ),
@@ -152,7 +152,7 @@ class AppearanceScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 24),
-                    Text('Arabic names', style: theme.textTheme.titleLarge),
+                    Text('الأسماء العربية', style: theme.textTheme.titleLarge),
                     const SizedBox(height: 12),
                     Card(
                       child: Padding(
@@ -161,7 +161,7 @@ class AppearanceScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             Text(
-                              'Surah name typography preview',
+                              'معاينة خط أسماء السور',
                               style: theme.textTheme.bodyMedium,
                             ),
                             const SizedBox(height: 16),
@@ -180,16 +180,16 @@ class AppearanceScreen extends StatelessWidget {
                             TextButton(
                               onPressed: () => showLicensePage(
                                 context: context,
-                                applicationName: "Al-Murāja'ah",
+                                applicationName: 'المراجعة',
                               ),
-                              child: const Text('Font and software licenses'),
+                              child: const Text('تراخيص الخطوط والبرمجيات'),
                             ),
                           ],
                         ),
                       ),
                     ),
                     const SizedBox(height: 24),
-                    Text('Controls', style: theme.textTheme.titleLarge),
+                    Text('عناصر التحكم', style: theme.textTheme.titleLarge),
                     const SizedBox(height: 12),
                     Wrap(
                       spacing: 12,
@@ -197,20 +197,20 @@ class AppearanceScreen extends StatelessWidget {
                       children: [
                         FilledButton.icon(
                           icon: const Icon(Icons.arrow_back),
-                          label: const Text('Back to audio'),
+                          label: const Text('العودة إلى الصوت'),
                           onPressed: () => Navigator.of(context).pop(),
                         ),
                         const OutlinedButton(
                           onPressed: null,
-                          child: Text('Unavailable'),
+                          child: Text('غير متاح'),
                         ),
                       ],
                     ),
                     const SizedBox(height: 20),
                     const TextField(
                       decoration: InputDecoration(
-                        labelText: 'Preview passage name',
-                        hintText: 'A name for your revision',
+                        labelText: 'اسم مقطع المعاينة',
+                        hintText: 'اسم لمراجعتك',
                       ),
                     ),
                     const SizedBox(height: 20),
@@ -219,12 +219,12 @@ class AppearanceScreen extends StatelessWidget {
                       runSpacing: 8,
                       children: const [
                         _StatusLabel(
-                          label: 'Downloaded',
+                          label: 'تم التنزيل',
                           icon: Icons.download_done,
                         ),
-                        _StatusLabel(label: 'Offline', icon: Icons.wifi_off),
+                        _StatusLabel(label: 'دون اتصال', icon: Icons.wifi_off),
                         _StatusLabel(
-                          label: 'Buffering',
+                          label: 'جارٍ التخزين المؤقت',
                           icon: Icons.hourglass_top,
                         ),
                       ],
@@ -246,7 +246,7 @@ class AppearanceScreen extends StatelessWidget {
                           const SizedBox(width: 12),
                           Expanded(
                             child: Text(
-                              'Example error: Download could not finish. Your saved passage is still available.',
+                              'مثال على خطأ: تعذّر إتمام التنزيل. ما يزال مقطعك المحفوظ متاحًا.',
                               style: theme.textTheme.bodyMedium?.copyWith(
                                 color: colors.onErrorContainer,
                               ),
@@ -257,7 +257,7 @@ class AppearanceScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 24),
                     Text(
-                      'Review text size, contrast and touch targets. This preview uses a static background; no aurora animation is running.',
+                      'راجع حجم النص والتباين وأهداف اللمس. تستخدم هذه المعاينة خلفية ثابتة؛ ولا تعمل أي حركة شفقية.',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: colors.onSurfaceVariant,
                       ),

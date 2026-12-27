@@ -234,7 +234,7 @@ class _HomeReadingState extends State<HomeReading>
 
         final lines = _arabic ? HomeReading.arabic : HomeReading.english;
         return Semantics(
-          label: _arabic ? 'Read English' : 'Read Arabic',
+          label: _arabic ? 'اقرأ بالإنجليزية' : 'اقرأ بالعربية',
           onTap: () => _swap(),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -269,7 +269,7 @@ class _HomeReadingState extends State<HomeReading>
               if (MediaQuery.accessibleNavigationOf(context))
                 TextButton(
                   onPressed: () => _swap(),
-                  child: Text(_arabic ? 'Read English' : 'Read Arabic'),
+                  child: Text(_arabic ? 'اقرأ بالإنجليزية' : 'اقرأ بالعربية'),
                 ),
             ],
           ),

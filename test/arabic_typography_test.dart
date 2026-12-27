@@ -91,14 +91,14 @@ void main() {
         expect(tester.getSemantics(find.text('الفاتحة')).label, 'الفاتحة');
         expect(tester.takeException(), isNull);
         await tester.scrollUntilVisible(
-          find.text('Font and software licenses'),
+          find.text('تراخيص الخطوط والبرمجيات'),
           200,
           scrollable: scroll,
         );
         await tester.pumpAndSettle();
         await guidelines();
         await tester.scrollUntilVisible(
-          find.text('Controls'),
+          find.text('عناصر التحكم'),
           200,
           scrollable: scroll,
         );

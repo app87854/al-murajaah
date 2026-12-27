@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/arabic_count.dart';
 import '../../core/theme/product_components.dart';
 
 import 'product_controller.dart';
@@ -58,18 +59,18 @@ class _SavedSheetState extends State<SavedSheet> {
         final yes = await showDialog<bool>(
           context: context,
           builder: (ctx) => AlertDialog(
-            title: Text('Delete ${p.title}?'),
+            title: Text('حذف ${p.title}؟'),
             content: const Text(
-              'Only this saved passage is removed. Audio and other saves remain.',
+              'سيُحذف هذا المقطع المحفوظ فقط. وسيبقى الصوت وبقية المحفوظات.',
             ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx, false),
-                child: const Text('Cancel'),
+                child: const Text('إلغاء'),
               ),
               FilledButton(
                 onPressed: () => Navigator.pop(ctx, true),
-                child: const Text('Delete'),
+                child: const Text('حذف'),
               ),
             ],
           ),
@@ -81,20 +82,20 @@ class _SavedSheetState extends State<SavedSheet> {
         return;
       }
       final name = TextEditingController(
-        text: action == 'Duplicate' ? '${p.title} copy' : p.title,
+        text: action == 'Duplicate' ? '${p.title} (نسخة)' : p.title,
       );
       final value = await showDialog<String>(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: Text('$action passage'),
+          title: Text(action == 'Rename' ? 'إعادة تسمية المقطع' : 'نسخ المقطع'),
           content: TextField(
             controller: name,
-            decoration: const InputDecoration(labelText: 'Passage name'),
+            decoration: const InputDecoration(labelText: 'اسم المقطع'),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel'),
+              child: const Text('إلغاء'),
             ),
             FilledButton(
               onPressed: () {
@@ -103,7 +104,7 @@ class _SavedSheetState extends State<SavedSheet> {
                   Navigator.pop(ctx, name.text.trim());
                 }
               },
-              child: const Text('Save'),
+              child: const Text('حفظ'),
             ),
           ],
         ),
@@ -126,7 +127,7 @@ class _SavedSheetState extends State<SavedSheet> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('This change could not be saved. Please try again.'),
+            content: Text('تعذّر حفظ هذا التغيير. حاول مرة أخرى.'),
           ),
         );
       }
@@ -179,8 +180,8 @@ class _SavedSheetState extends State<SavedSheet> {
               children: [
                 AppSearchField(
                   label: widget.combinedStarred
-                      ? 'Search starred items'
-                      : 'Search saved passages',
+                      ? 'البحث في العناصر المميّزة بنجمة'
+                      : 'البحث في المقاطع المحفوظة',
                   onChanged: (v) => setState(() => query = v),
                 ),
                 const SizedBox(height: 12),
@@ -199,7 +200,7 @@ class _SavedSheetState extends State<SavedSheet> {
                               ? Theme.of(context).colorScheme.onPrimaryContainer
                               : null,
                         ),
-                        label: const Text('All passages'),
+                        label: const Text('كل المقاطع'),
                         selected: !starred,
                         onSelected: (_) => setState(() => starred = false),
                       ),
@@ -213,19 +214,19 @@ class _SavedSheetState extends State<SavedSheet> {
                               ? Theme.of(context).colorScheme.onPrimaryContainer
                               : null,
                         ),
-                        label: const Text('Starred'),
+                        label: const Text('المميّزة بنجمة'),
                         selected: starred,
                         onSelected: (_) => setState(() => starred = true),
                       ),
                     PopupMenuButton<String>(
-                      tooltip: 'Sort passages',
+                      tooltip: 'ترتيب المقاطع',
                       initialValue: sort,
                       itemBuilder: (_) => [
                         for (final s in ['Recent', 'Name'])
                           CheckedPopupMenuItem(
                             value: s,
                             checked: sort == s,
-                            child: Text(s),
+                            child: Text(s == 'Recent' ? 'الأحدث' : 'الاسم'),
                           ),
                       ],
                       onSelected: (v) => setState(() => sort = v),
@@ -239,7 +240,7 @@ class _SavedSheetState extends State<SavedSheet> {
                           children: [
                             const Icon(Icons.sort_rounded, size: 20),
                             const SizedBox(width: 8),
-                            Text(sort),
+                            Text(sort == 'Recent' ? 'الأحدث' : 'الاسم'),
                             const Icon(Icons.expand_more_rounded, size: 20),
                           ],
                         ),
@@ -250,8 +251,14 @@ class _SavedSheetState extends State<SavedSheet> {
                 const SizedBox(height: 8),
                 Text(
                   widget.combinedStarred
-                      ? '${surahs.length} surahs · ${rows.length} passages${recitations.isEmpty ? '' : ' · ${recitations.length} recitations'}'
-                      : '${rows.length} saved ${rows.length == 1 ? 'passage' : 'passages'}',
+                      ? '${surahs.length} سورة · ${arabicCount(rows.length, one: 'مقطع', two: 'مقطعان', few: 'مقاطع', many: 'مقطعًا')}${recitations.isEmpty ? '' : ' · ${recitations.length} تلاوة'}'
+                      : arabicCount(
+                          rows.length,
+                          one: 'مقطع محفوظ',
+                          two: 'مقطعان محفوظان',
+                          few: 'مقاطع محفوظة',
+                          many: 'مقطعًا محفوظًا',
+                        ),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
               ],
@@ -265,17 +272,17 @@ class _SavedSheetState extends State<SavedSheet> {
                   ? Icons.star_border_rounded
                   : Icons.bookmark_border_rounded,
               title: query.isNotEmpty
-                  ? 'No matches'
+                  ? 'لا توجد نتائج مطابقة'
                   : widget.combinedStarred || starred
-                  ? 'No starred items yet'
-                  : 'Save a passage to return to',
+                  ? 'لا توجد عناصر مميّزة بنجمة بعد'
+                  : 'احفظ مقطعًا لتعود إليه',
               message: query.isNotEmpty
-                  ? 'Try another name or change the filter.'
+                  ? 'جرّب اسمًا آخر أو غيّر المرشّح.'
                   : widget.combinedStarred
-                  ? 'Star a surah, recitation or saved passage to find it here.'
+                  ? 'ميّز سورة أو تلاوة أو مقطعًا محفوظًا بنجمة لتجده هنا.'
                   : starred
-                  ? 'Star a saved passage to find it here.'
-                  : 'Open a surah and choose Set passage to save an A–B range.',
+                  ? 'ميّز مقطعًا محفوظًا بنجمة لتجده هنا.'
+                  : 'افتح سورة واختر «تحديد مقطع» لحفظ نطاق من أ إلى ب.',
             ),
           )
         else
@@ -288,18 +295,18 @@ class _SavedSheetState extends State<SavedSheet> {
                 if (index < surahs.length) {
                   final r = surahs[index];
                   return CollectionTile(
-                    title: r.name,
+                    title: 'سورة ${r.arabicName}',
                     leading: SurahNumberBadge(r.number),
-                    details: 'Surah · Full surah',
+                    details: 'سورة · السورة كاملة',
                     onOpen: () => widget.openSurah!(r, false),
                     actions: [
                       IconButton(
-                        tooltip: 'Play ${r.name}',
+                        tooltip: 'تشغيل ${r.displayName}',
                         icon: const Icon(Icons.play_arrow_rounded),
                         onPressed: () => widget.openSurah!(r, true),
                       ),
                       IconButton(
-                        tooltip: 'Unstar ${r.name}',
+                        tooltip: 'إزالة التمييز بنجمة عن ${r.displayName}',
                         icon: const Icon(Icons.star_rounded),
                         onPressed: () => c.favorite(r),
                       ),
@@ -310,16 +317,16 @@ class _SavedSheetState extends State<SavedSheet> {
                   final r = recitations[index - surahs.length];
                   return CollectionTile(
                     title: r.name,
-                    details: 'Recitation · ${r.asset.reciter}',
+                    details: 'تلاوة · ${r.asset.reciter}',
                     onOpen: () => widget.openSurah!(r, false),
                     actions: [
                       IconButton(
-                        tooltip: 'Play ${r.name}',
+                        tooltip: 'تشغيل ${r.displayName}',
                         icon: const Icon(Icons.play_arrow_rounded),
                         onPressed: () => widget.openSurah!(r, true),
                       ),
                       IconButton(
-                        tooltip: 'Unstar ${r.name}',
+                        tooltip: 'إزالة التمييز بنجمة عن ${r.displayName}',
                         icon: const Icon(Icons.star_rounded),
                         onPressed: () => c.favorite(r),
                       ),
@@ -332,19 +339,19 @@ class _SavedSheetState extends State<SavedSheet> {
                   active: c.handler.displaySession?.passageId == p.id,
                   starred: c.passageFavorites.contains(p.id),
                   details:
-                      '${widget.combinedStarred ? 'Passage · ' : ''}${p.recordingName}\n${playbackTime(p.row.startMs)} – ${playbackTime(p.row.endMs)}',
+                      '${widget.combinedStarred ? 'مقطع · ' : ''}${p.recordingName}\n${playbackTime(p.row.startMs)} – ${playbackTime(p.row.endMs)}',
                   warning: p.review
-                      ? 'Recording replaced — review timestamps'
+                      ? 'استُبدل التسجيل — راجع الطوابع الزمنية'
                       : null,
                   onOpen: () => widget.open(p, false, false),
                   actions: [
                     IconButton(
-                      tooltip: 'Play ${p.title}',
+                      tooltip: 'تشغيل ${p.title}',
                       onPressed: () => widget.open(p, true, false),
                       icon: const Icon(Icons.play_arrow_rounded),
                     ),
                     PopupMenuButton<String>(
-                      tooltip: 'Manage ${p.title}',
+                      tooltip: 'إدارة ${p.title}',
                       onSelected: (v) => _menu(p, v),
                       itemBuilder: (_) => [
                         for (final s in [
@@ -358,8 +365,14 @@ class _SavedSheetState extends State<SavedSheet> {
                             value: s,
                             child: Text(
                               s == 'Star' && c.passageFavorites.contains(p.id)
-                                  ? 'Unstar'
-                                  : s,
+                                  ? 'إزالة التمييز بنجمة'
+                                  : switch (s) {
+                                      'Edit' => 'تحرير',
+                                      'Rename' => 'إعادة تسمية',
+                                      'Duplicate' => 'نسخ',
+                                      'Star' => 'تمييز بنجمة',
+                                      _ => 'حذف',
+                                    },
                             ),
                           ),
                       ],

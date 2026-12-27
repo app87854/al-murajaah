@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../core/arabic_count.dart';
 import '../../core/theme/themed_app.dart';
 import '../../core/theme/product_components.dart';
 import '../activity/listening_recorder.dart';
@@ -42,13 +43,13 @@ class _BackupScreenState extends State<BackupScreen> {
     } on MissingPluginException {
       if (mounted) {
         setState(
-          () => _message = 'File backup is not available on this platform yet.',
+          () => _message = 'النسخ الاحتياطي إلى ملف غير متاح على هذه المنصة بعد.',
         );
       }
     } catch (_) {
       if (mounted) {
         setState(
-          () => _message = 'Backup operation could not finish. Your existing data is retained. Try again.',
+          () => _message = 'تعذّر إتمام عملية النسخ الاحتياطي. بقيت بياناتك الحالية كما هي. حاول مرة أخرى.',
         );
       }
     } finally {
@@ -73,8 +74,8 @@ class _BackupScreenState extends State<BackupScreen> {
       if (mounted) {
         setState(
           () => _message = saved == true
-              ? 'Metadata backup saved and verified. Audio files are excluded.'
-              : 'Export cancelled.',
+              ? 'حُفظت النسخة الاحتياطية للبيانات الوصفية وتم التحقق منها. ملفات الصوت غير مشمولة.'
+              : 'أُلغي التصدير.',
         );
       }
     } finally {
@@ -107,54 +108,54 @@ class _BackupScreenState extends State<BackupScreen> {
     if (_applySettings) {
       final theme = (preview.data['settings'] as BackupRow)['theme'] as String;
       if (!await appearance.select(ThemeMode.values.byName(theme))) {
-        refreshMessage = ' Reopen to refresh appearance.';
+        refreshMessage = ' أعد الفتح لتحديث المظهر.';
       }
     }
     try {
       await widget.onImported?.call();
     } catch (_) {
-      refreshMessage += ' Reopen to refresh the saved library.';
+      refreshMessage += ' أعد الفتح لتحديث المكتبة المحفوظة.';
     }
     if (mounted) {
       setState(() {
         _preview = null;
         _message =
-            'Imported ${result.passages} passages and ${result.events} listening entries. ${result.conflicts} conflicting passages kept unchanged. Existing audio and downloads retained.$refreshMessage';
+            'استُورد ${arabicCount(result.passages, one: 'مقطع', two: 'مقطعان', few: 'مقاطع', many: 'مقطعًا')} و${arabicCount(result.events, one: 'سجل استماع', two: 'سجلّا استماع', few: 'سجلات استماع', many: 'سجل استماع')}. وبقي ${arabicCount(result.conflicts, one: 'مقطع متعارض', two: 'مقطعان متعارضان', few: 'مقاطع متعارضة', many: 'مقطعًا متعارضًا')} دون تغيير. وبقي الصوت والتنزيلات الحالية كما هي.$refreshMessage';
       });
     }
   });
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Backup & restore')),
+    appBar: AppBar(title: const Text('النسخ الاحتياطي والاستعادة')),
     body: SafeArea(
       top: false,
       child: ListView(
         padding: AppSpace.page,
         children: [
           Text(
-            'Keep your library safe',
+            'حافظ على سلامة مكتبتك',
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: 12),
           const Text(
-            'Back up passages, stars, settings and measured listening time. Audio files are excluded; download recordings separately on a new device.',
+            'انسخ المقاطع والمفضلة والإعدادات ووقت الاستماع المقاس احتياطيًا. ملفات الصوت غير مشمولة؛ نزّل التسجيلات على حدة على الجهاز الجديد.',
           ),
           const SizedBox(height: 12),
           const Text(
-            'A backup contains passage names, notes and listening habits. Choose where to save it and share it only as intended.',
+            'تحتوي النسخة الاحتياطية على أسماء المقاطع وملاحظاتها وعادات الاستماع. اختر مكان حفظها ولا تشاركها إلا كما تقصد.',
           ),
           const SizedBox(height: 20),
           FilledButton.icon(
             onPressed: _busy ? null : _export,
             icon: const Icon(Icons.save_alt_rounded),
-            label: const Text('Export metadata backup'),
+            label: const Text('تصدير النسخة الاحتياطية للبيانات الوصفية'),
           ),
           const SizedBox(height: 12),
           OutlinedButton.icon(
             onPressed: _busy ? null : _open,
             icon: const Icon(Icons.upload_file_rounded),
-            label: const Text('Choose backup to import'),
+            label: const Text('اختيار نسخة احتياطية للاستيراد'),
           ),
           if (_busy)
             const Padding(
@@ -169,30 +170,30 @@ class _BackupScreenState extends State<BackupScreen> {
           if (_preview case final preview?) ...[
             const SizedBox(height: 24),
             Text(
-              'Review import',
+              'مراجعة الاستيراد',
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 12),
             Text(
-              '${preview.newPassages} new passages · ${preview.samePassages} unchanged duplicates',
+              '${arabicCount(preview.newPassages, one: 'مقطع جديد', two: 'مقطعان جديدان', few: 'مقاطع جديدة', many: 'مقطعًا جديدًا')} · ${arabicCount(preview.samePassages, one: 'نسخة مكررة', two: 'نسختان مكررتان', few: 'نسخ مكررة', many: 'نسخةً مكررةً')} دون تغيير',
             ),
             Text(
-              '${preview.newEvents} new listening entries · ${preview.duplicateEvents} duplicates skipped',
+              '${arabicCount(preview.newEvents, one: 'سجل استماع جديد', two: 'سجلّا استماع جديدان', few: 'سجلات استماع جديدة', many: 'سجل استماع جديدًا')} · ${arabicCount(preview.duplicateEvents, one: 'نسخة مكررة', two: 'نسختان مكررتان', few: 'نسخ مكررة', many: 'نسخةً مكررةً')} تم تخطيها',
             ),
             Text(
-              '${preview.conflicts.length} passage conflicts: your current versions will be kept.',
+              '${arabicCount(preview.conflicts.length, one: 'تعارض', two: 'تعارضان', few: 'تعارضات', many: 'تعارضًا')} في المقاطع: ستبقى نسخك الحالية كما هي.',
             ),
             for (final title in preview.conflicts.take(20))
-              Text('Keep current: $title'),
+              Text('إبقاء الحالي: $title'),
             const SizedBox(height: 12),
             const Text(
-              'Stars are added. Existing saves, day goals, activity, downloads and playback are preserved. Importing the same backup again does not add listening time twice.',
+              'تُضاف عناصر المفضلة. وتبقى المحفوظات الحالية وأهداف الأيام والنشاط والتنزيلات والتشغيل كما هي. ولا يضيف استيراد النسخة نفسها مرة أخرى وقت الاستماع مرتين.',
             ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text('Apply settings from backup'),
+              title: const Text('تطبيق الإعدادات من النسخة الاحتياطية'),
               subtitle: const Text(
-                'Off keeps your current theme, motion, goal and download policy.',
+                'إيقاف هذا الخيار يُبقي سمتك الحالية وإعداد الحركة والهدف وسياسة التنزيل كما هي.',
               ),
               value: _applySettings,
               onChanged: _busy
@@ -201,11 +202,11 @@ class _BackupScreenState extends State<BackupScreen> {
             ),
             FilledButton(
               onPressed: _busy ? null : _import,
-              child: const Text('Import reviewed metadata'),
+              child: const Text('استيراد البيانات الوصفية المراجعة'),
             ),
             TextButton(
               onPressed: _busy ? null : () => setState(() => _preview = null),
-              child: const Text('Cancel import'),
+              child: const Text('إلغاء الاستيراد'),
             ),
           ],
         ],

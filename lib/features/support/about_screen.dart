@@ -23,7 +23,7 @@ class _AboutScreenState extends State<AboutScreen> {
       .invokeMethod<String>('publicVersion');
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('About App')),
+    appBar: AppBar(title: const Text('عن التطبيق')),
     body: SafeArea(
       top: false,
       child: ListView(
@@ -33,7 +33,7 @@ class _AboutScreenState extends State<AboutScreen> {
           const Center(child: BrandWordmark()),
           const SizedBox(height: 12),
           Text(
-            "Al-Murāja'ah",
+            'المراجعة',
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.headlineSmall,
           ),
@@ -41,20 +41,20 @@ class _AboutScreenState extends State<AboutScreen> {
             future: _version,
             builder: (_, version) => Text(
               version.hasData
-                  ? 'Version ${version.data}'
+                  ? 'الإصدار ${version.data}'
                   : version.hasError
-                  ? 'Version unavailable'
+                  ? 'الإصدار غير متاح'
                   : '',
               textAlign: TextAlign.center,
             ),
           ),
           const SizedBox(height: 24),
           const Text(
-            'A companion for Qur’an revision: listen, repeat a passage, save it and return to it.',
+            'رفيق لمراجعة القرآن: استمع، وكرّر مقطعًا، واحفظه، وارجع إليه.',
           ),
           const SizedBox(height: 16),
           const Text(
-            '114 surahs · Verified offline downloads · Saved passages · Finite and continuous repeats · Background listening · Activity and metadata backup',
+            '114 سورة · تنزيلات موثّقة دون اتصال · مقاطع محفوظة · تكرار محدود ومستمر · استماع في الخلفية · نسخ احتياطي للنشاط والبيانات الوصفية',
           ),
           const SizedBox(height: 24),
           Card(
@@ -62,19 +62,19 @@ class _AboutScreenState extends State<AboutScreen> {
               children: [
                 ListTile(
                   leading: const Icon(Icons.record_voice_over_outlined),
-                  title: const Text('Credits'),
+                  title: const Text('الشكر والتقدير'),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: widget.credits,
                 ),
                 ListTile(
                   leading: const Icon(Icons.description_outlined),
-                  title: const Text('Font and software licenses'),
+                  title: const Text('تراخيص الخطوط والبرمجيات'),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: widget.licenses,
                 ),
                 ListTile(
                   leading: const Icon(Icons.privacy_tip_outlined),
-                  title: const Text('Privacy & help'),
+                  title: const Text('الخصوصية والمساعدة'),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: widget.privacy,
                 ),

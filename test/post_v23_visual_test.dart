@@ -185,7 +185,7 @@ void main() {
         await capture(tester, 'story-start-$suffix');
         await reveal(tester, find.text('فَسَمَّيْنَاهُ الْمُرَاجَعَة'));
         await capture(tester, 'story-arabic-$suffix');
-        await reveal(tester, find.text('Recitations'));
+        await reveal(tester, find.text('التلاوات'));
         await tester.drag(find.byType(ListView), const Offset(0, -280));
         await tester.pumpAndSettle();
         await capture(tester, 'origin-rows-$suffix');
@@ -263,8 +263,8 @@ void main() {
         find.byType(TextField),
         'Mocked confirmation; no public issue.',
       );
-      await reveal(tester, find.text('Send'));
-      await tester.tap(find.text('Send'));
+      await reveal(tester, find.text('إرسال'));
+      await tester.tap(find.text('إرسال'));
       await tester.pump();
       for (var frame = 0; frame < 25; frame++) {
         await tester.pump(const Duration(milliseconds: 100));
@@ -288,7 +288,7 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('mini-player-open')));
         await tester.pumpAndSettle();
         await capture(tester, 'origin-player-${brightness.name}');
-        await reveal(tester, find.text('Repeats'));
+        await reveal(tester, find.text('مرات التكرار'));
         await capture(tester, 'origin-controls-${brightness.name}');
       }
       await tester.pumpWidget(const SizedBox());

@@ -86,7 +86,7 @@ void main() {
           expect(h.pass, 2);
           expect(h.position.inMilliseconds, 1000);
           expect(h.playing, !paused);
-          expect(c.message, contains('This play will finish, then stop'));
+          expect(c.message, contains('ستنتهي مرة التشغيل هذه ثم يتوقف'));
           await c.saveDraft(
             h.spec!.withCount(null),
             'Renamed',

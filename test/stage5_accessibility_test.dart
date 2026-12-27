@@ -64,34 +64,34 @@ void main() {
       );
       await ready(tester);
       await tester.pumpAndSettle();
-      expect(find.text('Today'), findsOneWidget);
+      expect(find.text('اليوم'), findsOneWidget);
       await tester.scrollUntilVisible(
-        find.text('Details'),
+        find.text('التفاصيل'),
         160,
         scrollable: find.byType(Scrollable).first,
       );
-      await tester.ensureVisible(find.text('Details'));
+      await tester.ensureVisible(find.text('التفاصيل'));
       await tester.pumpAndSettle();
-      expect(find.text('Details').hitTestable(), findsOneWidget);
-      await tester.tap(find.text('Details'));
+      expect(find.text('التفاصيل').hitTestable(), findsOneWidget);
+      await tester.tap(find.text('التفاصيل'));
       await tester.pumpAndSettle();
       final yesterday = DateTime.now().subtract(const Duration(days: 1));
       final label = MaterialLocalizations.of(
         tester.element(find.byType(ActivityScreen)),
       ).formatMediumDate(yesterday);
       await tester.scrollUntilVisible(
-        find.text('$label · 0 min'),
+        find.text('$label · 0 دقيقة'),
         160,
         scrollable: find.byType(Scrollable).first,
       );
-      expect(find.text('$label · 0 sec'), findsNothing);
+      expect(find.text('$label · 0 ثانية'), findsNothing);
       await tester.scrollUntilVisible(
         find.byType(AppChoiceField<int>),
         180,
         scrollable: find.byType(Scrollable).first,
       );
       await tester.pumpAndSettle();
-      expect(find.text('Min. fulfillment'), findsOneWidget);
+      expect(find.text('الحد الأدنى لإنجاز الهدف'), findsOneWidget);
       expect(tester.takeException(), isNull);
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     } finally {
@@ -110,7 +110,7 @@ void main() {
         );
         await ready(tester);
         await tester.pumpAndSettle();
-        final reduce = find.widgetWithText(SwitchListTile, 'Reduce motion');
+        final reduce = find.widgetWithText(SwitchListTile, 'تقليل الحركة');
         await tester.scrollUntilVisible(
           reduce,
           140,
@@ -127,12 +127,12 @@ void main() {
         );
         expect(settings!.reducedMotion, 1);
         await tester.scrollUntilVisible(
-          find.text('Backup & restore'),
+          find.text('النسخ الاحتياطي والاستعادة'),
           180,
           scrollable: find.byType(Scrollable).first,
         );
         await tester.pumpAndSettle();
-        expect(find.text('Backup & restore'), findsOneWidget);
+        expect(find.text('النسخ الاحتياطي والاستعادة'), findsOneWidget);
         expect(tester.takeException(), isNull);
       } finally {
         await close(tester, db);
@@ -156,34 +156,34 @@ void main() {
         );
         await tester.pumpAndSettle();
         await tester.scrollUntilVisible(
-          find.text('Choose backup to import'),
+          find.text('اختيار نسخة احتياطية للاستيراد'),
           120,
           scrollable: find.byType(Scrollable).first,
         );
-        await tester.ensureVisible(find.text('Choose backup to import'));
+        await tester.ensureVisible(find.text('اختيار نسخة احتياطية للاستيراد'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Choose backup to import'));
+        await tester.tap(find.text('اختيار نسخة احتياطية للاستيراد'));
         for (var i = 0; i < 30; i++) {
           await ready(tester);
           if (find.byType(LinearProgressIndicator).evaluate().isEmpty) break;
         }
         await tester.scrollUntilVisible(
-          find.text('Review import'),
+          find.text('مراجعة الاستيراد'),
           160,
           scrollable: find.byType(Scrollable).first,
         );
-        expect(find.text('Review import'), findsOneWidget);
+        expect(find.text('مراجعة الاستيراد'), findsOneWidget);
         await tester.scrollUntilVisible(
-          find.text('Cancel import'),
+          find.text('إلغاء الاستيراد'),
           160,
           scrollable: find.byType(Scrollable).first,
         );
-        await tester.ensureVisible(find.text('Cancel import'));
+        await tester.ensureVisible(find.text('إلغاء الاستيراد'));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
-        await tester.tap(find.text('Cancel import'));
+        await tester.tap(find.text('إلغاء الاستيراد'));
         await tester.pumpAndSettle();
-        expect(find.text('Review import'), findsNothing);
+        expect(find.text('مراجعة الاستيراد'), findsNothing);
         final days = await tester.runAsync(
           () => db.select(db.dailyActivity).getSingle(),
         );

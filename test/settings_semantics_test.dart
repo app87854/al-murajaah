@@ -26,12 +26,12 @@ void main() {
           () => Future<void>.delayed(const Duration(milliseconds: 100)),
         );
         await tester.pumpAndSettle();
-        final goal = find.widgetWithText(ListTile, 'Min. fulfillment');
+        final goal = find.widgetWithText(ListTile, 'الحد الأدنى لإنجاز الهدف');
         await tester.ensureVisible(goal);
         await tester.pumpAndSettle();
         await tester.tap(goal);
         await tester.pumpAndSettle();
-        expect(find.text('Min. fulfillment'), findsNWidgets(2));
+        expect(find.text('الحد الأدنى لإنجاز الهدف'), findsNWidgets(2));
         await tester.binding.handlePopRoute();
         await tester.pumpAndSettle();
         expect(
@@ -41,7 +41,7 @@ void main() {
         );
         await tester.tap(goal);
         await tester.pumpAndSettle();
-        await tester.tap(find.widgetWithText(SimpleDialogOption, '10 min'));
+        await tester.tap(find.widgetWithText(SimpleDialogOption, '10 دقائق'));
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 100)),
         );
@@ -56,7 +56,7 @@ void main() {
           await tester.runAsync(() => db.select(db.dailyActivity).getSingle()),
           day,
         );
-        expect(find.text('10 min'), findsOneWidget);
+        expect(find.text('10 دقائق'), findsOneWidget);
         expect(tester.takeException(), isNull);
       } finally {
         await tester.pumpWidget(const SizedBox());
@@ -85,11 +85,11 @@ void main() {
         () => Future<void>.delayed(const Duration(milliseconds: 100)),
       );
       await tester.pumpAndSettle();
-      final tile = find.widgetWithText(ListTile, 'Theme');
+      final tile = find.widgetWithText(ListTile, 'السمة');
       final node = tester.getSemantics(tile);
       expect(node.rect.height, greaterThanOrEqualTo(48));
       expect(node.rect.height, lessThanOrEqualTo(tester.getSize(tile).height));
-      final motion = find.widgetWithText(SwitchListTile, 'Reduce motion');
+      final motion = find.widgetWithText(SwitchListTile, 'تقليل الحركة');
       final motionNode = tester.getSemantics(motion);
       expect(
         motionNode.rect.height,

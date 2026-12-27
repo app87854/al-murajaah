@@ -91,22 +91,22 @@ void main() {
 
   test('listening labels split completed minutes consistently; source times untouched', () {
     for (final entry in {
-      0: '0 min',
-      59999: '<1 min',
-      60000: '1 min',
-      3599999: '59 min',
-      3600000: '1 hr',
-      4979999: '1 hr 22 min',
-      4980000: '1 hr 23 min',
-      7199999: '1 hr 59 min',
-      7200000: '2 hr',
+      0: '0 دقيقة',
+      59999: 'أقل من دقيقة',
+      60000: '1 دقيقة',
+      3599999: '59 دقيقةً',
+      3600000: '1 ساعة',
+      4979999: '1 ساعة و22 دقيقةً',
+      4980000: '1 ساعة و23 دقيقةً',
+      7199999: '1 ساعة و59 دقيقةً',
+      7200000: 'ساعتان',
     }.entries) {
       expect(listeningDuration(entry.key), entry.value);
     }
-    expect(listeningEquivalence(4980999), '1 hr 23 min\n83 min');
-    expect(listeningEquivalence(7199999), '1 hr 59 min\n119 min');
+    expect(listeningEquivalence(4980999), '1 ساعة و23 دقيقةً\n83 دقيقةً');
+    expect(listeningEquivalence(7199999), '1 ساعة و59 دقيقةً\n119 دقيقةً');
     expect(playbackTime(4980000), '1:23:00');
-    expect(passageLengthLabel(90000), '2 min');
+    expect(passageLengthLabel(90000), 'دقيقتان');
   });
   test(
     'support state persists independently without rewriting other values',
@@ -158,10 +158,10 @@ void main() {
         true,
       );
       expect(
-        storyRecordings.take(3).every((r) => r.asset.reciter == 'Nasir'),
+        storyRecordings.take(3).every((r) => r.asset.reciter == 'ناصر'),
         true,
       );
-      expect(storyRecordings.last.asset.reciter, 'Shaykh Abdulrahman');
+      expect(storyRecordings.last.asset.reciter, 'الشيخ عبد الرحمن');
     },
   );
   test('feedback confirmation requires explicit valid response; endpoint has no credentials', () {
@@ -222,16 +222,16 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
       expect(find.text(originStory.split('\n\n').first), findsOneWidget);
-      expect(find.text('Masha Allah, you found it!'), findsOneWidget);
+      expect(find.text('ما شاء الله، لقد وجدتها!'), findsOneWidget);
       await tester.pump(const Duration(seconds: 3));
       expect(store.data['originDiscovered'], true);
       await tester.pageBack();
       await tester.pumpAndSettle();
-      expect(find.text('Where it began'), findsOneWidget);
+      expect(find.text('أين بدأت الحكاية'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
       await tester.pumpWidget(MaterialApp(home: DeveloperScreen(store: store)));
       await tester.pumpAndSettle();
-      expect(find.text('Where it began'), findsOneWidget);
+      expect(find.text('أين بدأت الحكاية'), findsOneWidget);
     },
   );
   testWidgets('logo offers accessible discovery action', (tester) async {
@@ -241,7 +241,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     final node = tester.getSemantics(
-      find.bySemanticsLabel("Al-Murāja'ah mark"),
+      find.bySemanticsLabel('شعار المراجعة'),
     );
     expect(node.getSemanticsData().customSemanticsActionIds, isNotEmpty);
     semantics.dispose();
@@ -256,25 +256,25 @@ void main() {
       );
       final node = tester.getSemantics(
         find.bySemanticsLabel(
-          '1 hr 23 min, 83 total minutes. Show time details',
+          '1 ساعة و23 دقيقةً، 83 دقيقةً في المجموع. إظهار تفاصيل الوقت',
         ),
       );
       expect(node.getSemanticsData().hasAction(ui.SemanticsAction.tap), true);
       tester
           .renderObject<RenderObject>(
             find.bySemanticsLabel(
-              '1 hr 23 min, 83 total minutes. Show time details',
+              '1 ساعة و23 دقيقةً، 83 دقيقةً في المجموع. إظهار تفاصيل الوقت',
             ),
           )
           .owner!
           .semanticsOwner!
           .performAction(node.id, ui.SemanticsAction.tap);
       await tester.pumpAndSettle();
-      expect(find.text('1 hr 23 min\n83 min'), findsOneWidget);
+      expect(find.text('1 ساعة و23 دقيقةً\n83 دقيقةً'), findsOneWidget);
       await tester.pump(const Duration(seconds: 3));
-      await tester.tap(find.text('1 hr 23 min'));
+      await tester.tap(find.text('1 ساعة و23 دقيقةً'));
       await tester.pumpAndSettle();
-      expect(find.text('1 hr 23 min\n83 min'), findsOneWidget);
+      expect(find.text('1 ساعة و23 دقيقةً\n83 دقيقةً'), findsOneWidget);
     } finally {
       semantics.dispose();
     }
@@ -295,8 +295,8 @@ void main() {
         find.byType(TextField),
         'Reviewable feedback message',
       );
-      await tester.ensureVisible(find.text('Send'));
-      await tester.tap(find.text('Send'));
+      await tester.ensureVisible(find.text('إرسال'));
+      await tester.tap(find.text('إرسال'));
       await tester.pump();
       expect(client.attempts, hasLength(1));
       expect(client.attempts.single['details'], isEmpty);
@@ -306,19 +306,19 @@ void main() {
       client.result = Future.value(
         const FeedbackResult(FeedbackStatus.rateLimited),
       );
-      await tester.tap(find.text('Check submission'));
+      await tester.tap(find.text('التحقق من الإرسال'));
       await tester.pumpAndSettle();
-      expect(find.text('Check submission'), findsOneWidget);
+      expect(find.text('التحقق من الإرسال'), findsOneWidget);
       expect(tester.widget<TextField>(find.byType(TextField)).readOnly, true);
       client.result = Future.value(
         const FeedbackResult(FeedbackStatus.confirmed, 12),
       );
-      await tester.tap(find.text('Check submission'));
+      await tester.tap(find.text('التحقق من الإرسال'));
       await tester.pumpAndSettle();
       expect(client.attempts, hasLength(3));
       expect(client.attempts[0], client.attempts[1]);
       expect(client.attempts[1], client.attempts[2]);
-      expect(find.text('Feedback sent. Reference #12.'), findsOneWidget);
+      expect(find.text('أُرسلت الملاحظات. الرقم المرجعي: 12.'), findsOneWidget);
       expect((store.data['feedbackDraft'] as Map)['message'], '');
       expect(tester.takeException(), isNull);
     },
@@ -341,8 +341,8 @@ void main() {
         find.byType(TextField),
         'Keep sending during navigation',
       );
-      await tester.ensureVisible(find.text('Send'));
-      await tester.tap(find.text('Send'));
+      await tester.ensureVisible(find.text('إرسال'));
+      await tester.tap(find.text('إرسال'));
       await tester.pump();
       await tester.pumpWidget(const SizedBox());
       pending.complete(const FeedbackResult(FeedbackStatus.confirmed, 4));

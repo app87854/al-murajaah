@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../core/arabic_count.dart';
 import '../../core/database/app_database.dart';
 import 'activity_overview.dart';
 import '../product/duration_display.dart';
@@ -11,7 +12,7 @@ String localDate(DateTime time) =>
     '${time.year.toString().padLeft(4, '0')}-${time.month.toString().padLeft(2, '0')}-${time.day.toString().padLeft(2, '0')}';
 
 String recordedListening(DailyActivityData? day) =>
-    day == null ? '0 min' : listeningDuration(day.playedWallMs);
+    day == null ? '0 دقيقة' : listeningDuration(day.playedWallMs);
 
 int listeningStreak(List<DailyActivityData> days, DateTime today) {
   final qualified = days
@@ -52,14 +53,14 @@ int currentListeningStreak(List<DailyActivityData> days, DateTime today) {
 void showListeningStreakDetails(BuildContext context) => showDialog<void>(
   context: context,
   builder: (ctx) => AlertDialog(
-    title: const Text('Listening streak'),
+    title: const Text('سلسلة أيام الاستماع'),
     content: const Text(
-      'Credited listening on a local calendar date qualifies that day. If today is still in progress, your streak through yesterday stays available to continue. A missed day breaks the current streak; your best is retained.',
+      'الاستماع المحتسب في تاريخ محلي يجعل ذلك اليوم مؤهلًا. وإذا كان اليوم ما يزال جاريًا، تبقى سلسلتك حتى أمس قابلة للمتابعة. ويقطع اليوم الفائت السلسلة الحالية، وتبقى أطول سلسلة محفوظة.',
     ),
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(ctx),
-        child: const Text('Close'),
+        child: const Text('إغلاق'),
       ),
     ],
   ),
@@ -116,7 +117,7 @@ class _ListeningStreakBadgeState extends State<ListeningStreakBadge>
           : null;
       return Tooltip(
         message:
-            'Listening streak · ${count ?? 'unavailable'} days. Open Activity',
+            'سلسلة أيام الاستماع · ${count ?? 'غير متاح'} يوم. فتح النشاط',
         child: TextButton(
           onPressed: widget.open,
           style: TextButton.styleFrom(
@@ -125,7 +126,7 @@ class _ListeningStreakBadgeState extends State<ListeningStreakBadge>
           ),
           child: Semantics(
             label:
-                'Listening streak: ${count ?? 'unavailable'} days. Open Activity',
+                'سلسلة أيام الاستماع: ${count ?? 'غير متاح'} يوم. فتح النشاط',
             button: true,
             excludeSemantics: true,
             child: Row(
@@ -211,7 +212,7 @@ class _ActivityScreenState extends State<ActivityScreen>
       builder: (context, snapshot) {
         if (snapshot.hasError || settings.hasError) {
           return const Center(
-            child: Text('Activity is unavailable. Reopen to retry.'),
+            child: Text('النشاط غير متاح. أعد الفتح للمحاولة مرة أخرى.'),
           );
         }
         if (!snapshot.hasData || !settings.hasData) {
@@ -232,7 +233,7 @@ class _ActivityScreenState extends State<ActivityScreen>
               } catch (_) {
                 if (mounted) {
                   setState(
-                    () => _error = 'Target could not be saved. Try again.',
+                    () => _error = 'تعذّر حفظ الهدف. حاول مرة أخرى.',
                   );
                 }
               }
@@ -298,9 +299,9 @@ class _TodayActivityState extends State<TodayActivity>
       return Card(
         child: ListTile(
           leading: const Icon(Icons.bar_chart_rounded),
-          title: const Text('Today’s listening'),
+          title: const Text('استماع اليوم'),
           subtitle: snapshot.hasError
-              ? const Text('Activity unavailable')
+              ? const Text('النشاط غير متاح')
               : ListeningTotal(played),
           trailing: const Icon(Icons.arrow_forward_rounded),
           onTap: widget.open,
@@ -329,7 +330,7 @@ class _ListeningTotalState extends State<ListeningTotal> {
     child: Semantics(
       button: true,
       label:
-          '${listeningDuration(widget.ms)}, ${listeningMinutes(widget.ms)} total minutes. Show time details',
+          '${listeningDuration(widget.ms)}، ${arabicMinutes(listeningMinutes(widget.ms))} في المجموع. إظهار تفاصيل الوقت',
       excludeSemantics: true,
       onTap: _show,
       child: InkWell(

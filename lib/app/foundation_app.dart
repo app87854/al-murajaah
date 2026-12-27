@@ -113,11 +113,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
     ],
     errorBuilder: (context, state) => Scaffold(
-      appBar: AppBar(title: const Text('Page unavailable')),
+      appBar: AppBar(title: const Text('الصفحة غير متاحة')),
       body: Center(
         child: FilledButton(
           onPressed: () => context.go('/'),
-          child: const Text('Back to audio'),
+          child: const Text('العودة إلى الصوت'),
         ),
       ),
     ),

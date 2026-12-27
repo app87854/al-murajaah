@@ -42,7 +42,7 @@ Future<PrototypeHandler> createHandler(
           ? null
           : (id) =>
                 product.assets[id] ??
-                (throw StateError('Recording unavailable: $id')),
+                (throw StateError('التسجيل غير متاح: $id')),
       localResolver: product?.downloads.verifiedFile,
       verifiedDownloads: product?.downloads.verifiedDownloads,
       nextSession: product == null
@@ -58,7 +58,7 @@ Future<PrototypeHandler> createHandler(
                   .firstOrNull;
               if (next == null || !next.available || next.durationMs == null) {
                 throw StateError(
-                  'The next surah is unavailable. Open Surahs to choose a recording.',
+                  'السورة التالية غير متاحة. افتح «السور» لاختيار تسجيل.',
                 );
               }
               return SessionSpec(
@@ -73,7 +73,7 @@ Future<PrototypeHandler> createHandler(
     ),
     config: const AudioServiceConfig(
       androidNotificationChannelId: 'dev.almurajaah.diagnostic.audio',
-      androidNotificationChannelName: 'Passage playback',
+      androidNotificationChannelName: 'تشغيل المقاطع',
       androidStopForegroundOnPause: false,
       rewindInterval: Duration(seconds: 10),
       fastForwardInterval: Duration(seconds: 10),
@@ -107,7 +107,7 @@ class _DiagnosticBootstrapState extends State<DiagnosticBootstrap> {
   FoundationDependencies? foundation;
   Object? error;
   bool nativeStarted = false;
-  String status = 'Opening your listening library…';
+  String status = 'جارٍ فتح مكتبة الاستماع…';
   final clock = Stopwatch()..start();
   Timer? _entranceTimer;
   bool _entranceFinished = false;
@@ -202,11 +202,11 @@ class _DiagnosticBootstrapState extends State<DiagnosticBootstrap> {
       if (load != null) {
         result = await load(_status);
       } else {
-        _status('Opening saved preferences…');
+        _status('جارٍ فتح التفضيلات المحفوظة…');
         foundation = await FoundationDependencies.open();
-        _status('Opening saved audio data…');
+        _status('جارٍ فتح بيانات الصوت المحفوظة…');
         final store = await PrototypeStore.open();
-        _status('Opening the surah library…');
+        _status('جارٍ فتح مكتبة السور…');
         foundation!.product = await ProductDependencies.open(
           foundation!.database,
           store,
@@ -280,12 +280,12 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
   SampleAsset selected = samples.first;
   final a = TextEditingController(text: '2');
   final b = TextEditingController(text: '5');
-  final title = TextEditingController(text: 'Diagnostic passage');
+  final title = TextEditingController(text: 'مقطع تشخيصي');
   int? count = 1;
   bool busy = false;
   bool downloading = false;
   bool exporting = false;
-  String message = 'Load a recording to establish duration.';
+  String message = 'حمّل تسجيلًا لتحديد المدة.';
   List<SavedPassage> saved = [];
   @override
   void initState() {
@@ -299,7 +299,7 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
       if (mounted) setState(() => saved = result);
     } catch (error) {
       if (mounted) {
-        setState(() => message = 'Saved passages could not be read: $error');
+        setState(() => message = 'تعذّرت قراءة المقاطع المحفوظة: $error');
       }
     }
   }
@@ -315,8 +315,8 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
         if (mounted) {
           setState(() {
             message = stage == 'verifying'
-                ? 'Verifying ${asset.name} SHA-256… Playback controls remain available.'
-                : 'Downloading ${asset.name} ${(received * 100 / total).toStringAsFixed(0)}%';
+                ? 'جارٍ التحقق من ${asset.name} ببصمة SHA-256… تظل عناصر التحكم في التشغيل متاحة.'
+                : 'جارٍ تنزيل ${asset.name} ${(received * 100 / total).toStringAsFixed(0)}%';
           });
         }
       }, onStage: (value) => stage = value);
@@ -326,12 +326,12 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
       if (mounted) {
         setState(
           () => message =
-              'Verified byte size and SHA-256. Load again to use local audio.',
+              'تم التحقق من حجم البايتات وبصمة SHA-256. حمّل مجددًا لاستخدام الصوت المحلي.',
         );
       }
     } catch (error) {
       h.recordDiagnostic('download-failed ${asset.id}: $error');
-      if (mounted) setState(() => message = 'Download failed: $error');
+      if (mounted) setState(() => message = 'فشل التنزيل: $error');
     } finally {
       if (mounted) setState(() => downloading = false);
     }
@@ -346,12 +346,12 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
       if (mounted) {
         setState(
           () => message = saved == null
-              ? 'Export canceled; internal complete copy retained.'
-              : 'Saved complete diagnostic file: ${file.bytes} bytes; SHA-256 ${file.sha256}',
+              ? 'أُلغي التصدير؛ واحتُفظ بالنسخة الداخلية الكاملة.'
+              : 'حُفظ ملف التشخيص الكامل: ${file.bytes} بايت؛ بصمة SHA-256: ${file.sha256}',
         );
       }
     } catch (error) {
-      if (mounted) setState(() => message = 'Diagnostic export failed: $error');
+      if (mounted) setState(() => message = 'فشل تصدير ملف التشخيص: $error');
     } finally {
       if (mounted) setState(() => exporting = false);
     }
@@ -374,7 +374,7 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
 
   SessionSpec draft() {
     final duration = h.durations[selected.id];
-    if (duration == null) throw StateError('Load this recording first.');
+    if (duration == null) throw StateError('حمّل هذا التسجيل أولًا.');
     return SessionSpec(
       assetId: selected.id,
       durationMs: duration,
@@ -396,10 +396,10 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
-      title: const Text("Al-Murāja'ah"),
+      title: const Text('المراجعة'),
       actions: [
         IconButton(
-          tooltip: 'Appearance',
+          tooltip: 'المظهر',
           icon: const Icon(Icons.palette_outlined),
           onPressed: () {
             FocusScope.of(context).unfocus();
@@ -422,7 +422,7 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
         padding: const EdgeInsets.all(16),
         children: [
           const Text(
-            'Audio diagnostic. The physical bounded-loop gate passed; broader audio hardening remains pending.',
+            'تشخيص الصوت. اجتاز اختبار الحلقة المحدودة الفعلي؛ وما يزال تعزيز الصوت على نطاق أوسع قيد الانتظار.',
           ),
           DropdownButton<SampleAsset>(
             value: selected,
@@ -437,7 +437,7 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
                 ? null
                 : (asset) => setState(() {
                     selected = asset!;
-                    message = 'Load this recording.';
+                    message = 'حمّل هذا التسجيل.';
                   }),
           ),
           FilledButton(
@@ -448,11 +448,11 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
                     if (mounted) {
                       setState(
                         () => message =
-                            'Duration ${(duration / 1000).toStringAsFixed(3)} seconds; ${h.usingLocal ? 'verified local' : 'stream'}',
+                            'المدة ${(duration / 1000).toStringAsFixed(3)} ثانية؛ ${h.usingLocal ? 'ملف محلي موثّق' : 'بث'}',
                       );
                     }
                   }),
-            child: const Text('Load recording'),
+            child: const Text('تحميل التسجيل'),
           ),
           DropdownButton<bool>(
             value: h.forceStreaming,
@@ -460,18 +460,18 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
             items: const [
               DropdownMenuItem(
                 value: false,
-                child: Text('Prefer verified local file'),
+                child: Text('تفضيل الملف المحلي الموثّق'),
               ),
               DropdownMenuItem(
                 value: true,
-                child: Text('Force exact URL stream'),
+                child: Text('فرض البث من الرابط الدقيق'),
               ),
             ],
             onChanged: busy
                 ? null
                 : (value) => setState(() {
                     h.forceStreaming = value!;
-                    message = 'Source choice applies on Load or Start. Retained files are preserved.';
+                    message = 'يُطبَّق اختيار المصدر عند التحميل أو البدء. وتُحفظ الملفات المحتفظ بها.';
                   }),
           ),
           Text(message),
@@ -483,7 +483,7 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
                 child: TextField(
                   controller: a,
                   decoration: const InputDecoration(
-                    labelText: 'A: source seconds',
+                    labelText: 'أ: ثواني المصدر',
                   ),
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
@@ -495,7 +495,7 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
                 child: TextField(
                   controller: b,
                   decoration: const InputDecoration(
-                    labelText: 'B: source seconds',
+                    labelText: 'ب: ثواني المصدر',
                   ),
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
@@ -511,7 +511,7 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
                 .map(
                   (n) => DropdownMenuItem<int>(
                     value: n,
-                    child: Text(n == null ? 'Continuous' : '$n total passes'),
+                    child: Text(n == null ? 'بلا توقف' : 'مجموع مرات التكرار: $n'),
                   ),
                 )
                 .toList(),
@@ -519,7 +519,7 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
           ),
           FilledButton(
             onPressed: busy ? null : () => action(() => h.start(draft())),
-            child: const Text('Start passage / restart at pass 1'),
+            child: const Text('بدء المقطع / إعادة البدء من المرة الأولى'),
           ),
           OutlinedButton(
             onPressed: busy
@@ -531,12 +531,12 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
                       SessionSpec(assetId: selected.id, durationMs: duration),
                     );
                   }),
-            child: const Text('Play full surah once'),
+            child: const Text('تشغيل السورة كاملة مرة واحدة'),
           ),
           Text(
             h.spec == null
-                ? 'No session'
-                : '${h.diagnostics['assetName'] ?? _diagnosticName(h.spec!.assetId)} • ${h.spec!.isPassage ? 'Passage Loop' : 'Full surah'} • pass ${h.pass} of ${h.spec!.playCount ?? 'continuous'} • ${h.usingLocal ? 'local' : 'stream'}',
+                ? 'لا توجد جلسة'
+                : '${h.diagnostics['assetName'] ?? _diagnosticName(h.spec!.assetId)} • ${h.spec!.isPassage ? 'حلقة المقطع' : 'السورة كاملة'} • المرة ${h.pass} من ${h.spec!.playCount ?? 'بلا توقف'} • ${h.usingLocal ? 'محلي' : 'بث'}',
           ),
           StreamBuilder<Duration>(
             stream: h.positionStream,
@@ -553,9 +553,9 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
                 onSeek: (value) =>
                     action(() => h.seek(Duration(milliseconds: value))),
                 semanticFormatter: (value) =>
-                    '${(value / 1000).toStringAsFixed(1)} seconds into scope',
+                    'بعد ${(value / 1000).toStringAsFixed(1)} ثانية من بداية النطاق',
                 positionLabels: (relative) => Text(
-                  'Scope ${(relative / 1000).toStringAsFixed(1)}s / ${(length / 1000).toStringAsFixed(1)}s; source ${((h.spec?.relativeToSource(relative) ?? 0) / 1000).toStringAsFixed(1)}s',
+                  'النطاق ${(relative / 1000).toStringAsFixed(1)} ث / ${(length / 1000).toStringAsFixed(1)} ث؛ المصدر ${((h.spec?.relativeToSource(relative) ?? 0) / 1000).toStringAsFixed(1)} ث',
                 ),
               );
             },
@@ -569,21 +569,21 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
                     : () => action(() => h.playing ? h.pause() : h.play()),
                 child: Text(
                   h.completed
-                      ? 'Replay'
+                      ? 'إعادة التشغيل'
                       : h.playing
-                      ? 'Pause'
-                      : 'Play',
+                      ? 'إيقاف مؤقت'
+                      : 'تشغيل',
                 ),
               ),
               OutlinedButton(
                 onPressed: busy ? null : () => action(h.stop),
-                child: const Text('Stop'),
+                child: const Text('إيقاف'),
               ),
             ],
           ),
           TextField(
             controller: title,
-            decoration: const InputDecoration(labelText: 'Saved passage name'),
+            decoration: const InputDecoration(labelText: 'اسم المقطع المحفوظ'),
           ),
           OutlinedButton(
             onPressed: busy
@@ -592,7 +592,7 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
                     await h.store.savePassage(title.text, draft());
                     await _refreshSaved();
                   }),
-            child: const Text('Save passage'),
+            child: const Text('حفظ المقطع'),
           ),
           for (final passage in saved)
             ListTile(
@@ -607,27 +607,27 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
             ),
           OutlinedButton(
             onPressed: busy || downloading ? null : download,
-            child: const Text('Download and verify full recording'),
+            child: const Text('تنزيل التسجيل الكامل والتحقق منه'),
           ),
           const Text(
-            'Legacy foreground download experiment; keep this screen open. Use Player for saved passages, gaps and sleep timer.',
+            'تجربة التنزيل القديمة في المقدمة؛ أبقِ هذه الشاشة مفتوحة. استخدم المشغّل للمقاطع المحفوظة والفواصل ومؤقّت النوم.',
           ),
           const Divider(),
           Text(
-            'Engine: ${h.diagnostics['processingState']} • speed ${h.diagnostics['speed']} • pitch ${h.diagnostics['pitch']}',
+            'المحرك: ${h.diagnostics['processingState']} • السرعة ${h.diagnostics['speed']} • حدة الصوت ${h.diagnostics['pitch']}',
           ),
           const Text(
-            'Progress and pass describe the player timeline; audible output needs listening verification.',
+            'يصف التقدّم ورقم المرة الخط الزمني للمشغّل؛ ويحتاج الصوت المسموع إلى تحقق بالاستماع.',
           ),
           OutlinedButton(
             onPressed: () {
               h.recordDiagnostic('HUMAN_AUDIBLE_PROBLEM');
               setState(
                 () => message =
-                    'Listening problem timestamp recorded; playback continues.',
+                    'سُجّل وقت مشكلة الاستماع؛ ويستمر التشغيل.',
               );
             },
-            child: const Text('Mark audible problem (keep playing)'),
+            child: const Text('تحديد مشكلة مسموعة (مع استمرار التشغيل)'),
           ),
           OutlinedButton(
             onPressed: () async {
@@ -642,21 +642,21 @@ class _DiagnosticScreenState extends State<DiagnosticScreen> {
               if (mounted) {
                 setState(
                   () => message =
-                      'Recent snapshot copied: ${bytes.length} bytes; SHA-256 ${sha256.convert(bytes)}; clipboard readback ${roundTripMatches ? 'matches' : 'DOES NOT MATCH'}. Use complete-file export for stored logs.',
+                      'نُسخت اللقطة الأخيرة: ${bytes.length} بايت؛ بصمة SHA-256: ${sha256.convert(bytes)}؛ وقراءة الحافظة ${roundTripMatches ? 'مطابقة' : 'غير مطابقة'}. استخدم تصدير الملف الكامل للسجلات المحفوظة.',
                 );
               }
             },
-            child: const Text('Copy audio diagnostics'),
+            child: const Text('نسخ تشخيصات الصوت'),
           ),
           OutlinedButton(
             onPressed: exporting ? null : exportFile,
             child: Text(
               exporting
-                  ? 'Preparing diagnostic file…'
-                  : 'Export complete diagnostic file',
+                  ? 'جارٍ تجهيز ملف التشخيص…'
+                  : 'تصدير ملف التشخيص الكامل',
             ),
           ),
-          const Text('Recent engine events'),
+          const Text('أحداث المحرك الأخيرة'),
           for (final line in h.events.value.reversed.take(12))
             Text(line, style: const TextStyle(fontSize: 11)),
         ],

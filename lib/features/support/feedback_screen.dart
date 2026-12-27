@@ -55,7 +55,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
           .invokeMapMethod<String, String>('feedbackDetails');
       _details = details ?? {};
     } catch (_) {
-      _result = 'Some local support information could not be opened.';
+      _result = 'تعذّر فتح بعض معلومات الدعم المحلية.';
     }
     if (mounted) setState(() => _loading = false);
   }
@@ -81,7 +81,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         await _save();
       } catch (_) {
         if (mounted) {
-          setState(() => _result = 'Draft could not be saved on this device.');
+          setState(() => _result = 'تعذّر حفظ المسودة على هذا الجهاز.');
         }
       }
     });
@@ -94,8 +94,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     if (message.length < 3 || utf8.encode(message).length > 6000) {
       setState(
         () => _result = message.length < 3
-            ? 'Write a message of at least 3 characters.'
-            : 'Please shorten your message.',
+            ? 'اكتب رسالة من 3 أحرف على الأقل.'
+            : 'يُرجى اختصار رسالتك.',
       );
       return;
     }
@@ -132,16 +132,16 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       }
       _result = switch (result.status) {
         FeedbackStatus.confirmed =>
-          'Feedback sent. Reference #${result.reference}.',
+          'أُرسلت الملاحظات. الرقم المرجعي: ${result.reference}.',
         FeedbackStatus.pending =>
-          'Delivery is not confirmed yet. Check again with this same message.',
+          'لم يتأكد التسليم بعد. تحقق مجددًا بهذه الرسالة نفسها.',
         FeedbackStatus.unavailable =>
-          'Feedback is currently unavailable. Your draft is saved.',
+          'خدمة الملاحظات غير متاحة حاليًا. وقد حُفظت مسودتك.',
         FeedbackStatus.rateLimited =>
-          'Please wait before trying again. Your draft is saved.',
+          'يُرجى الانتظار قبل المحاولة مجددًا. وقد حُفظت مسودتك.',
         FeedbackStatus.invalid =>
-          'The message was not accepted. Review it and try again.',
-        FeedbackStatus.conflict => 'This submission could not be confirmed. Your original draft is retained.',
+          'لم تُقبل الرسالة. راجعها وحاول مجددًا.',
+        FeedbackStatus.conflict => 'تعذّر تأكيد هذا الإرسال. وقد احتُفظ بمسودتك الأصلية.',
       };
       await store.update('feedbackDraft', {
         ...attempt,
@@ -165,11 +165,11 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         });
         await showConfirmation(
           context,
-          message: 'Thank you for your feedback.',
+          message: 'شكرًا لملاحظاتك.',
         );
       }
     } catch (_) {
-      _result = 'Your draft could not be saved. Please try again.';
+      _result = 'تعذّر حفظ مسودتك. يُرجى المحاولة مجددًا.';
     } finally {
       if (mounted) {
         setState(() {
@@ -197,7 +197,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Send feedback')),
+    appBar: AppBar(title: const Text('إرسال ملاحظات')),
     body: _loading
         ? const Center(child: CircularProgressIndicator())
         : ListView(
@@ -210,19 +210,19 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                 maxLines: 12,
                 maxLength: 6000,
                 decoration: const InputDecoration(
-                  labelText: 'Message',
+                  labelText: 'الرسالة',
                   alignLabelWithHint: true,
                 ),
                 onChanged: (_) => _changed(),
               ),
               const SizedBox(height: 16),
               AppChoiceField<String>(
-                label: 'Category (optional)',
+                label: 'التصنيف (اختياري)',
                 value: _category,
                 options: const {
-                  'problem': 'Problem',
-                  'suggestion': 'Suggestion',
-                  'other': 'Other',
+                  'problem': 'مشكلة',
+                  'suggestion': 'اقتراح',
+                  'other': 'أخرى',
                 },
                 onChanged: _busy || _uncertain
                     ? null
@@ -236,7 +236,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
               const SizedBox(height: 16),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: const Text('Include app & device details'),
+                title: const Text('تضمين تفاصيل التطبيق والجهاز'),
                 value: _includeDetails,
                 onChanged: _busy || _uncertain
                     ? null
@@ -254,10 +254,10 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                           .map(
                             (e) =>
                                 '${switch (e.key) {
-                                  'appVersion' => 'App',
-                                  'androidVersion' => 'Android',
-                                  'manufacturer' => 'Manufacturer',
-                                  'model' => 'Model',
+                                  'appVersion' => 'التطبيق',
+                                  'androidVersion' => 'أندرويد',
+                                  'manufacturer' => 'الشركة المصنّعة',
+                                  'model' => 'الطراز',
                                   _ => e.key,
                                 }}: ${e.value}',
                           )
@@ -270,7 +270,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
               const SizedBox(height: 12),
               if (!_client.configured)
                 const Text(
-                  'Feedback service is not available yet. You can keep a draft here.',
+                  'خدمة الملاحظات غير متاحة بعد. يمكنك الاحتفاظ بمسودة هنا.',
                 ),
               if (_result != null)
                 Padding(
@@ -289,10 +289,10 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                     : const Icon(Icons.send_outlined),
                 label: Text(
                   _busy
-                      ? 'Sending…'
+                      ? 'جارٍ الإرسال…'
                       : _uncertain
-                      ? 'Check submission'
-                      : 'Send',
+                      ? 'التحقق من الإرسال'
+                      : 'إرسال',
                 ),
               ),
             ],

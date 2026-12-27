@@ -129,7 +129,7 @@ void main() {
         await h.loadAndStart(clip(speed: .75, count: 3));
         await h.setSleepTimer(null, afterPass: true);
         await h.setSleepTimer(null);
-        expect(h.sleepLabel, 'Off');
+        expect(h.sleepLabel, 'متوقف');
         await until(() => h.completed);
         expect(h.pass, 3);
         expect(h.lastError, isNull);
@@ -145,7 +145,7 @@ void main() {
         await until(() => !h.playing);
         expect(h.completed, false);
         expect(h.pass, 1);
-        expect(h.sleepLabel, 'Off');
+        expect(h.sleepLabel, 'متوقف');
         debugPrint(
           'NATIVE_OPTIONS accelerated_immediate_sleep PASS, not a 15/30/60-minute trial',
         );

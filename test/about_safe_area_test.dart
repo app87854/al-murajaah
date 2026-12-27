@@ -52,9 +52,9 @@ void main() {
               break;
             }
           }
-          final action = find.widgetWithText(ListTile, 'Privacy & help');
+          final action = find.widgetWithText(ListTile, 'الخصوصية والمساعدة');
           expect(tester.getBottomRight(action).dy, lessThanOrEqualTo(752));
-          await tester.tap(find.text('Privacy & help'));
+          await tester.tap(find.text('الخصوصية والمساعدة'));
           expect(privacyOpened, isTrue);
           expect(tester.takeException(), isNull);
         },

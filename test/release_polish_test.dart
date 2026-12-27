@@ -374,15 +374,15 @@ void main() {
         ThemedApp(appearance: appearance, home: const ProductAppearance()),
       );
       expect(find.byType(ThemePreviewTile), findsNWidgets(3));
-      expect(find.text('Font and software licenses'), findsNothing);
-      await tester.tap(find.text('Dark'));
+      expect(find.text('تراخيص الخطوط والبرمجيات'), findsNothing);
+      await tester.tap(find.text('داكن'));
       await tester.pumpAndSettle();
       expect(saved, ThemeMode.dark);
       expect(
         Theme.of(tester.element(find.byType(ProductAppearance))).brightness,
         Brightness.dark,
       );
-      await tester.tap(find.text('System'));
+      await tester.tap(find.text('حسب النظام'));
       await tester.pumpAndSettle();
       tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
       await tester.pumpAndSettle();
@@ -413,25 +413,25 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('Audio diagnostics'), 400);
+    await tester.scrollUntilVisible(find.text('تشخيص الصوت'), 400);
     final group = tester
         .widgetList<ListTile>(find.byType(ListTile))
         .map((w) => (w.title as Text?)?.data)
         .whereType<String>()
         .toList();
-    expect(group.sublist(group.indexOf('Send feedback')), [
-      'Send feedback',
-      'Developer',
-      'Credits',
-      'Privacy & help',
-      'Font and software licenses',
-      'About App',
-      'Audio diagnostics',
+    expect(group.sublist(group.indexOf('إرسال ملاحظات')), [
+      'إرسال ملاحظات',
+      'المطوّر',
+      'حقوق التسجيل',
+      'الخصوصية والمساعدة',
+      'تراخيص الخطوط والبرمجيات',
+      'حول التطبيق',
+      'تشخيص الصوت',
     ]);
     expect(
       tester
           .widget<SwitchListTile>(
-            find.widgetWithText(SwitchListTile, 'Download on Wi-Fi only'),
+            find.widgetWithText(SwitchListTile, 'التنزيل عبر Wi-Fi فقط'),
           )
           .value,
       false,
@@ -453,12 +453,12 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Developer'), findsNothing);
-    expect(find.text('Send feedback'), findsNothing);
+    expect(find.text('المطوّر'), findsNothing);
+    expect(find.text('إرسال ملاحظات'), findsNothing);
     for (final label in [
-      'Credits',
-      'Font and software licenses',
-      'Privacy & help',
+      'الشكر والتقدير',
+      'تراخيص الخطوط والبرمجيات',
+      'الخصوصية والمساعدة',
     ]) {
       final tile = find.widgetWithText(ListTile, label);
       await tester.ensureVisible(tile);
@@ -492,7 +492,7 @@ void main() {
         await tester.pump();
         await tester.pump();
         expect(started, true);
-        expect(find.text('Al-Murāja’ah'), findsOneWidget);
+        expect(find.text('المراجعة'), findsOneWidget);
         await tester.pump(
           Duration(milliseconds: elapsed == 0 ? 2400 : 2499 - elapsed),
         );
@@ -529,11 +529,11 @@ void main() {
       expect(localStarted, true);
       await tester.pump(const Duration(milliseconds: 250));
       await tester.pump(const Duration(milliseconds: 2250));
-      expect(find.text('Al-Murāja’ah'), findsNothing);
-      expect(find.text('Opening your listening library…'), findsOneWidget);
+      expect(find.text('المراجعة'), findsNothing);
+      expect(find.text('جارٍ فتح مكتبة الاستماع…'), findsOneWidget);
       native.complete(0);
       await tester.pump();
-      expect(find.text('Opening your listening library…'), findsOneWidget);
+      expect(find.text('جارٍ فتح مكتبة الاستماع…'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
     },
   );
@@ -553,13 +553,13 @@ void main() {
         ),
       );
       await tester.pump();
-      expect(find.text('Al-Murāja’ah'), findsOneWidget);
+      expect(find.text('المراجعة'), findsOneWidget);
       expect(started, false);
       painted.complete();
       await tester.pump();
       expect(started, true);
       await tester.pump(const Duration(milliseconds: 2500));
-      expect(find.text('Opening your listening library…'), findsOneWidget);
+      expect(find.text('جارٍ فتح مكتبة الاستماع…'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
     },
   );

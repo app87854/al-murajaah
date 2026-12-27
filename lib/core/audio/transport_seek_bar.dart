@@ -81,7 +81,7 @@ class _TransportSeekBarState extends State<TransportSeekBar> {
       debugPrint('TRANSPORT_SEEK_ERROR $error');
       if (mounted && request == _request) {
         ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-          const SnackBar(content: Text('Could not seek. Try again.')),
+          const SnackBar(content: Text('تعذّر الانتقال إلى الموضع. حاول مجددًا.')),
         );
       }
     } finally {
@@ -99,43 +99,50 @@ class _TransportSeekBarState extends State<TransportSeekBar> {
     );
     return Column(
       children: [
-        Stack(
-          children: [
-            Padding(
-              padding: EdgeInsets.only(
-                top:
-                    widget.selectionMode ||
-                        widget.selectionStartMs != null ||
-                        widget.selectionEndMs != null
-                    ? 24
-                    : 0,
+        // Time and progress run left-to-right in players and do not mirror
+        // in RTL; the slider and the أ/ب marks share that direction so the
+        // marks stay over the positions they name. The labels below stay in
+        // the ambient (Arabic) direction.
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Stack(
+            children: [
+              Padding(
+                padding: EdgeInsets.only(
+                  top:
+                      widget.selectionMode ||
+                          widget.selectionStartMs != null ||
+                          widget.selectionEndMs != null
+                      ? 24
+                      : 0,
+                ),
+                child: Slider(
+                  value: value.toDouble(),
+                  max: (widget.spec?.lengthMs ?? 1).toDouble(),
+                  onChangeStart: widget.enabled ? _begin : null,
+                  onChanged: widget.enabled ? _change : null,
+                  onChangeEnd: widget.enabled
+                      ? (value) => unawaited(_finish(value))
+                      : null,
+                  semanticFormatterCallback: widget.semanticFormatter,
+                ),
               ),
-              child: Slider(
-                value: value.toDouble(),
-                max: (widget.spec?.lengthMs ?? 1).toDouble(),
-                onChangeStart: widget.enabled ? _begin : null,
-                onChanged: widget.enabled ? _change : null,
-                onChangeEnd: widget.enabled
-                    ? (value) => unawaited(_finish(value))
-                    : null,
-                semanticFormatterCallback: widget.semanticFormatter,
-              ),
-            ),
-            if (widget.selectionStartMs != null ||
-                widget.selectionEndMs != null)
-              Positioned.fill(
-                child: IgnorePointer(
-                  child: CustomPaint(
-                    painter: _PassageMarks(
-                      widget.spec?.lengthMs ?? 1,
-                      widget.selectionStartMs,
-                      widget.selectionEndMs,
-                      Theme.of(context).colorScheme,
+              if (widget.selectionStartMs != null ||
+                  widget.selectionEndMs != null)
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: CustomPaint(
+                      painter: _PassageMarks(
+                        widget.spec?.lengthMs ?? 1,
+                        widget.selectionStartMs,
+                        widget.selectionEndMs,
+                        Theme.of(context).colorScheme,
+                      ),
                     ),
                   ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
         widget.positionLabels(value),
       ],
@@ -162,10 +169,10 @@ class _PassageMarks extends CustomPainter {
         Paint()..color = colors.tertiary,
       );
     }
-    for (final mark in [(start, 'A'), (end, 'B')]) {
+    for (final mark in [(start, 'أ'), (end, 'ب')]) {
       if (mark.$1 == null) continue;
       final pin = x(mark.$1!);
-      final color = mark.$2 == 'A' ? colors.primary : colors.tertiary;
+      final color = mark.$2 == 'أ' ? colors.primary : colors.tertiary;
       canvas.drawLine(
         Offset(pin, 19),
         Offset(pin, 42),
@@ -175,7 +182,7 @@ class _PassageMarks extends CustomPainter {
       );
       var labelX = pin - 10;
       if (start != null && end != null && (x(end!) - x(start!)).abs() < 24) {
-        labelX = mark.$2 == 'A' ? pin - 22 : pin + 2;
+        labelX = mark.$2 == 'أ' ? pin - 22 : pin + 2;
       }
       labelX = labelX.clamp(0, size.width - 20);
       canvas.drawRRect(
@@ -189,7 +196,7 @@ class _PassageMarks extends CustomPainter {
         text: TextSpan(
           text: mark.$2,
           style: TextStyle(
-            color: mark.$2 == 'A' ? colors.onPrimary : colors.onTertiary,
+            color: mark.$2 == 'أ' ? colors.onPrimary : colors.onTertiary,
             fontSize: 13,
             fontWeight: FontWeight.bold,
           ),

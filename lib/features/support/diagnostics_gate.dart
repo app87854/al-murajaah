@@ -64,7 +64,7 @@ class _DiagnosticsGateState extends State<DiagnosticsGate>
         _error = null;
       });
     } else {
-      setState(() => _error = 'Incorrect PIN');
+      setState(() => _error = 'رمز الدخول غير صحيح');
     }
   }
 
@@ -80,7 +80,7 @@ class _DiagnosticsGateState extends State<DiagnosticsGate>
   Widget build(BuildContext context) => _unlocked
       ? widget.builder(context)
       : Scaffold(
-          appBar: AppBar(title: const Text('Audio diagnostics')),
+          appBar: AppBar(title: const Text('تشخيص الصوت')),
           body: Center(
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(24),
@@ -103,7 +103,7 @@ class _DiagnosticsGateState extends State<DiagnosticsGate>
                             FilteringTextInputFormatter.digitsOnly,
                           ],
                           decoration: InputDecoration(
-                            labelText: 'PIN',
+                            labelText: 'رمز الدخول',
                             errorText: _error,
                             counterText: '',
                           ),
@@ -116,11 +116,11 @@ class _DiagnosticsGateState extends State<DiagnosticsGate>
                           children: [
                             TextButton(
                               onPressed: () => Navigator.of(context).maybePop(),
-                              child: const Text('Cancel'),
+                              child: const Text('إلغاء'),
                             ),
                             FilledButton(
                               onPressed: _unlock,
-                              child: const Text('Open'),
+                              child: const Text('فتح'),
                             ),
                           ],
                         ),

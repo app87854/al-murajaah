@@ -39,13 +39,13 @@ class StoryRepository {
         [
           reciter,
           asset.reciter,
-          'Owner-supplied recitation',
-          'Origin recordings',
+          'تلاوة مقدّمة من المالك',
+          'تسجيلات البداية',
         ],
       );
       await db.customStatement(
         'INSERT OR IGNORE INTO recording_editions (id,reciter_id,riwayah,source_notes) VALUES (?,?,?,?)',
-        [edition, reciter, null, 'Versioned owner-supplied excerpt'],
+        [edition, reciter, null, 'مقطع مقدّم من المالك وله إصدار محدد'],
       );
       await db.customStatement(
         'INSERT INTO audio_assets (id,edition_id,surah_number,version,url,mime_type,duration_ms,byte_size,sha256,availability) VALUES (?,?,?,?,?,?,?,?,?,?)',

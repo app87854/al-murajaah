@@ -340,7 +340,7 @@ void main() {
       await until(() => h.diagnostics['recovering'] == true);
       await until(
         () =>
-            h.sleepLabel == 'Off' &&
+            h.sleepLabel == 'متوقف' &&
             h.diagnostics['transportPlayIntent'] == false &&
             !player.playing,
       );

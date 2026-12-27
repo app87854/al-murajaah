@@ -6,8 +6,8 @@ class SampleAsset {
     this.url,
     this.bytes,
     this.sha256, {
-    this.reciter = 'Muhammad Bukar Zarami',
-    this.riwayah = 'Hafs',
+    this.reciter = 'محمد بوكار زارامي',
+    this.riwayah = 'حفص',
   });
   final String reciter;
   final String? riwayah;
@@ -18,21 +18,21 @@ class SampleAsset {
 const samples = <SampleAsset>[
   SampleAsset(
     'zarami-hafs-001-v1',
-    'Al-Fatihah',
+    'الفاتحة',
     'https://res.cloudinary.com/yw5eprsc/video/upload/v1790678116/zarami-001.mp3',
     1368372,
     'ccaa00d39b1572d8b88186f7d2a32b26d27688d5c50c3a8fd47cd3eb7c3d4bd2',
   ),
   SampleAsset(
     'zarami-hafs-009-v1',
-    'At-Tawbah',
+    'التوبة',
     'https://res.cloudinary.com/yw5eprsc/video/upload/v1790678122/zarami-009.mp3',
     68895110,
     'ab8a6312f18e29332cf311d5412e022c2d2d8baf4dba8f4bdb6193c2a1c4f0fc',
   ),
   SampleAsset(
     'zarami-hafs-104-v1',
-    'Al-Humazah',
+    'الهمزة',
     'https://res.cloudinary.com/yw5eprsc/video/upload/v1790678116/zarami-104.mp3',
     1191579,
     '60bf6de7f5b417e0a4571946be96c1e348ba7ed10062ff9a47202ef928ae7eca',

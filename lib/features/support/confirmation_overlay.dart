@@ -141,7 +141,7 @@ class _ConfirmationOverlayState extends State<ConfirmationOverlay>
                       ),
                     ),
                     const SizedBox(height: 12),
-                    const Text('Tap to dismiss', textAlign: TextAlign.center),
+                    const Text('اضغط للإغلاق', textAlign: TextAlign.center),
                   ],
                 ),
               ),

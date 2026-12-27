@@ -338,7 +338,8 @@ void main() {
       expect(player.plays, 1);
       player.errors.add(PlayerException(1, 'current source failure', 0));
       await Future<void>.delayed(Duration.zero);
-      expect(h.lastError, contains('current source failure'));
+      expect(h.lastError, 'حدث خطأ في التشغيل. حاول مرة أخرى.');
+      expect(h.events.value.join(), contains('current source failure'));
       expect(h.playing, false);
     },
   );

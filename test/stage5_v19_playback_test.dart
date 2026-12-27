@@ -120,7 +120,7 @@ void main() {
         player.finish();
         await until(
           () =>
-              h.lastError?.startsWith('Could not start the next surah') ==
+              h.lastError?.startsWith('تعذّر بدء السورة التالية') ==
                   true &&
               !h.loading,
         );
@@ -375,12 +375,12 @@ void main() {
       h.playbackState.value.controls[0].androidIcon,
       'drawable/ic_replay_10',
     );
-    expect(h.playbackState.value.controls[0].label, 'Back 10 seconds');
+    expect(h.playbackState.value.controls[0].label, 'رجوع 10 ثوانٍ');
     expect(
       h.playbackState.value.controls[2].androidIcon,
       'drawable/ic_forward_10',
     );
-    expect(h.playbackState.value.controls[2].label, 'Forward 10 seconds');
+    expect(h.playbackState.value.controls[2].label, 'تقديم 10 ثوانٍ');
   });
   test('high-speed changes keep recitation source, pass and paused intent even with gaps', () async {
     await h.loadAndStart(

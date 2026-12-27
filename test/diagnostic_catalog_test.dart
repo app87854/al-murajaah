@@ -34,12 +34,12 @@ void main() {
       await tester.pumpWidget(DiagnosticApp(handler: h));
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(
-        find.textContaining('${name ?? 'zarami-hafs-097-v2'} • Full surah'),
+        find.textContaining('${name ?? 'zarami-hafs-097-v2'} • السورة كاملة'),
         250,
         scrollable: find.byType(Scrollable).first,
       );
       expect(
-        find.textContaining('${name ?? 'zarami-hafs-097-v2'} • Full surah'),
+        find.textContaining('${name ?? 'zarami-hafs-097-v2'} • السورة كاملة'),
         findsOneWidget,
       );
       expect(tester.takeException(), isNull);
