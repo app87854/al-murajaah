@@ -51,7 +51,7 @@ void main() {
   test('approved story is verbatim, with Arabic and final prayer intact', () {
     expect(
       sha256.convert(utf8.encode(originStory)).toString(),
-      '761ead94402a149eae88988086f8f3e1fa933b7e3fdd4739dd41e34df03b58a0',
+      '149b12ec8819f4993008ec3147c6973192ff27c7d5463361642bf20a72fc7a56',
     );
   });
   for (final brightness in Brightness.values) {

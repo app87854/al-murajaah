@@ -257,7 +257,7 @@ class _ProductShellState extends State<ProductShell> {
             builder: (_, _) => PassageEditor(
               spec: spec,
               sourcePositionMs: listeningPosition(),
-              recordingName: controller.selected?.name ?? 'تسجيل محفوظ',
+              recordingName: controller.selected?.displayName ?? 'تسجيل محفوظ',
               playing:
                   (ownsOriginal() || ownsPreview()) && widget.handler.playing,
               previewing: ownsPreview(),

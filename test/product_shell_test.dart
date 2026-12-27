@@ -392,7 +392,7 @@ void main() {
         expect(find.text('طوّره S. Adnan'), findsOneWidget);
         expect(h.spec, same(active));
         expect(h.playing, true);
-        await tester.pageBack();
+        await tester.tap(find.byType(BackButton));
         await tester.pumpAndSettle();
         await reveal(tester, find.text('إرسال ملاحظات'));
         await tester.tap(find.text('إرسال ملاحظات'));
@@ -403,7 +403,7 @@ void main() {
         );
         expect(h.spec, same(active));
         expect(h.playing, true);
-        await tester.pageBack();
+        await tester.tap(find.byType(BackButton));
         await tester.pumpAndSettle();
         expect(h.spec, same(active));
         expect(h.playing, true);
@@ -439,7 +439,7 @@ void main() {
         h.spec = null;
         h.revision.value++;
         await tester.pump();
-        expect(find.text(recordings[8].name), findsOneWidget);
+        expect(find.text(recordings[8].arabicName), findsWidgets);
         expect(find.byType(CircularProgressIndicator), findsOneWidget);
         final pause = find.byIcon(Icons.pause_rounded);
         expect(pause, findsOneWidget);
@@ -879,7 +879,7 @@ void main() {
         h.positions.add(h.elapsed);
         await tester.pump();
         await tester.pump();
-        await tester.tap(find.text('تعيين النهاية · B'));
+        await tester.tap(find.text('تعيين النهاية · ب'));
         await tester.pumpAndSettle();
         expect(find.text('أ · 0:01.234'), findsOneWidget);
         expect(find.text('ب · 0:05.678'), findsOneWidget);
@@ -989,7 +989,7 @@ void main() {
           reason: 'seeking a paused selection must not start audio',
         );
         expect(tester.widget<Slider>(find.byType(Slider)).value, 10000);
-        await tester.tap(find.text('تعيين النهاية · B'));
+        await tester.tap(find.text('تعيين النهاية · ب'));
         await tester.pumpAndSettle();
         expect((await tester.runAsync(library.read))!.single.spec.endMs, 5000);
         await tester.tap(find.text('إلغاء'));
@@ -1687,7 +1687,7 @@ void main() {
           () => Future<void>.delayed(const Duration(milliseconds: 30)),
         );
         await tester.pumpAndSettle();
-        await tester.pageBack();
+        await tester.tap(find.byType(BackButton));
         await tester.pumpAndSettle();
         expect(identical(h.spec, session), true);
         expect(h.starts, starts);
@@ -1975,12 +1975,12 @@ void main() {
         await tester.pumpAndSettle();
         expect(
           find.descendant(
-            of: find.widgetWithText(CollectionTile, recording.name),
+            of: find.widgetWithText(CollectionTile, 'سورة ${recording.arabicName}'),
             matching: find.byIcon(Icons.star_rounded),
           ),
           findsOneWidget,
         );
-        await tester.tap(find.byTooltip('تنزيل ${recording.name}'));
+        await tester.tap(find.byTooltip('تنزيل ${recording.displayName}'));
         for (var i = 0; i < 30 && !queue.entry(recording.assetId).active; i++) {
           await tester.runAsync(
             () => Future<void>.delayed(const Duration(milliseconds: 20)),
@@ -1994,13 +1994,13 @@ void main() {
           reason: queue.entry(recording.assetId).label,
         );
         expect(
-          find.byTooltip('إلغاء تنزيل ${recording.name}'),
+          find.byTooltip('إلغاء تنزيل ${recording.displayName}'),
           findsOneWidget,
         );
         expect(find.byTooltip('إغلاق المشغّل'), findsNothing);
         expect(h.spec, same(original));
         expect(h.starts, 0);
-        await tester.tap(find.byTooltip('إلغاء تنزيل ${recording.name}'));
+        await tester.tap(find.byTooltip('إلغاء تنزيل ${recording.displayName}'));
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 100)),
         );
@@ -2019,13 +2019,13 @@ void main() {
           await queue.initialize();
         });
         await tester.pumpAndSettle();
-        await tester.tap(find.byTooltip('حذف تنزيل ${recording.name}'));
+        await tester.tap(find.byTooltip('حذف تنزيل ${recording.displayName}'));
         await tester.pumpAndSettle();
         expect(find.text('إيقاف وحذف'), findsNothing);
         await tester.tap(find.text('إلغاء'));
         await tester.pumpAndSettle();
         expect(queue.entry(recording.assetId).state, 'verified');
-        await tester.tap(find.byTooltip('حذف تنزيل ${recording.name}'));
+        await tester.tap(find.byTooltip('حذف تنزيل ${recording.displayName}'));
         await tester.pumpAndSettle();
         // A new local session after the ordinary prompt requires new consent.
         h.spec = SessionSpec(
@@ -2040,7 +2040,7 @@ void main() {
         expect(queue.entry(recording.assetId).state, 'verified');
         expect(h.stops, 0);
         h.spec = original;
-        await tester.tap(find.byTooltip('حذف تنزيل ${recording.name}'));
+        await tester.tap(find.byTooltip('حذف تنزيل ${recording.displayName}'));
         await tester.pumpAndSettle();
         await tester.tap(find.text('حذف التنزيل'));
         await tester.runAsync(

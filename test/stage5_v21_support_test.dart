@@ -225,7 +225,7 @@ void main() {
       expect(find.text('ما شاء الله، لقد وجدتها!'), findsOneWidget);
       await tester.pump(const Duration(seconds: 3));
       expect(store.data['originDiscovered'], true);
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       expect(find.text('أين بدأت الحكاية'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());

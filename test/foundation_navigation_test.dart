@@ -54,7 +54,7 @@ void main() {
         expect(tester.testTextInput.isVisible, false);
         await tester.tap(find.widgetWithText(ChoiceChip, 'الداكن'));
         await tester.pumpAndSettle();
-        await tester.pageBack();
+        await tester.tap(find.byType(BackButton));
         await tester.pumpAndSettle();
         expect(tester.widget<TextField>(input).controller!.text, '7.25');
         expect(identical(handler.spec, spec), true);

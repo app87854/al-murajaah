@@ -60,7 +60,7 @@ void main() {
         Theme.of(tester.element(find.byType(AppearanceScreen))).brightness,
         Brightness.dark,
       );
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       expect(find.byType(DiagnosticScreen), findsOneWidget);
       expect(tester.widget<TextField>(endInput).controller!.text, '7.25');

@@ -123,7 +123,7 @@ void main() {
       expect(find.byType(Slider), findsOneWidget);
       expect(find.byType(RangeSlider), findsNothing);
       expect(find.text('تعيين البداية · أ'), findsOneWidget);
-      expect(find.text('تعيين النهاية · B'), findsOneWidget);
+      expect(find.text('تعيين النهاية · ب'), findsOneWidget);
       await tester.ensureVisible(find.text('ضبط دقيق'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('ضبط دقيق'));
@@ -234,8 +234,8 @@ void main() {
       await tester.tap(find.text('تعيين البداية · أ'));
       position.value = 5678;
       await tester.pump();
-      await reveal(find.text('تعيين النهاية · B'));
-      await tester.tap(find.text('تعيين النهاية · B'));
+      await reveal(find.text('تعيين النهاية · ب'));
+      await tester.tap(find.text('تعيين النهاية · ب'));
       await tester.pumpAndSettle();
       expect(find.text('أ · 0:01.234'), findsOneWidget);
       expect(find.text('ب · 0:05.678'), findsOneWidget);
@@ -288,7 +288,7 @@ void main() {
     await mark('تعيين البداية · أ');
     position.value = 5678;
     await tester.pump();
-    await mark('تعيين النهاية · B');
+    await mark('تعيين النهاية · ب');
     await tester.tap(find.text('التسمية والحفظ'));
     await tester.pumpAndSettle();
     for (final label in ['إلغاء', 'حفظ', 'حفظ وتشغيل']) {

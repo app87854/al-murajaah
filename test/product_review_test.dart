@@ -60,9 +60,9 @@ void main() {
       await tester.enterText(find.byType(TextField), 'البقرة');
       await tester.pumpAndSettle();
       tester.testTextInput.hide();
-      await tester.ensureVisible(find.text('البقرة'));
+      await tester.ensureVisible(find.text('البقرة').last);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('البقرة'));
+      await tester.tap(find.text('البقرة').last);
       await tester.pumpAndSettle();
       expect(find.text('سورة كاملة'), findsOneWidget);
       expect(tester.takeException(), isNull);

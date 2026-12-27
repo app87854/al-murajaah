@@ -105,7 +105,7 @@ class PassageLibrary {
                   .where((r) => r.assetId == row.assetId)
                   .firstOrNull
                   ?.creditName ??
-              surahs[assets[row.assetId]!.surahNumber]!.transliteration,
+              surahs[assets[row.assetId]!.surahNumber]!.arabicName,
           assets[row.assetId]!.availability != 'published',
         ),
     ];
