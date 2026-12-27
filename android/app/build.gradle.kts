@@ -67,7 +67,7 @@ android {
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.findByName("productionRelease")
+            signingConfig = signingConfigs.findByName("productionRelease") ?: signingConfigs.getByName("debug")
             isMinifyEnabled = true
             isShrinkResources = true
         }
