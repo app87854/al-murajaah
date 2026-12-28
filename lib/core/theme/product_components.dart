@@ -185,7 +185,7 @@ class RepeatCountIcon extends StatelessWidget {
     final theme = Theme.of(context);
     // Small count text needs the deeper rust on tinted light surfaces.
     final foreground = theme.brightness == Brightness.light
-        ? const Color(0xffad3b0b)
+        ? const Color(0xff333333)
         : theme.colorScheme.secondary;
     return ExcludeSemantics(
       child: Row(
