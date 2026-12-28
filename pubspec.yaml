@@ -79,6 +79,8 @@ flutter:
     - assets/brand/wordmark-white.png
     - assets/fonts/noto-sans-arabic/OFL.txt
     - assets/fonts/cairo/OFL.txt
+    - assets/fonts/amiri/OFL.txt
+    - assets/scenery/player_dunes.webp
     - assets/catalog/zarami.json
     - assets/catalog/ATTRIBUTION.txt
   fonts:
@@ -88,6 +90,9 @@ flutter:
           weight: 500
         - asset: assets/fonts/cairo/Cairo-Variable.ttf
           weight: 700
+    - family: Amiri
+      fonts:
+        - asset: assets/fonts/amiri/Amiri-Regular.ttf
     - family: NotoSansArabic
       fonts:
         - asset: assets/fonts/noto-sans-arabic/NotoSansArabic-Variable.ttf

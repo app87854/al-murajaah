@@ -745,9 +745,7 @@ class _ProductShellState extends State<ProductShell> {
   Widget _continueListening(BuildContext context) {
     final theme = Theme.of(context), text = theme.textTheme;
     final light = theme.brightness == Brightness.light;
-    final surface = light
-        ? const Color(0xffeaf8f6)
-        : theme.colorScheme.primaryContainer;
+    final surface = theme.colorScheme.primaryContainer;
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(16),
       side: light
@@ -1014,13 +1012,14 @@ class _ProductShellState extends State<ProductShell> {
           Container(
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: Theme.of(context).brightness == Brightness.dark
-                    ? [const Color(0xff005351), colors.surface]
-                    : [const Color(0xff91ded8), colors.surface],
+              borderRadius: BorderRadius.circular(28),
+              image: DecorationImage(
+                image: const AssetImage('assets/scenery/player_dunes.webp'),
+                fit: BoxFit.cover,
+                colorFilter: ColorFilter.mode(
+                  colors.surface.withValues(alpha: .72),
+                  BlendMode.srcOver,
+                ),
               ),
             ),
             child: Stack(
