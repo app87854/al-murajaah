@@ -87,7 +87,7 @@ void main() {
         final name = tester.widget<Text>(find.text('الفاتحة'));
         expect(name.textDirection, TextDirection.rtl);
         expect(name.locale, const Locale('ar'));
-        expect(name.style?.fontFamily, ArabicTypography.family);
+        expect(name.style?.fontFamily, 'Amiri');
         expect(tester.getSemantics(find.text('الفاتحة')).label, 'الفاتحة');
         expect(tester.takeException(), isNull);
         await tester.scrollUntilVisible(
