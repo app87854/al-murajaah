@@ -24,6 +24,11 @@ abstract final class ArabicTypography {
         'Cairo',
       ], await rootBundle.loadString('assets/fonts/cairo/OFL.txt'));
     });
+    LicenseRegistry.addLicense(() async* {
+      yield LicenseEntryWithLineBreaks([
+        'Amiri',
+      ], await rootBundle.loadString('assets/fonts/amiri/OFL.txt'));
+    });
   }
 }
 
@@ -44,7 +49,8 @@ class ArabicName extends StatelessWidget {
       textAlign: TextAlign.right,
       locale: const Locale('ar'),
       style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-        fontFamily: ArabicTypography.family,
+        fontFamily: 'Amiri',
+        fontFamilyFallback: const [ArabicTypography.family],
         fontWeight: FontWeight.w400,
         height: 1.8,
       ),

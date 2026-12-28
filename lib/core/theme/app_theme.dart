@@ -18,26 +18,26 @@ class AppPalette {
   final Color atmosphere;
 
   static const light = AppPalette(
-    background: Color(0xfff7fbfc),
-    surface: Color(0xffffffff),
-    text: Color(0xff102333),
-    secondaryText: Color(0xff4d6273),
-    action: Color(0xff087c7b),
+    background: Color(0xfff2f2f0),
+    surface: Color(0xfffdfdfc),
+    text: Color(0xff0b0b0b),
+    secondaryText: Color(0xff565654),
+    action: Color(0xff0a0a0a),
     onAction: Color(0xffffffff),
-    accent: Color(0xffc74810),
+    accent: Color(0xff5c5c5c),
     onAccent: Color(0xffffffff),
-    atmosphere: Color(0xffe4f7f6),
+    atmosphere: Color(0xffe9e9e9),
   );
   static const dark = AppPalette(
-    background: Color(0xff070b14),
-    surface: Color(0xff101a2b),
-    text: Color(0xfff3f7fa),
-    secondaryText: Color(0xffb6c4d4),
-    action: Color(0xff3fd1cf),
-    onAction: Color(0xff102333),
-    accent: Color(0xffffb28a),
-    onAccent: Color(0xff102333),
-    atmosphere: Color(0xff031342),
+    background: Color(0xff000000),
+    surface: Color(0xff131313),
+    text: Color(0xfff4f4f2),
+    secondaryText: Color(0xffa3a3a0),
+    action: Color(0xffffffff),
+    onAction: Color(0xff0a0a0a),
+    accent: Color(0xffb8b8b8),
+    onAccent: Color(0xff0a0a0a),
+    atmosphere: Color(0xff1a1a1a),
   );
 }
 
@@ -56,11 +56,11 @@ abstract final class AppTheme {
           secondary: palette.accent,
           onSecondary: palette.onAccent,
           secondaryContainer: brightness == Brightness.dark
-              ? const Color(0xff943103)
-              : const Color(0xffffe5d8),
+              ? const Color(0xff1a1a1a)
+              : const Color(0xffefefef),
           onSecondaryContainer: brightness == Brightness.dark
-              ? const Color(0xfffff5ef)
-              : const Color(0xff6b2607),
+              ? const Color(0xffededed)
+              : const Color(0xff111111),
           surface: palette.surface,
           onSurface: palette.text,
           onSurfaceVariant: palette.secondaryText,
@@ -119,7 +119,7 @@ abstract final class AppTheme {
         color: palette.surface,
         elevation: 0,
         margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
@@ -129,15 +129,15 @@ abstract final class AppTheme {
           vertical: 16,
         ),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(14),
           borderSide: BorderSide(color: scheme.outlineVariant),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(14),
           borderSide: BorderSide(color: scheme.outlineVariant),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(14),
           borderSide: BorderSide(color: palette.action, width: 2),
         ),
       ),
@@ -190,22 +190,22 @@ abstract final class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: brightness == Brightness.dark
-            ? const Color(0xff203249)
-            : const Color(0xffe4edf2),
+            ? const Color(0xff1e1e1e)
+            : const Color(0xffe9e9e9),
         contentTextStyle: base.textTheme.bodyMedium?.copyWith(
           color: palette.text,
         ),
         actionTextColor: brightness == Brightness.dark
             ? palette.accent
-            : const Color(0xffad3b0b),
+            : const Color(0xff333333),
         closeIconColor: palette.accent,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
       bannerTheme: MaterialBannerThemeData(
         backgroundColor: brightness == Brightness.dark
-            ? const Color(0xff203249)
-            : const Color(0xffe4edf2),
+            ? const Color(0xff1e1e1e)
+            : const Color(0xffe9e9e9),
         contentTextStyle: base.textTheme.bodyMedium?.copyWith(
           color: palette.text,
         ),
